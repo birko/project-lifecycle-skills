@@ -5,7 +5,9 @@ Rebuild `tasks/README.md` from the current state of every file in `tasks/`.
 This verb is also chained automatically by every verb that changes the tree: a task's status, its placement, or the set of task files. Each such verb's own steps say where it chains this one, so no list of them is kept here to go stale ([[feature]] `review` and `decide`, outside this skill, chain it too). When called directly, it just refreshes the dashboard and prints a one-line summary.
 
 **Never inside a task's linked worktree** (`git rev-parse --path-format=absolute --git-dir` differs from the same command's `--git-common-dir`, both absolute, as [pick.md](pick.md) step 6b explains),
-judged on the tree whose `tasks/README.md` this run would write, whichever verb chained it. A caller that names
+judged on the tree whose `tasks/README.md` this run would write, whichever verb chained it, **and never on a
+`task/*` checkout in place** (`git symbolic-ref --short HEAD` starts `task/`), where the same commit-per-branch
+conflict applies. A caller that names
 another tree's task root (`close` step 10 names the main copy from a session that could not leave a worktree)
 runs the check there, with `git -C "<that tree>"` — `spawn` and `block` run there mid-task. Skip it and say so in one line. Every
 task branch committing its own copy of this timestamped file is a merge conflict per parallel task; the

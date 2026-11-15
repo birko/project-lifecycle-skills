@@ -614,7 +614,7 @@ stay byte-identical; TASK-146 makes the lint enforce it.*
     verification-debt count that said "9" while `EPIC.md` said "seven". Two hand-written copies of one
     non-derivable fact, disagreeing. Deleting the copies lost nothing.
   - **Two exceptions to "run the owning verb", both from FEATURE-001.** `/tasks triage` never writes
-    `tasks/README.md` inside a task's linked worktree, whichever verb chained it, because every task branch
+    `tasks/README.md` inside a task's linked worktree or on a `task/*` checkout in place, whichever verb chained it, because every task branch
     committing its own timestamped dashboard is a conflict per parallel task. And with an upstream `close`
     commits **no** generated file on the default branch (D26), so the shared dashboard and rollups stay stale
     until a person runs the owning verbs and lands the result through an ordinary PR. Both are the owning

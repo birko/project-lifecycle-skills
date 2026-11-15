@@ -124,7 +124,11 @@ happened. Spawn instead of widening.
      line) and tell the user it needs `/feature decide`. Leave the task `todo` (with a `blocked:`
      field naming the decision, if you block it) — implementing an undecided row is the same violation as coding without a task.
    - Chain `/feature status FEATURE-NNN` (single-feature mode) so the rollup and index row don't
-     lag.
+     lag — **except on a task branch** (a `task/*` checkout, in place or in a linked worktree), where a feature's
+     `status.md` committed on one task branch is the same per-branch conflict [triage](triage.md) refuses. There,
+     write nothing and report `feature status not refreshed — on <branch>; /feature status FEATURE-NNN after the
+     merge`: the origin's close refreshes its own feature after merging, and a different feature is left to a
+     person.
    - **No `feature:` link, but the item is stakeholder-visible** (new behaviour a PM or user would
      notice) → offer `/feature new` per step 3's routing table, rather than burying it as a loose
      task.

@@ -287,7 +287,7 @@ and the aggregator half is executing as written — what was missing was only th
 
 Configured in `tasks/.config.yml` (see [templates/config.yml](templates/config.yml)).
 
-`/tasks init` creates it explicitly (a caller like [[new-project]] passes the mode as an arg so nothing is re-asked). If `.config.yml` is missing when any other verb runs first, fall back to the same flow: ask the user, suggesting based on signals:
+`/tasks init` creates it explicitly (a caller like [[new-project]] passes the mode as an arg so nothing is re-asked). If `.config.yml` is missing when any other verb runs first, fall back to the same flow, [verbs/new.md](verbs/new.md) § *Mode detection flow*, answer-less path included (no answer, nobody to ask, or `close --unattended`: write `mode: local` annotated as defaulted, and say so): ask the user, suggesting based on signals:
 - `.github/ISSUE_TEMPLATE/` present → `hybrid` (github)
 - CLAUDE.md / README mentions a `*.atlassian.net` or other Jira-shaped URL → `hybrid` (jira)
 - Neither → `local`
@@ -436,7 +436,7 @@ every run. When the project has an **upstream** (the default branch tracks a rem
 **and** `integration: pr-per-task`, the definition [verbs/close.md](verbs/close.md) step 10 owns; every "with an upstream" in this
 skill means that, and under `single-branch` it never holds), nothing is
 committed on the local default branch, a task is marked taken by its **pushed task branch**, and `close`
-merges through the remote ([verbs/pick.md](verbs/pick.md) step 6b). **No verb regenerates `tasks/README.md` inside a task's
+merges through the remote ([verbs/pick.md](verbs/pick.md) step 6b). **No verb regenerates `tasks/README.md` on a task branch (in place) or inside a task's
 worktree**; `close` regenerates it on the default branch ([verbs/triage.md](verbs/triage.md)). Detail:
 [verbs/pick.md](verbs/pick.md) step 6b owns creating, entering and proving a worktree;
 [verbs/close.md](verbs/close.md) steps 4b and 8 own merging from one and removing it.

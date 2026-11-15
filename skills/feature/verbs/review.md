@@ -66,7 +66,7 @@ Three checks before a feature is called done: it's **complete** (every decision 
      files committed beside it. With an upstream (step 5b's sense) the dashboard rides on `record/FEATURE-NNN` with the rest
      (step 5b), like `status.md` and the index. Left off, the parked task files would land beside a stale
      dashboard, and a conflict between two record branches' dashboards is fixed by re-running `triage`, while
-     a stale one goes unnoticed. `triage`'s own rule skips it inside a task's linked worktree.
+     a stale one goes unnoticed. `triage`'s own rule skips it inside a task's linked worktree and on a `task/*` checkout.
    - **All three gates pass** → `idea.md` frontmatter `status: done`, so the chained rollup shows phase `done`. Gate A let only `verify` tasks through without being `done`,
      and Gate B has now passed their plans, so name each one and suggest `/tasks close TASK-NNN` for it: that
      moves it `verify → done` through its own gate. Don't flip them here. With no `verify` task, suggest nothing.
