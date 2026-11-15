@@ -346,7 +346,7 @@ The skills *are* the product, so their prose is the user interface. This subsect
   `record/EPIC-NNN` or `record/FEATURE-NNN`. A person lands it through a PR. Left uncommitted, the record rides silently
   onto the next task branch and is never landed (measured on TASK-296). Owner of the mechanics:
   `skills/tasks/verbs/close.md` § *Closing a STORY / EPIC* step 5. Record: FEATURE-001 D31.
-- **Whether there is an upstream is derived, not declared — and that passes the determined/consistent test.** The remote is derived; whether the upstream rules then apply also reads the declared `integration:`, and under `single-branch` they never do (`close` step 10, TASK-385). Under
+- **Whether there is an upstream reads one derived fact and one declared one — and each passes its own test.** The remote is derived; whether the upstream rules then apply also reads the declared `integration:`, and under `single-branch` they never do (`close` step 10, TASK-385). Under
   `workspace: worktree`, whether the default branch tracks a remote (`<default>@{upstream}`) decides whether
   `pick` and `close` may commit on it, and it is recomputed every run. The upstream **determines** the one fact
   the behaviour turns on: a local commit on a tracked default branch diverges from the remote the moment a PR

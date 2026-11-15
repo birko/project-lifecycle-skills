@@ -119,7 +119,9 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
    **Worktree close — check the main copy before writing.** Three conditions, and two of them are
    readable from any tree:
    - **Upstream or no upstream** — `git rev-parse --abbrev-ref <default>@{upstream}`, which is shared config and
-     needs no reach into the main copy. It fails → no upstream, as written. It names an upstream → **upstream**,
+     needs no reach into the main copy, read with the declared `integration:` by step 10's definition. It fails, or
+     the project declares `single-branch` → no upstream, as written. It names an upstream on a `pr-per-task`
+     project → **upstream**,
      the rule and reason `pick` step 6b gives: nothing is committed on the local default branch, so
      step 8 merges through the remote and steps 10–11 commit nothing (below).
    - **The main copy is on the default branch** — read it from the first entry of

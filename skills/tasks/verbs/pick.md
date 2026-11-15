@@ -45,7 +45,7 @@ Filter open tasks, present them, mark the chosen one in-progress, present its bo
 
    **With an upstream, every pick fetches first** (`git fetch --prune <remote>`), once, before any taken check
    reads a branch: the bare ID's check above and step 3's list and `taken (hidden)` line alike. *Upstream*
-   is step 6b's test (`<default-branch>@{upstream}` resolves). A stale remote list hides another clone's newer
+   is [close.md](close.md) step 10's definition: `<default-branch>@{upstream}` resolves **and** `integration: pr-per-task`. A stale remote list hides another clone's newer
    branch and keeps showing one deleted since, in the list as much as for a named task. A failed fetch prints
    6b's **fetch-failed** line, and the pick continues on what is known locally. 6b does not fetch again after
    this one.
@@ -237,9 +237,10 @@ Filter open tasks, present them, mark the chosen one in-progress, present its bo
      the other relative when run from a subfolder (`C:/…/.git` against `../.git`), so the plain comparison
      reports a linked worktree in the main copy.
    - **Upstream or no upstream.** `<default-branch>` is [SKILL.md](../SKILL.md) § *The default branch is derived*.
-     `git rev-parse --abbrev-ref <default-branch>@{upstream}` decides; recompute
-     it every run, never remember it. It fails → **no upstream**, everything below as written. It names an
-     upstream → **upstream**. Nothing may be committed on the local default branch there, because nobody
+     `git rev-parse --abbrev-ref <default-branch>@{upstream}` and the declared `integration:` decide, by
+     [close.md](close.md) step 10's definition; recompute the probe every run, never remember it. It fails, or the
+     project declares `integration: single-branch` → **no upstream**, everything below as written. It names an
+     upstream and the project is `pr-per-task` (absent `integration:` read as `pr-per-task`) → **upstream**. Nothing may be committed on the local default branch there, because nobody
      pushes it, and a local commit there diverges from the remote the moment a PR merges, and a protected
      branch refuses it anyway. So an upstream changes the steps below that are marked **upstream**.
      It begins with step 2's fetch (`git fetch --prune <remote>`): skip it only when this run already ran it
@@ -435,7 +436,7 @@ Filter open tasks, present them, mark the chosen one in-progress, present its bo
    | the default branch (no cut: `single-branch`, cut declined, not a git repo), with no upstream | chain to triage logic |
    | a branch that is not, or may not be, the default branch (no cut because of that, or the default branch not determined, [SKILL.md](../SKILL.md) § *The default branch is derived*) | **write nothing**: a dashboard written there would land on the wrong branch |
    | a task branch cut in place, the flip uncommitted there or committed by 6b's fallback pick commit | **write nothing**: that checkout is the task branch, and a dashboard written there rides into its close commit, the per-task conflict step 6b's worktree avoids |
-   | anywhere, with an upstream (`git rev-parse --abbrev-ref <default-branch>@{upstream}` succeeds) | **write nothing on the default branch**, which must stay a mirror of the remote. Print `TASK-NNN is now in-progress — dashboard not refreshed; run /tasks triage through a PR` |
+   | anywhere, with an upstream ([close.md](close.md) step 10's: `git rev-parse --abbrev-ref <default-branch>@{upstream}` succeeds **and** `integration: pr-per-task`; under `single-branch` this row never matches) | **write nothing on the default branch**, which must stay a mirror of the remote. Print `TASK-NNN is now in-progress — dashboard not refreshed; run /tasks triage through a PR` |
    | in a worktree (step 6b entered one) | never reached here: with no upstream 6b runs the first row itself, on the default branch before the worktree exists; with one it writes no dashboard |
 
 9. **Hand off to work**. Run the bullets below in the order written, except the **dispatch on `assignee:`**,

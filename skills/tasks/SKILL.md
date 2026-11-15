@@ -428,7 +428,9 @@ live, outside the repo, a relative path resolving against the repo root. Absent 
 `in-place`; absent `worktree-root:` means undeclared, and nothing may guess it. Never infer either
 from `git worktree list` — a worktree that exists may be anyone's checkout. Under `single-branch`
 there is no task branch to put in a worktree, so `worktree` has no effect there — `pick` says so on
-every run. When the default branch has an **upstream** (`<default>@{upstream}` resolves), nothing is
+every run. When the project has an **upstream** (the default branch tracks a remote, `<default>@{upstream}`,
+**and** `integration: pr-per-task`, the definition [verbs/close.md](verbs/close.md) step 10 owns; every "with an upstream" in this
+skill means that, and under `single-branch` it never holds), nothing is
 committed on the local default branch, a task is marked taken by its **pushed task branch**, and `close`
 merges through the remote ([verbs/pick.md](verbs/pick.md) step 6b). **No verb regenerates `tasks/README.md` inside a task's
 worktree**; `close` regenerates it on the default branch ([verbs/triage.md](verbs/triage.md)). Detail:
@@ -616,7 +618,8 @@ non-obvious rules travel with this:
     container close commits `done` on `record/<ID>` and leaves the main copy reading `in-progress` until a
     person lands it ([verbs/close.md](verbs/close.md) § *Closing a STORY / EPIC* step 5). So a child that
     leaves `done` in that window reopens nothing here, and landing the record later writes `done` over the
-    open child. Whenever a child stops being `done` or `cancelled`, and the default branch has an upstream,
+    open child. Whenever a child stops being `done` or `cancelled`, and the project has an upstream (never under
+    `single-branch`, where a container close commits its record on the default branch and there is no branch to find),
     check the containers this rule would reopen (the parent, and the EPIC above a STORY parent) for that
     branch on the remote the upstream belongs to:
     `git ls-remote --heads <remote> record/<ID>`. Recompute it every run, never remember it: the branch lands
