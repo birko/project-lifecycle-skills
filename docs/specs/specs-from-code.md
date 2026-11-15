@@ -1,6 +1,6 @@
 ---
 area: specs-from-code
-generated-at: cff9b94bdecbfea5112b20c4269616cb4cfb880c
+generated-at: 880814afe768d64e91b982b1d7e0db4f9889456d
 generated-on: 2026-11-15
 sources:
   - skills/specs/SKILL.md
@@ -274,7 +274,7 @@ The system SHALL end init by suggesting a full regeneration of every area withou
 
 ### Requirement: Regen resolves which areas to harvest
 
-The system SHALL accept named areas, `--all`, `--story STORY-NNN` (areas resolved from the story's tasks' recorded references matched against map globs, asking which areas for the tasks whose references are missing — with a fixed question listing the mapped areas — and, with no answer or nobody to ask, regenerating no area for those tasks and reporting them as unresolved rather than guessing areas from a title or a path), and `--feature FEATURE-NNN` (the same resolution over all the feature's tasks), and SHALL list the valid areas and stop when a named area is unknown.
+The system SHALL accept named areas, `--all`, `--story STORY-NNN` (areas resolved from each of the story's tasks' changed files — its recorded reference, or else the reachable commits whose subject leads with its id — matched against map globs, a task whose files match no area reported as having no mapped area, asking which areas for the tasks whose references are missing — with a fixed question listing the mapped areas — and, with no answer or nobody to ask, regenerating no area for those tasks and reporting them as unresolved rather than guessing areas from a title or a path), and `--feature FEATURE-NNN` (the same resolution over all the feature's tasks, the feature's id in the question and report), and SHALL list the valid areas and stop when a named area is unknown.
 
 #### Scenario: Unknown area name
 
@@ -292,7 +292,7 @@ The system SHALL accept named areas, `--all`, `--story STORY-NNN` (areas resolve
 
 - **Given** a story whose only task records no commit or PR, while a recent commit plainly touched the `import` area
 - **When** regen runs with `--story STORY-001` unattended
-- **Then** no area is regenerated, and the run reports `unresolved for STORY-001: TASK-001 — no resolvable pr:; their areas were not regenerated`
+- **Then** no area is regenerated, and the run reports `unresolved for STORY-001: TASK-001 — no resolvable commit or PR; their areas were not regenerated`
 
 ### Requirement: Harvest grounds the spec in the code as it is
 
@@ -338,7 +338,7 @@ The system SHALL, in a regen's review, measure the statement of every requiremen
 
 ### Requirement: Fan-out harvests in parallel and reviews serially
 
-The system SHALL, under `--all`, harvest areas in parallel with one agent per area where the runtime lets the run use a multi-agent tool, and otherwise one after another with the same result, and then run the diff reviews one at a time. Under `--all` each accepted area SHALL be written before the next review starts, so an interrupted run keeps every area already accepted; a run SHALL report an area `already current` and neither harvest nor review it only when its spec is fresh, its resolved file list equals the spec's `sources`, and none of its sources (each external one checked in its own repo) nor the map has an uncommitted change, untracked files included.
+The system SHALL, under `--all`, harvest areas in parallel with one agent per area where the runtime lets the run use a multi-agent tool, and otherwise one after another with the same result, and then run the diff reviews one at a time. Under `--all` each accepted area SHALL be written before the next review starts, so an interrupted run keeps every area already accepted; an `--all` run SHALL report an area `already current` and neither harvest nor review it only when its spec is fresh, its resolved file list equals the spec's `sources`, and none of its sources (each external one checked in its own repo) nor the map has an uncommitted change, untracked files included; a named area, or one a story or feature resolved, SHALL always be harvested.
 
 #### Scenario: Many areas
 
@@ -354,7 +354,7 @@ The system SHALL, under `--all`, harvest areas in parallel with one agent per ar
 
 ### Requirement: Every behavioural change in a spec diff is classified
 
-The system SHALL present a regen's diff one requirement at a time, never as a whole-file diff: requirement blocks are paired by exact name; a pair that differs is shown as changed with only its changed lines; an old and a new block left unpaired whose statements are identical once whitespace is collapsed are shown as renamed, old name to new name, and never paired because their names look alike; any other new block is shown as added with its full text, and any other old block as removed with its full statement; unchanged blocks are not listed, and frontmatter stamps are never presented as behaviour. For each changed or renamed requirement it SHALL compare the scenario names before and after, a renamed one against the scenarios under its old name, and SHALL name every scenario lost; before writing, a lost scenario whose behaviour the code still shows SHALL be restored word for word, and one whose behaviour is gone SHALL be classified as a change. A pure rename SHALL be listed and not classified. The system SHALL show each changed area's spec diff and classify every behavioural change as matching an approved decision (checked against the approved and changed rows of features resolved from story or feature context), intended anyway (confirmed by the user in answer to a fixed question, or by the verb that made the change in the same run — today the defect-draining run respeccing its own fix — answering from that task's acceptance criteria and named in the classification), or unexplained — a finding for which it offers a new task or reopening a deferred or removed decision, filing nothing when no answer comes and reporting each finding with its outcome; in feature context it SHALL report an approved decision absent from the diff as an incomplete feature. It SHALL ask whether to write each area; when the user rejects the regeneration it SHALL write nothing, and with no answer it SHALL write an area only when none of its changes is unexplained, reporting any other area as not written with its count of unexplained changes.
+The system SHALL present a regen's diff one requirement at a time, never as a whole-file diff: requirement blocks are paired by exact name; a pair that differs is shown as changed with only its changed lines; an old and a new block left unpaired whose statements are identical once whitespace is collapsed are shown as renamed, old name to new name, and never paired because their names look alike; any other new block is shown as added with its full text, and any other old block as removed with its full statement; unchanged blocks are not listed, and frontmatter stamps are never presented as behaviour. For each changed or renamed requirement it SHALL compare the scenario names before and after, a renamed one against the scenarios under its old name, and SHALL name every scenario lost; before writing, a lost scenario whose behaviour the code still shows SHALL be restored word for word, and one whose behaviour is gone SHALL be classified as a change. A pure rename SHALL be listed and not classified. The system SHALL show each changed area's spec diff and classify every behavioural change as matching an approved decision (checked against the approved and changed rows of features resolved from story or feature context), intended anyway (confirmed by the user in answer to a fixed question, or by the verb that made the change in the same run — today the defect-draining run respeccing its own fix — answering from that task's acceptance criteria and named in the classification), or unexplained — a finding for which it offers a new task or reopening a deferred or removed decision, filing nothing when no answer comes and reporting each finding with its outcome; in feature context it SHALL report an approved decision absent from the diff as an incomplete feature. An area whose diff lists no requirement and no Purpose change SHALL not be reviewed or asked about, and SHALL be restamped with its body unchanged and reported `restamped, no requirement changed`. It SHALL ask whether to write each other area; when the user rejects the regeneration it SHALL write nothing, and with no answer it SHALL write an area only when none of its changes is unexplained, reporting any other area as not written with its count of unexplained changes.
 
 #### Scenario: Unexplained change
 
@@ -426,7 +426,7 @@ The system SHALL, for every source glob resolving outside the project's reposito
 
 ### Requirement: Shaped-by is derived from authorship evidence on every regen
 
-The system SHALL, on every regen, compute `shaped-by` as the union of the existing list, any feature resolved from `--story` or `--feature`, and every feature whose tasks' evidenced changed files intersect the area's resolved sources, building the task-to-files map once per invocation; evidence SHALL be resolved from a recorded PR number via the PR's file list, from a recorded commit via its first-parent changed files, or, when no reference is recorded, from commits whose subject's first task id is that task, matched with word boundaries; and it SHALL never infer provenance from names, folders or dates.
+The system SHALL, on every regen, compute `shaped-by` as the union of the existing list, any feature resolved from `--story` or `--feature` for the areas its own tasks' evidenced files reach (never an area reached another way), and every feature whose tasks' evidenced changed files intersect the area's resolved sources, building the task-to-files map once per invocation; evidence SHALL be resolved from a recorded PR number via the PR's file list, from a recorded commit via its first-parent changed files, or, when no reference is recorded, from commits whose subject's first task id is that task, matched with word boundaries; and it SHALL never infer provenance from names, folders or dates.
 
 #### Scenario: Flagless full regen still derives
 
@@ -492,7 +492,7 @@ The system SHALL never drop a feature already recorded in `shaped-by` during a r
 
 ### Requirement: Derivation and its completeness are stamped
 
-The system SHALL write `shaped-by-derived: true` when the evidence pass ran and `false` when it could not (no task tree or no history), treat a missing key as `false`, and write `shaped-by-unresolved` as the number of feature-linked tasks that contributed no evidence under the evidence rules, omitting it only when derivation did not run; both values, and the number of tasks rejected by the state gate while leading a commit subject, SHALL be reported in regen's confirmation.
+The system SHALL write `shaped-by-derived: true` when the evidence pass ran and `false` when it could not (no task tree or no history), treat a missing key as `false`, and write `shaped-by-unresolved` as the number of feature-linked tasks that contributed no evidence under the evidence rules — a count of tasks, so the same number on every area one run writes — omitting it only when derivation did not run; both values, and the number of tasks rejected by the state gate while leading a commit subject, SHALL be reported in regen's confirmation.
 
 #### Scenario: Thin trail
 

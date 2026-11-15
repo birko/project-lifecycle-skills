@@ -3,11 +3,12 @@ id: TASK-402
 parent: STORY-030
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
 assignee: agent
+picked-by: fix-next
 created: 2026-11-15
 # depends-on: task or story ids this task waits for — see the tasks skill's slicing.md § Where the edges live
 depends-on: []
@@ -65,21 +66,110 @@ items 2a, 2b, 3d, 3e, 3f) repeated R16, R20, R21 and R22, and added four more in
 17. **R31 — "for a PR number, resolve its merge commit first"** gives no command; and `--story` does not say what to
     report for a task whose files resolve but match no area.
 
+## Decisions (2026-11-15, the user)
+
+Four points changed behaviour, so each was put to the user with a recommendation; the user chose it every time:
+
+- **R20 — an unchanged area is restamped, not reviewed.** No requirement and no Purpose change → no accept question;
+  steps 5a–5d run with the body as it stands, reported `restamped, no requirement changed`. Rejected: leaving it
+  untouched, which keeps it stale in `verify` so every `--all` harvests it again.
+- **R21 — step 3's skip is `--all`'s only.** A named area, or one `--story`/`--feature` resolved, is always harvested.
+  Rejected: skipping on every invocation, which would answer a request for an area with `already current`.
+- **R17 — a flag-resolved feature is added only where its tasks' files reach.** An area reached otherwise gets nothing
+  from the flag and those tasks count unresolved. Rejected: adding it everywhere, which breaks *Attribute only on
+  evidence*.
+- **R18 — close offers the regen over the resolved areas.** With references missing and no answer, `close` step 11
+  offers `/specs regen <resolved areas> --story` and reports the rest, as `regen --story` does. Rejected: skipping the
+  whole offer, which drops areas nobody declined.
+
 ## Acceptance criteria
 
-- [ ] Each point is either fixed in the file that owns it, or recorded here as not a defect with the reason
-- [ ] Points that need an owner's decision are listed under an *Open decision* heading, not guessed
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] Each point is either fixed in the file that owns it, or recorded here as not a defect with the reason
+- [x] Points that need an owner's decision are listed under an *Open decision* heading, not guessed — all four were
+      put to the user instead and are recorded under *Decisions*, so nothing is left open
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
 - Findings filed under other tasks of EPIC-011
+- Older points the re-reads found in text this task did not write: TASK-403
 
 ## Human test plan
 
-- [ ] Re-run the same cold read (`%LOCALAPPDATA%/Temp/drev/regen/brief.txt`, `skills/` at the fix). Expected: none of
+- [x] Re-run the same cold read (`%LOCALAPPDATA%/Temp/drev/regen/brief.txt`, `skills/` at the fix). Expected: none of
       the seventeen points in its report. Record how the runner was obtained
+      **Passed 2026-11-15**, twice. Runner: `cd %LOCALAPPDATA%/Temp/drev/regen && claude -p --disable-slash-commands
+      --allowedTools "Read" "Grep" "Glob" < brief.txt`, `skill/` replaced by a fresh copy of `skills/` before each run;
+      coldness check: both runners said no skills were loaded and they had no Skill tool. Neither raised any of
+      R15–R31 as written, and both found every question had an answer-less path. Each raised points in text this task
+      wrote, fixed here: run 1 the non-git skip claim, *unchanged* against "accepted areas only", the template's pointer
+      to 5b, "step 6 lists the files", the state gate missing from `--story`, an unreadable PR, plus two one-line slips in
+      lines already edited ("step 5", a "no" answer); run 2 "step 7 reports them", the `ignore:` pointer to verify,
+      step 7 missing the unreadable-PR line, 5a's count missing the declared-`pr:` case, and which body an unchanged area
+      keeps. **The tick covers R15–R31, read on the text before run 2's fixes; those fixes were not re-read.** Points in
+      older text went to TASK-403 (reports kept as `report-4.md` and `report-5.md`).
 
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-402` — leave empty until then._
+Drafted by the Plan subagent, 2026-11-15 (`/tasks plan --no-grill`, from `/fix-next` step 3b).
+
+> ⚠ Acceptance criteria question: points left under *Open decision* will be raised again by the re-read, so put the
+> owner decisions to the user before it, as TASK-393 did.
+
+### Point by point (all in regen.md unless named)
+
+- **R15** — "verify it (next paragraph)" → point at *Every path: the evidence must be reachable…*.
+- **R16** — 5b's cause list becomes a pointer to 5a's *Attribute only on evidence* count.
+- **R17** — **owner decision**: add a flag-resolved feature only to areas its tasks' files reached (recommended), or keep it and say why.
+- **R18** — **owner decision** (close.md step 11 and its table row): offer the regen over the resolved areas and report the missing ones (recommended), instead of skipping it all.
+- **R19** — clause: a caller with a task in flight files through `/tasks spawn`.
+- **R20** — **owner decision**: an area with no requirement change skips review and is restamped (repo practice).
+- **R21** — **owner decision**: step 3's skip is `--all`'s only (recommended) or any invocation.
+- **R22** — the ancestor check is against HEAD, the commit step 5d stamps; no git → 5b's `derived: false`.
+- **R23** — clause: it counts tasks, not areas — one number per run.
+- **R24** — reword "Today it resolves to…" as the test's current result.
+- **R25** — `--story` (and close step 11) resolve a null `pr:` through 5a's subject rule.
+- **R26** — `<STORY-NNN|FEATURE-NNN>` in the question and report.
+- **R27** — too large = cannot be read whole in one pass; the run's own test.
+- **R28** — stamps are not shown in step 4; they come after acceptance.
+- **R29** — SKILL.md: "init step 4's reconciliation".
+- **R30** — non-git: verify finds no anchor, so nothing is skipped; point there.
+- **R31** — `gh pr view <n> --json state,mergeCommit`; a task matching no area is reported `no mapped area`.
+
+### Risks
+
+- 5b must stay a pointer to 5a, or the count's meaning drifts again.
+- close.md step 11 prose and its unattended table row change together.
+- Respec specs-from-code, and work-tracking if close.md changes.
+
+## Outcome
+
+`/specs regen` no longer leaves seventeen places to guess. `--story` (and `close`'s regen offer) resolve a task with no
+`pr:` through the subject rule, so a `single-branch` repo no longer sends every story to the "which areas?" question.
+`shaped-by-unresolved` is one count, defined only in step 5a and the same on every area a run writes. A
+story's feature reaches only the areas its tasks touched. An unchanged area is restamped without review. The re-run
+skip applies only under `--all`. Pointers that named the wrong place now name the right one.
+
+- **Step-6 split:** 0/0 — no automated test reads prose, so the lint is a contract pin, not evidence. The evidence is
+  the cold re-read: TASK-393's second and third reads raised the seventeen points, and two re-reads of this fix raised
+  none of them.
+- **Judgement calls:** four behaviour changes (R17, R18, R20, R21) went to the user with recommendations, all accepted
+  (see *Decisions*). R19 and R24 were wording, so each got a clarifying clause rather than a "not a defect" record. R24
+  kept the minimal rewording instead of adding a "never landed" inventory to `tasks` § *Lifecycle*, which would have
+  widened the change into another skill.
+- **Siblings fixed:** `tasks/verbs/close.md` step 11 and its `--unattended` row (R18, R25); `specs/SKILL.md` (R29).
+- **Close review:** correctness failed once on `work-tracking.md`'s `--unattended` requirement, which still said close
+  skips the regen; fixed, with three warnings (close's question pointer, the circular `--story`/5a pointer, step 4's
+  heading) and the state-gate note.
+- **Flagged, not fixed:** eight older points the re-reads found → TASK-403. Run 2's fixes were not re-read.
+
+## Progress log
+
+- step 2 — picked; ranked above TASK-401 because key 3 (silence): R16 makes `/specs regen` stamp an inflated `shaped-by-unresolved` into every spec on a `single-branch` repo (every task has a null `pr:`), a plausible wrong number DV8 and Gate A read later, while TASK-401's silent case needs hybrid mode plus a queued merge; key 4 also favours it, since TASK-401 must first restructure a ~730-line file. Keys 6 (all share `contract-drift`) and 7 (both P2) did not discriminate
+- step 3 — verified: held. R15–R18, R20–R23 and R25–R31 hold as written against regen.md, SKILL.md and close.md; R19 (new vs spawn) and R24 (the "today" list) are wording, not contradictions — a caller with a task in flight files through spawn, and the list is the test's current result — so each gets a clarifying clause rather than a not-a-defect record. Siblings: `close.md` step 11 and its unattended-table row share R18 and R25's resolution
+- step 3b — planned: /tasks plan --no-grill (more than one file, three criteria)
+- step 4 — layer: local (this repo's own skill prose)
+- step 5 — fix in skills/specs/verbs/regen.md, skills/specs/SKILL.md (R29), skills/tasks/verbs/close.md step 11 and its unattended row (R18, R25); no automated test reads prose, so the check is the cold re-read; lint OK (20 skills)
+- step 6 — reverted fix: 0/0 failed (no automated test reads prose); fix-dependent = none; contract pins = skills-lint (passes with and without the fix). Evidence instead: cold re-reads 1 and 2 of the fixed text raised none of R15–R31 (record under Human test plan); their findings in new text were fixed, older ones spawned as TASK-403
+- step 7 — respecced specs-from-code (requirements changed: regen args, fan-out skip scope, classification + unchanged restamp, shaped-by derivation, provenance stamps) and work-tracking (story-close regen offer)
+- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log

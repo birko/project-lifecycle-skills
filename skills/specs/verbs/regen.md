@@ -6,11 +6,11 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
 - `<area> [<area> ...]` — regen the named area(s) from `.map.yml`.
 - `--all` — every area in the map (fan out; see step 3).
-- `--story STORY-NNN` — resolve areas from the story's merged work (the [[tasks]] `close` hook passes this): read the story's tasks, resolve their `pr:` commits/PRs to changed files (`git show -m --first-parent --name-only --format= <sha>` / `gh pr diff <n> --name-only`, the forms step 5a uses and says why), match against `.map.yml` globs. **Missing references** (a task with no `pr:`, or one that resolves to no files) → regenerate the areas the other tasks did resolve, and ask about the rest:
-  > **STORY-NNN's tasks <TASK-NNN, …> name no commit or PR I can resolve, so I can't tell which spec areas they changed. Which areas should I regenerate for them? Mapped areas: <area, …>. Answer with area names, or "none".**
+- `--story STORY-NNN` — resolve areas from the story's merged work (the [[tasks]] `close` hook passes this): read the story's tasks and resolve each one's changed files exactly as step 5a does, its state gate and reachability check included, so a `todo` or `cancelled` task leading a commit subject is a missing reference — its `pr:` when it holds a reference, otherwise the reachable commits whose subject leads with its id (on a `single-branch` project that is every task) — then match them against `.map.yml` globs. A task whose files match no area's globs regenerates nothing: report `no mapped area: <task id> — <its files>`. **Missing references** (a task neither path resolves, or one that resolves to no files) → regenerate the areas the other tasks did resolve, and ask about the rest:
+  > **<STORY-NNN | FEATURE-NNN>'s tasks <TASK-NNN, …> name no commit or PR I can resolve, so I can't tell which spec areas they changed. Which areas should I regenerate for them? Mapped areas: <area, …>. Answer with area names, or "none".**
 
-  **No answer, or nobody to ask:** regenerate no area for those tasks. Report `unresolved for STORY-NNN: <task ids> — no resolvable pr:; their areas were not regenerated`, so the caller can rerun `regen <area>` by name. Never pick areas by guessing from a title or a path a task mentions: a guessed area is a respec nobody asked for, and a missed one looks like an area with no changes. Also resolves the story's tasks' `feature:` links for step 5a's `shaped-by`.
-- `--feature FEATURE-NNN` — resolve areas from all of the feature's tasks (same mechanics); used by [[feature]] `review` Gate A.
+  **No answer, or nobody to ask:** regenerate no area for those tasks. Report `unresolved for <STORY-NNN | FEATURE-NNN>: <task ids> — no resolvable commit or PR; their areas were not regenerated`, so the caller can rerun `regen <area>` by name. Never pick areas by guessing from a title or a path a task mentions: a guessed area is a respec nobody asked for, and a missed one looks like an area with no changes. Also resolves the story's tasks' `feature:` links for step 5a's `shaped-by`.
+- `--feature FEATURE-NNN` — resolve areas from all of the feature's tasks (same mechanics, the feature's id in the question and the report); used by [[feature]] `review` Gate A.
 
 ## Steps
 
@@ -24,10 +24,11 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    about, since there was no earlier behaviour for it to change; suspected bugs are raised as step 4 says; and the spec is written only once accepted, as any other area is.
 
 3. **`--all` fan-out:** harvest areas in parallel via the Workflow tool (one agent per area, each returning the new spec body) where the runtime lets this run use it, by the runtime's own rule; otherwise harvest them one after another in this session, which changes the speed and nothing else. Then run the diff reviews **serially** — review is a human conversation, not a fan-out.
-   - **Write each area as soon as its review is accepted.** Carry an accepted area through step 5 (derive, stamp,
-     write) before the next review starts, so an interrupted run keeps every area already accepted; a run that wrote
+   - **Write each area as soon as its review is accepted.** Carry an accepted area through steps 5a–5d (derive,
+     stamp, write) before the next review starts, so an interrupted run keeps every area already accepted; a run that wrote
      nothing until the last review loses them all (FEATURE-004 D5, after OpenSpec v1.14.1).
-   - **A re-run skips what an earlier run already wrote.** Before harvesting, run [verify](verify.md)'s staleness
+   - **A re-run skips what an earlier run already wrote — under `--all` only.** A named area, or one `--story` or
+     `--feature` resolved, is always harvested, because naming it is the request (decided by the user, 2026-11-15, TASK-402). Before harvesting, run [verify](verify.md)'s staleness
      check for each area. An area is skipped only when all three hold: it is fresh; its resolved file list equals its
      spec's `sources:`; and **nothing it is harvested from has an uncommitted change** — `git status --porcelain --
      ':(glob)<glob>' ...` over its in-repo sources prints nothing, the same for each external source in its own repo
@@ -40,9 +41,10 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      code (the normal case, see *Edge cases*) reports exactly the edited areas `already current` and never harvests
      them. With it, the skip is correct on **any** run, not only a re-run after an interruption, so nothing has to
      recognise which run this is. One cost, accepted: an interrupted run whose sources are still uncommitted
-     harvests those areas again, and the stable-wording rule makes their diff empty.
+     harvests those areas again, and the stable-wording rule makes their diff empty. In a project without git the third
+     condition cannot be tested, so no area is skipped.
 
-4. **Diff review (per changed area):**
+4. **Diff review (per harvested area):**
    - **Show the diff one requirement at a time**, never as a whole-file diff, where a renamed or reworded requirement
      reads as a large change and hides the one clause that moved. Pair the old spec's `### Requirement:` blocks with
      the new one's, then list each entry under one class:
@@ -58,8 +60,8 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      replacement requirement often borrows its predecessor's name, and pairing on that hides a removal and an
      addition behind one rename (FEATURE-004 D2, after OpenSpec v1.15.0). A renamed block whose statement was also
      reworded does not match, so it shows as one removal and one addition, which is what happened to it. A block
-     unchanged in name and text is not listed. Changes outside the requirements (the Purpose, a stamp) follow in one
-     line each; the frontmatter stamps are never presented as behaviour.
+     unchanged in name and text is not listed. A Purpose change follows in one line. Stamps are not shown here and
+     are never presented as behaviour: steps 5a–5d compute them after acceptance.
    - **Name every scenario a surviving requirement lost.** For each **changed** or **renamed** requirement, compare
      the `#### Scenario:` names under it before and after (a renamed one against the scenarios under its old name).
      Each old scenario with no same-named scenario in the new block is listed under its requirement as
@@ -78,6 +80,8 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      - **Matches an approved decision** — when `--story`/`--feature` context resolves to features, check the diff against their `decisions.md` `approved`/`changed` rows. Match → clean.
      - **Intended anyway** — user confirms it's expected (e.g. covered by task acceptance criteria). Ask, once per change:
        > **This spec change has no approved decision behind it: <the change, one line>. Was it intended? Answer yes (and why, for example the task whose criteria cover it) or no.**
+
+       **No** → **Unexplained**.
 
        **No answer, or nobody to ask:** classify it **Unexplained**, add `nobody confirmed it was intended` to the
        finding, and report it with the offers below without acting on them. Never classify a change *Intended
@@ -105,11 +109,18 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      2026-10-08, 131 of this repo's 383 requirements already exceed it, which is why only new and changed ones are
      flagged (FEATURE-004 D1).
    - **Expected-but-missing:** in `--feature` context, an approved decision whose change does NOT appear in the diff means the feature isn't done — report it back to the caller ([[feature]] review treats it as a failed completeness check).
+   - **A caller with a task in flight** (today [[fix-next]] step 7) files what either offer here produces through
+     `/tasks spawn`, which runs `/tasks new` with that task's placement.
    - Suspected bugs found while harvesting: spec the behavior as-is and raise each one here:
      > **Suspected bug while harvesting <area>: <one line>. File it with `/tasks new`? Answer yes or no.**
 
      **No answer, or nobody to ask:** file nothing, and list it on step 7's findings line as
      `suspected bug, not filed: <one line>`. A task filed with nobody present is scope nobody chose.
+   - **An area whose diff lists no entry and no Purpose change is *unchanged*.** It counts as accepted without a review
+     or a question: it goes through steps 5a–5d with the existing spec's body kept as it is (a harvest that only reordered requirements
+     does not rewrite it), and step 7 reports it `restamped, no requirement
+     changed`. Leaving its stamps behind would keep it stale in [verify](verify.md), and every `--all` would harvest it
+     again (decided by the user, 2026-11-15, TASK-402).
    - **Accept or reject, per area**, once its entries are shown and classified:
      > **Write the regenerated spec for <area>? Answer accept or reject.**
 
@@ -123,7 +134,9 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
 5a. **Derive `shaped-by` (accepted areas only) — every regen, not only the flagged ones.** Union of three inputs, append-only:
    - the existing list (never drop a recorded feature — the spec body may still carry its behavior);
-   - any `--story`/`--feature`-resolved FEATURE-NNN;
+   - any `--story`/`--feature`-resolved FEATURE-NNN, **only for an area its own tasks' resolved files reach**. An area
+     the run reached another way (one the user named for tasks with no reference) gets nothing from the flag, and
+     those tasks count as unresolved: the flag is a scope, not evidence (decided by the user, 2026-11-15, TASK-402);
    - **features whose tasks touched this area's `sources`** — the evidence pass below.
 
    This third input is the one the [[roadmap]] DV8 rule reads, and its absence was a real defect: a `--all` regen resolves no flags, so `shaped-by` stayed `[]` on every area of a project and DV8 could only ever report a miss.
@@ -132,19 +145,20 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
    For each task with a non-null `feature:`:
 
-   **A declared `pr:` outranks the state field; an inferred commit does not.** Where the task declares its reference, the declaration *is* the evidence — verify it (next paragraph) and, if the state disagrees with a reference that landed, **report the contradiction rather than discarding the strongest link in the trail**. Where there is no declaration and the evidence is inferred from a commit message, the state has to corroborate it: a task whose state says the work never landed contributes nothing, because a commit naming it is then a mention by construction. **Resolve which states those are from the vocabulary [[tasks]] owns** — apply the test, never a second copy of the list, which would go quietly wrong the day that vocabulary gains a state. Today it resolves to `todo` (never started) and `cancelled` (abandoned); **`in-progress` passes** — work under way has landed whatever it has committed, and reachability is what proves that, not the label. Read the status in **both forms** [[tasks]] § *Lifecycle* defines: `verify` and `review` pass alike; a `blocked:` field changes nothing, since the test reads the state it sits on (a deferred merge is `in-progress` + `blocked`, and passes); an old-form `status: blocked` passes as it always did, because it is neither of the two. **Read the field with an anchored pattern — `^status:` — and take the value before any `#`.** Two comments sit near that field and each defeats a different sloppy read, so the pattern is given rather than the intent:
+   **A declared `pr:` outranks the state field; an inferred commit does not.** Where the task declares its reference, the declaration *is* the evidence — verify it (*Every path: the evidence must be reachable…*, below) and, if the state disagrees with a reference that landed, **report the contradiction rather than discarding the strongest link in the trail**. Where there is no declaration and the evidence is inferred from a commit message, the state has to corroborate it: a task whose state says the work never landed contributes nothing, because a commit naming it is then a mention by construction. **Resolve which states those are from the vocabulary [[tasks]] owns** — apply the test to each state's meaning there, rather than keeping a list of states here, which would go quietly wrong the day that vocabulary gains a state. Applied today, the test gives `todo` (never started) and `cancelled` (abandoned), and a state added later is tested the same way; **`in-progress` passes** — work under way has landed whatever it has committed, and reachability is what proves that, not the label. Read the status in **both forms** [[tasks]] § *Lifecycle* defines: `verify` and `review` pass alike; a `blocked:` field changes nothing, since the test reads the state it sits on (a deferred merge is `in-progress` + `blocked`, and passes); an old-form `status: blocked` passes as it always did, because it is neither of the two. **Read the field with an anchored pattern — `^status:` — and take the value before any `#`.** Two comments sit near that field and each defeats a different sloppy read, so the pattern is given rather than the intent:
      - a **trailing** comment on the field itself — a real task file writes `status: done  # merged 5414637e; 6 unit tests`, and a naive *line* match rejects every one of them;
      - a **leading** comment one line above, which the task template emits on every file, listing **every legal value** (`# status — one of: todo, in-progress, …`; its exact wording differs between template versions, and older files carry older wordings, so match it by being a comment, never by its text). Because it lists every value, an unanchored first match returns the comment and parses as `todo` — concluding the work never landed, for *every* template-generated task including the `done` ones. Anchoring to column 0 is **not** sufficient on its own if you scan the whole file, because a fenced example can sit at column 0 too; scope the read to the frontmatter between the first two `---` fences.
      - **The hazard is symmetric, and the write side is worse.** Measured 2026-08-23: a `/fix-next` run set a task to `in-progress` with an unanchored substring replace, hit the enum comment instead of the field, and ran the task to completion — fix, verification, a full `## Outcome` — while its frontmatter still read `todo`. A bad read yields a wrong answer; a bad write silently succeeds against the wrong line and leaves the record and the work claiming different states.
 
      A `status:` that is missing or unreadable fails the test — count the task unresolved rather than assuming either way. The test is the inferred-evidence gate, so this binds only a task with no `pr:`; a declared `pr:` that landed is evidence with or without a readable state.
 
-   **Every path: the evidence must be reachable from the harvested commit.** `shaped-by` claims a feature shaped *the code this spec was written from*, so a commit outside that history is not evidence however solid the reference looks. The fallback gets this for free — plain `git log`, **never `git log --all`**. The `pr:` paths do **not**, and that is where the rule is load-bearing: `git show <sha>` succeeds for any object in the repo and `gh pr diff <n>` works on a PR that is still open, so a task parked at `review` behind an unmerged branch would otherwise attribute files that are not in the harvested tree — the precise false positive this step exists to stop. Check it: `git merge-base --is-ancestor <sha> <generated-at>`; for a PR number, resolve its merge commit first and treat a PR that has not merged as no evidence. This is also what keeps `review` and `blocked` honest in both directions without a status guess.
+   **Every path: the evidence must be reachable from the harvested commit.** `shaped-by` claims a feature shaped *the code this spec was written from*, so a commit outside that history is not evidence however solid the reference looks. The fallback gets this for free — plain `git log`, **never `git log --all`**. The `pr:` paths do **not**, and that is where the rule is load-bearing: `git show <sha>` succeeds for any object in the repo and `gh pr diff <n>` works on a PR that is still open, so a task parked at `review` behind an unmerged branch would otherwise attribute files that are not in the harvested tree — the precise false positive this step exists to stop. Check it: `git merge-base --is-ancestor <sha> HEAD` — HEAD is the harvested commit, the one step 5d stamps as `generated-at`, so a first harvest checks the same way; a project without git runs no evidence pass (step 5b). For a PR number, `gh pr view <n> --json state,mergeCommit` first: a `state` other than `MERGED` is no evidence, otherwise check `mergeCommit.oid`. A PR that cannot be read (no `gh`, not authenticated, offline) is no evidence: count
+   the task unresolved and say why in step 7's confirmation. This is also what keeps `review` and `blocked` honest in both directions without a status guess.
 
    **Do not narrow the inferred-evidence gate to `done` alone.** Measured on a real project, `done`-only drops **27 of 96** attributions that are subject-authored and already in the tree — tasks parked at `review` (merged, manual sign-off open) and `blocked` (merge deferred) — while removing no false positive that the subject rule below had not already removed. Measured the other way: **10** attributions come from `todo`/`cancelled` tasks that nonetheless lead a commit subject. That is a self-contradicting trail, not evidence — count it unresolved and say so in step 7, rather than silently believing one side over the other.
 
    Then resolve its changed files in this order:
-   - **`pr:` holds a PR number** (hybrid GitHub projects — `close` writes either form) → `gh pr diff <n> --name-only`. Never hand a PR number to `git show`: it resolves to nothing and the task silently contributes no evidence. Same dual resolution `--story` already uses at the top of this file.
+   - **`pr:` holds a PR number** (hybrid GitHub projects — `close` writes either form) → `gh pr diff <n> --name-only`. Never hand a PR number to `git show`: it resolves to nothing and the task silently contributes no evidence. This step owns the resolution; `--story` at the top of this file uses it.
    - **`pr:` holds a commit SHA** → `git show -m --first-parent --name-only --format= <sha>`. **The `-m --first-parent` is required, not cosmetic:** under the PR-per-task default a task lands as a `--no-ff` merge, and plain `git show --name-only` on a merge commit prints **zero** files (verified on a real merge: `0` vs `7` files). Without it, exactly the tasks that followed the documented merge flow contribute nothing.
    - **`pr:` is null** → fall back to commit messages, but read **only the subject line**: `git log --format='%H%x1f%s' --grep '\bTASK-NNN\b'` — the `--grep` is a cheap prefilter over the whole message, and the `\b` boundaries stay, because without them `TASK-11` also matches `TASK-110`…`TASK-119` (measured: 22 false-positive commits vs 0 bounded). Then keep a commit **only when the first task id in its subject is this task's**, and run the same `git show` form on what survives.
      - **A mention is not authorship.** Message bodies cross-reference other work — a finding citing another finding, an out-of-scope line naming deferred work — so a whole-message match attributes a feature to an area on the strength of a sentence. Measured on the same slice as the table below (1414 first-parent commits, 543 of them naming a task): **197** name more than one task id, and 53 name more than one in the *subject* alone — which is why the tie-break is the id that leads. *Both* attributions this path produced for one area were mentions. A false `shaped-by` entry is worse than a missing one: [[roadmap]] DV8 and [[feature]] `review` Gate A read this field, so a wrong entry makes Gate A **pass** on a decision that never shipped, while a gap stays visible as a gap.
@@ -163,13 +177,13 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
    96 of 246 attributions survive — a rule that attributed nothing would be a different bug, so report both directions when you change this. The 150 removed were mentions or non-landed tasks, including both known false positives on the area that exposed the defect; `shaped-by-unresolved` rose 135 → 169, which is the honest price of the correction, not a regression.
 
-   **Attribute only on evidence.** A task the state gate rejects, or one with no `pr:` and no reachable commit leading its subject with the task id, contributes nothing — that is a gap in the trail, not proof that no feature shaped the area. The two rules above narrow what *counts* as evidence; neither licenses the alternative. Never infer provenance from an epic/story name, a folder, or a date range. Count these: that count is `shaped-by-unresolved`.
+   **Attribute only on evidence.** A task the state gate rejects, one whose declared `pr:` gives no evidence (not merged, not reachable, or unreadable — *Every path*, above), or one with no `pr:` and no reachable commit leading its subject with the task id, contributes nothing — that is a gap in the trail, not proof that no feature shaped the area. The two rules above narrow what *counts* as evidence; neither licenses the alternative. Never infer provenance from an epic/story name, a folder, or a date range. Count these: that count is `shaped-by-unresolved`.
 
    **Append-only cuts both ways.** Because the first input never drops a recorded feature, a stricter rule stops *new* bad attributions but cannot unwrite ones already stamped into a spec's frontmatter. Re-deriving an area's `shaped-by` from scratch to clean them breaks the append-only property — that is a separate, explicit decision with its own review, never something a routine regen does quietly.
 
 5b. **Stamp whether derivation ran, and how completely.** Two keys, because "did it run" and "how much did it see" are different questions and a consumer needs both:
    - `shaped-by-derived: true` when step 5a's evidence pass was computed, `false` when it could not be (no task tree, no git history). **An empty `shaped-by` means two very different things** — "derivation ran and found no feature" versus "nobody ever computed this" — and a consumer cannot tell them apart from the list alone. A spec written before this stamp existed has neither key; treat a missing `shaped-by-derived` as `false`.
-   - `shaped-by-unresolved: <N>` — how many feature-linked tasks contributed **no** evidence *under step 5a's rules*: no `pr:`, or a `pr:` that does not resolve into the harvested history, or commits that name the task without leading a subject, or a state that refuses inferred evidence. Keep this definition and step 5a in step — a count whose definition drifts from its producer is not reproducible from the file, which is the whole reason it is stamped. **`derived: true` on its own is not a claim of completeness**, and without this number a thin answer is indistinguishable from a thorough one — which is the same conflation `shaped-by-derived` exists to remove, one level down. Reporting it only in step 7's confirmation is not enough: that output is transient, while [[roadmap]] DV8 and [[feature]] `review` Gate A read the *file*, later, and would otherwise treat a 16%-evidence answer as authoritative. Measured shape on a real project: 133 of 159 feature-linked tasks unresolvable — a `shaped-by` derived from 16% of the trail, stamped `true`.
+   - `shaped-by-unresolved: <N>` — how many feature-linked tasks contributed **no** evidence, counted as step 5a's *Attribute only on evidence* paragraph counts them — never restated here, since a second list is what drifted. It counts tasks, not areas, so every area one run writes carries the same number. Keep this count and step 5a in step — a count whose definition drifts from its producer is not reproducible from the file, which is the whole reason it is stamped. **`derived: true` on its own is not a claim of completeness**, and without this number a thin answer is indistinguishable from a thorough one — which is the same conflation `shaped-by-derived` exists to remove, one level down. Reporting it only in step 7's confirmation is not enough: that output is transient, while [[roadmap]] DV8 and [[feature]] `review` Gate A read the *file*, later, and would otherwise treat a 16%-evidence answer as authoritative. Measured shape on a real project: 133 of 159 feature-linked tasks unresolvable — a `shaped-by` derived from 16% of the trail, stamped `true`.
      - `0` means genuinely complete. Omit the key only when `shaped-by-derived` is `false` (nothing ran, so there is nothing to count).
      - **Expect this number to rise** under step 5a's subject-scoped fallback and its state gate, and record the rise rather than reworking the rules to flatten it: the increase is mention-only attributions correctly refused, not evidence lost. A stricter rule that leaves the count untouched is the suspicious result, not the clean one.
      - A high count is **not** a reason to withhold the derived list — it's a reason to say how thin it is. Consumers weigh it; they don't get to be surprised by it.
@@ -202,7 +216,8 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    matches. Match each `ignore:` glob, like each `sources:` glob, against the file's path as `sources:` spells it —
    project-root-relative, `../` included — so `**/bin/**` reaches a sibling's `bin/` too, and an entry for one sibling
    only is written `../Acme.Data.Sql/**/*.Designer.cs` (decided by the user, 2026-11-15, TASK-393). A pathspec cannot
-   reach outside its repo, so apply that reading per root, as [verify](verify.md)'s *External sources* does: in an
+   reach outside its repo, so apply that reading per root, re-rooting as [verify](verify.md)'s *External sources* does
+   for `sources:` globs: in an
    external root, an entry carrying that root's prefix is matched with the prefix removed, an entry starting `**/` is
    matched as written, and any other entry does not apply, since its spelled path could never start with `../`. Two failure modes
    this closes, both measured on a real project:
@@ -224,10 +239,12 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    Report the count in step 7 even when it is zero — a check whose output is invisible when it passes is
    indistinguishable from one that never ran.
 
-7. **Confirm:** per area — regenerated / unchanged / rejected / already current (step 3's skip) / not written (step 4's unattended accept) / map stale (sources resolve to zero files) / too large (split suggested), the last two from *Edge cases*; findings raised, each with its outcome (step 4); each task whose state contradicts a `pr:` that landed (step 5a); unmapped count; and the two provenance numbers from step 5b (`shaped-by-derived`, `shaped-by-unresolved`) plus how many tasks the state gate rejected while a commit led its subject with their id — that last count is a trail contradiction someone should fix at the source, and it is invisible unless this step prints it. Suggest committing the spec changes with the related work (don't auto-commit).
+7. **Confirm:** per area — regenerated / restamped, no requirement changed / rejected / already current (step 3's skip) / not written (step 4's unattended accept) / map stale (sources resolve to zero files) / too large (split suggested), the last two from *Edge cases*; findings raised, each with its outcome (step 4); each task whose state contradicts a `pr:` that landed (step 5a); under `--story`/`--feature`, the `unresolved for` and `no mapped area` lines; each task counted unresolved because its PR
+   could not be read, and why (step 5a); each external repo whose HEAD could not be read (step 5c); a dirty working tree
+   (*Edge cases*); unmapped count; and the two provenance numbers from step 5b (`shaped-by-derived`, `shaped-by-unresolved`) plus how many tasks the state gate rejected while a commit led its subject with their id — that last count is a trail contradiction someone should fix at the source, and it is invisible unless this step prints it. Suggest committing the spec changes with the related work (don't auto-commit).
 
 ## Edge cases
 
 - **Area's sources resolve to zero files** — the map is stale (code moved/renamed); report it and suggest the map fix instead of writing an empty spec.
 - **Dirty working tree** — harvest reads the tree as it is, so `generated-at` names HEAD while the spec was written from content that HEAD does not contain. Note it in the confirmation. This is the normal case, not an unusual one: you regen after editing, and step 7 has you commit the spec with that work. **The staleness math does not fix itself once the work is committed** — [verify](verify.md) compensates by anchoring on the later of `generated-at` and the spec's own last commit. That is where the ordering hazard is handled; do not "fix" it by re-stamping here (step 5d's note says why).
-- **Huge area** (sources exceed what one read pass can hold) — that's a map-granularity smell; suggest splitting the area rather than spec-ing a summary of a summary. Write no spec for it, report it as step 7's *too large*, and carry on with the other areas.
+- **Huge area** (sources this run cannot read whole in one pass, so a harvest would have to summarise them; the test is the run's own, as the Workflow tool's is in step 3, not a number) — that's a map-granularity smell; suggest splitting the area rather than spec-ing a summary of a summary. Write no spec for it, report it as step 7's *too large*, and carry on with the other areas.
