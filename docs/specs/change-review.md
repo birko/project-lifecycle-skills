@@ -1,6 +1,6 @@
 ---
 area: change-review
-generated-at: baeee8279a78b0688f619b131132d27effeae227
+generated-at: aa9dcf0232a412855fd49d94414eca9468c98867
 generated-on: 2026-11-15
 sources:
   - skills-pi/code-review/SKILL.md

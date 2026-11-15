@@ -1,6 +1,6 @@
 ---
 area: glossary-and-adrs
-generated-at: c74e8d03c8c25bbd547b970bb073b364f36014c1
+generated-at: aa9dcf0232a412855fd49d94414eca9468c98867
 generated-on: 2026-11-15
 sources:
   - skills/domain/SKILL.md
