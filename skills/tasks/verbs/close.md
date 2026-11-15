@@ -547,6 +547,15 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
     remote. Print the task's new status instead, and name the owning verbs (`/tasks triage`,
     `/feature status`) for a person to refresh the shared copies through an ordinary PR.
 
+    **"With an upstream" means a remote and `integration: pr-per-task`, here and wherever another verb points
+    at this step.** The default branch tracks a remote (`<default>@{upstream}`, derived every run) **and** the
+    project declares `integration: pr-per-task` in `tasks/.config.yml`, read as a declaration and never inferred.
+    An absent `integration:` is treated as `pr-per-task`, the stricter reading, so an undeclared project keeps
+    today's behaviour. Under `integration: single-branch` there is no task branch and no PR to land anything
+    through: the default branch is where all work is committed and pushed, so every rule gated on an upstream
+    reads as **no upstream** — the dashboard and rollups, a container close's record and a feature gate's record
+    are committed on the default branch like the work itself (TASK-385).
+
     **Every file steps 10–11 write is committed by a named step, or the close says it was not.** A
     generated file written after the last commit leaves a dirty tree no step owns, and the next `pick`,
     `close` or [[fix-next]] run meets it as somebody's uncommitted work. Which commit carries it is read
@@ -631,8 +640,8 @@ Container closes are simpler than task closes — no human-test plan, no merge g
    `git commit --only -m "chore: close STORY-NNN" -- <those files>` (`EPIC-NNN` for an epic). The subject
    does not lead with the id, so [[specs]] attributes no behaviour to it: a container close changes no
    code. Without this step the flip floats uncommitted, and the next close's clean-tree check finds it.
-   **With an upstream, the record goes on a branch of its own**, because nothing is committed on the default
-   branch (step 10). Left in the main copy instead, it is carried silently onto the next task branch and back,
+   **With an upstream (step 10's definition: a remote and `integration: pr-per-task`), the record goes on a
+   branch of its own**, because nothing is committed on the default branch (step 10). Left in the main copy instead, it is carried silently onto the next task branch and back,
    and nothing ever lands it. Measured on TASK-296's fixture: six files sat uncommitted through a close, a
    review, a pick and a merge, and no verb mentioned them again. **This is the record-branch rule, and
    [[feature]] `review` step 5b and `decide` step 6 follow it too**, each with its own files and subject. The commit is made in a

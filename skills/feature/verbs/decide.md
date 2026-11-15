@@ -52,13 +52,13 @@ Walk the `proposed` decisions (and revisit older ones) and record the stakeholde
      any file the ripple trace edited, `tasks/README.md` when `triage` ran, and `status.md` and
      `docs/features/README.md` from step 5. A run where every row went unanswered changed no row, so step 5 did
      not run: it wrote nothing and commits nothing.
-   - **Git repo, no upstream** (`git rev-parse --abbrev-ref <default>@{upstream}` fails) → commit exactly
+   - **Git repo, no upstream** (`git rev-parse --abbrev-ref <default>@{upstream}` fails, **or** the project declares `integration: single-branch`, [[tasks]] `close` step 10) → commit exactly
      those files and nothing else from the index:
      `git commit --only -m "chore: decide FEATURE-NNN" -- <the files written>`, after `git add -- <each written file git
      does not track yet>` (`status.md` on a first rollup, say), since `--only` refuses a path git has never seen. The subject does not lead
      with a task id, so [[specs]] attributes no behaviour to it: a verdict changes no code, and a reverted
      task's own behaviour is attributed when that task closes again. No `Co-Authored-By:` trailer.
-   - **With an upstream** → commit the same files on `record/FEATURE-NNN`, by the record-branch rule in
+   - **With an upstream** (as [[tasks]] `close` step 10 defines it: a remote **and** `integration: pr-per-task`) → commit the same files on `record/FEATURE-NNN`, by the record-branch rule in
      [[tasks]] `close` § *Closing a STORY / EPIC* step 5, with the subject above. It is the branch name a
      review uses, on purpose: both write the same `decisions.md`, so a decide and a review of one feature
      must not race, and that rule stops the second with `record/FEATURE-NNN exists, land it first`.
@@ -148,7 +148,7 @@ never a silent edit:
    it is not. Roll each reverted task's parents up by
    [[tasks]] § *Roll status up to parents* (the reopening direction). Then re-run `/feature status` so
    `status.md` and the index recompute, and chain [[tasks]] `triage` so `tasks/README.md` shows the reverted
-   tasks. With an upstream the dashboard rides on `record/FEATURE-NNN` with the rest (step 6), as it does for
+   tasks. With an upstream (step 6's sense) the dashboard rides on `record/FEATURE-NNN` with the rest (step 6), as it does for
    a review, and never stays on the default branch. The
    revert touches `idea.md`, the task file(s), `status.md`, the index and the dashboard, plus any parent it
    reopened, and isn't done until they all agree and step 6 has committed them.

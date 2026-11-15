@@ -63,7 +63,7 @@ Three checks before a feature is called done: it's **complete** (every decision 
      later is covered too.
      **A park changes the task tree too, so also chain [[tasks]] `triage`** whenever step 5 parked a task or
      reopened a container. Otherwise the review's commit carries a `tasks/README.md` that contradicts the task
-     files committed beside it. With an upstream the dashboard rides on `record/FEATURE-NNN` with the rest
+     files committed beside it. With an upstream (step 5b's sense) the dashboard rides on `record/FEATURE-NNN` with the rest
      (step 5b), like `status.md` and the index. Left off, the parked task files would land beside a stale
      dashboard, and a conflict between two record branches' dashboards is fixed by re-running `triage`, while
      a stale one goes unnoticed. `triage`'s own rule skips it inside a task's linked worktree.
@@ -82,14 +82,14 @@ Three checks before a feature is called done: it's **complete** (every decision 
      `decisions.md` when a History line was added, `idea.md` when step 5 changed its `status:`, each task
      file step 5 parked at `verify`, each `STORY.md` or `EPIC.md` the park reopened, `tasks/README.md` when `triage` ran, and `status.md` and `docs/features/README.md` when `/feature status` ran. A run that wrote nothing, such as
      Gate A stopping on open tasks, has nothing to commit.
-   - **Git repo, no upstream** (`git rev-parse --abbrev-ref <default>@{upstream}` fails) → commit exactly
+   - **Git repo, no upstream** (`git rev-parse --abbrev-ref <default>@{upstream}` fails, **or** the project declares `integration: single-branch`, [[tasks]] `close` step 10) → commit exactly
      those files and nothing else from the index:
      `git add -- <each written file git does not track yet>` (a first review's `status.md`, say), since `--only`
      refuses a path git has never seen, then
      `git commit --only -m "chore: review FEATURE-NNN" -- <the files written>`. The subject does not lead
      with a task id, so [[specs]] attributes no behaviour to it: a review changes no code. No
      `Co-Authored-By:` trailer.
-   - **With an upstream** → commit the same files on a branch of their own, `record/FEATURE-NNN`, by the
+   - **With an upstream** (as [[tasks]] `close` step 10 defines it: a remote **and** `integration: pr-per-task`) → commit the same files on a branch of their own, `record/FEATURE-NNN`, by the
      record-branch rule in [[tasks]] `close` § *Closing a STORY / EPIC* step 5, with the subject above. A
      review's record must not be committed on a default branch that has to mirror its remote, and left in the
      main copy it is carried silently onto the next task branch and never landed. Step 6 names the pushed

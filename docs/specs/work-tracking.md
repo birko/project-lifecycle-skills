@@ -709,6 +709,16 @@ The system SHALL, on a `pr-per-task` close on a task branch, ask whether to merg
 - **When** the user declines the merge
 - **Then** the task stays `in-progress` with a quoted merge-deferred `blocked:` field and `TASK-070` in `depends-on`, and its issue stays open
 
+### Requirement: The upstream rules apply only to a pr-per-task project
+
+The system SHALL treat a default branch as having an upstream, for every rule that withholds a write from the default branch or puts a record on a `record/<ID>` branch, only when it tracks a remote and the project declares `integration: pr-per-task`, an absent `integration:` read as `pr-per-task`; under `integration: single-branch` those rules SHALL read as no upstream, so the dashboard, rollups, container-close records and feature-gate records are committed on the default branch with the work.
+
+#### Scenario: A single-branch project with a remote
+
+- **Given** a project declaring `integration: single-branch` whose `main` tracks `origin/main`
+- **When** `/feature decide` records a verdict
+- **Then** it commits `chore: decide FEATURE-NNN` on `main` and opens no `record/FEATURE-NNN` branch
+
 ### Requirement: A blocked task cannot be closed
 
 The system SHALL ask, when closing a task blocked in either form, whether to unblock and close; with no answer, nobody present, or `--unattended`, it SHALL print `not closed: TASK-NNN is blocked: <reason>` and write nothing. An already `done` or `cancelled` task SHALL prompt to reopen interactively and be refused under `--unattended`, except an unmerged close (task branch reads `done`, the default branch does not), which resumes the merge without asking. A `done` or `verify` in the working copy that `HEAD`'s copy does not carry SHALL NOT count as a closed record: the system SHALL read the status from `HEAD`'s copy (`todo` when it has none) and run the close again from deciding where it runs, review passes included, under `--unattended` too; an uncommitted `in-progress`, `cancelled` or `blocked:` SHALL be read as written.

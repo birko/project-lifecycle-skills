@@ -79,13 +79,13 @@ Produce something a project manager or end user can look at and react to, so dec
    spike's pointer note), `idea.md` for the `## Prototype` line, `decisions.md` when step 4 added History lines or
    `proposed` rows, and `status.md` and `docs/features/README.md` from the status chain. A spike's own commits stay on
    its `spike/` branch; this step commits none of them.
-   - **Git repo, no upstream** (`git rev-parse --abbrev-ref <default>@{upstream}` fails, `<default>` as [[tasks]]
+   - **Git repo, no upstream** (`git rev-parse --abbrev-ref <default>@{upstream}` fails, **or** the project declares `integration: single-branch`, [[tasks]] `close` step 10, `<default>` as [[tasks]]
      § *The default branch is derived* defines it) → first `git add -- <each written file git does not track yet>`
      (the artifact, and `status.md` on a first run), since `--only` refuses a path git has never seen, then
      `git commit --only -m "chore: prototype FEATURE-NNN" -- <the files written>`. The
      subject does not lead with a task id, so [[specs]] attributes no behaviour to it: a prototype changes no product
      code. No `Co-Authored-By:` trailer.
-   - **With an upstream** → the same files on `record/FEATURE-NNN`, by the record-branch rule in [[tasks]] `close`
+   - **With an upstream** (as [[tasks]] `close` step 10 defines it: a remote **and** `integration: pr-per-task`) → the same files on `record/FEATURE-NNN`, by the record-branch rule in [[tasks]] `close`
      § *Closing a STORY / EPIC* step 5, with the subject above. It is the branch [decide](decide.md) and
      [review](review.md) use, on purpose: all three write `decisions.md`, so they must not race, and that rule stops
      the second with `record/FEATURE-NNN exists, land it first`.
