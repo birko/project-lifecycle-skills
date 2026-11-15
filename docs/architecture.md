@@ -117,5 +117,11 @@ real content rather than scaffolded) · `tasks/` (EPIC-001 and its stories) · `
 
 There is nothing to compile, so correctness is checked two ways:
 
-1. **`skills-lint`** (CI, and runnable locally) — frontmatter present and matching the folder, every `[[link]]` resolves to a real skill, every file a `SKILL.md` references exists. It catches the repo's most likely silent defect: a reference to something that was renamed or never written.
+1. **`skills-lint`** (CI, and runnable locally) — frontmatter present and matching the folder, every `[[link]]` resolves to a real skill, every file a `SKILL.md` references exists, and the generated specs in `docs/specs/` keep their shape. AGENTS.md § Testing lists every check. It catches the repo's most likely silent defect: a reference to something that was renamed or never written.
 2. **Drills** — install a changed skill and run it end-to-end against a real repository. The lint proves the wiring; only a drill proves the prose works. Non-trivial skill changes carry the drill as their task's `## Human test plan`.
+
+## Watching upstream
+
+`.github/workflows/openspec-watch.yml` runs weekly and opens one issue, labelled `upstream: openspec`, per new
+OpenSpec release, so someone reads it for lessons worth taking into `/specs`. It changes nothing in the repo by itself;
+the issues are the record, and closing one marks the release as read (FEATURE-004 D7, D10).

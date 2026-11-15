@@ -11,7 +11,7 @@ sources:
   - skills/specs/verbs/regen.md
   - skills/specs/verbs/show.md
   - skills/specs/verbs/verify.md
-shaped-by: [FEATURE-003]
+shaped-by: [FEATURE-003, FEATURE-004]
 shaped-by-derived: true
 shaped-by-unresolved: 7
 ---

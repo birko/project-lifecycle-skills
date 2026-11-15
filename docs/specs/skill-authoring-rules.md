@@ -5,7 +5,7 @@ generated-on: 2026-11-15
 sources:
   - .github/workflows/skills-lint-test.sh
   - .github/workflows/skills-lint.sh
-shaped-by: [FEATURE-002]
+shaped-by: [FEATURE-002, FEATURE-004]
 shaped-by-derived: true
 shaped-by-unresolved: 5
 ---
