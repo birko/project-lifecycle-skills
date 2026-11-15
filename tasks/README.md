@@ -1,8 +1,8 @@
 # Tasks — project-lifecycle-skills
 
-> Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
+> ⚠ **Feature drift (2):** specs/change-review DV7 1 source changed since 97c1ab7, specs/glossary-and-adrs DV7 1 source changed since 1da066a — run `/roadmap --check`.
 
-_Generated 2026-11-15 19:00. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-15 19:03. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
@@ -10,10 +10,10 @@ _Generated 2026-11-15 19:00. Run `/tasks triage` to refresh. **Do not hand-edit*
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 1                  | —                   |
 | todo         | —                  | —                  | 7                   |
-| in-progress  | 4                  | 5                  | 0                   |
+| in-progress  | 4                  | 4                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 7                  | 24                 | 373                 |
+| done         | 7                  | 25                 | 373                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
 `todo` by priority: 5× P2 · 2× P3.
@@ -28,7 +28,7 @@ _None_
 
 ## Tree
 
-> Parents out of step (4): EPIC-003 in-progress, every child closed → `/tasks close EPIC-003`, or keep it open; STORY-008 in-progress, every child closed → `/tasks close STORY-008`, or keep it open; STORY-027 in-progress, every child closed → `/tasks close STORY-027`, or keep it open; STORY-029 in-progress, every child closed → `/tasks close STORY-029`, or keep it open.
+> Parents out of step (3): EPIC-003 in-progress, every child closed → `/tasks close EPIC-003`, or keep it open; STORY-027 in-progress, every child closed → `/tasks close STORY-027`, or keep it open; STORY-029 in-progress, every child closed → `/tasks close STORY-029`, or keep it open.
 
 - EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (50/52 tasks done)
   - STORY-001 Bootstrap the universal layer on this repo — done (1/1 done)
@@ -87,7 +87,7 @@ _None_
     - [x] TASK-266 Classes 1 and 4 both fire on co-change across modules, so one finding gets two different keys
     - [x] TASK-267 Whether a candidate "concerns one member" is a judgement, so two runs key one finding differently
     - [x] TASK-270 `intake` cannot file an epic for a small architecture run, or a new epic for its re-run
-  - STORY-008 Harvest the skill set's own specs — in-progress (6/6 done)
+  - STORY-008 Harvest the skill set's own specs — done (6/6 done)
     - [x] TASK-079 `/specs init` — build the area map, and turn the spec layer on
     - [x] TASK-080 `/specs regen` — generate the specs, and review the diff as the deliverable
     - [x] TASK-104 Merge the three diff-review areas into one, because that is how they are used
