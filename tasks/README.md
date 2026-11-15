@@ -10,10 +10,10 @@ _Generated 2026-11-15 19:03. Run `/tasks triage` to refresh. **Do not hand-edit*
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 1                  | —                   |
 | todo         | —                  | —                  | 7                   |
-| in-progress  | 4                  | 4                  | 0                   |
+| in-progress  | 4                  | 3                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 7                  | 25                 | 373                 |
+| done         | 7                  | 26                 | 373                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
 `todo` by priority: 5× P2 · 2× P3.
@@ -28,7 +28,7 @@ _None_
 
 ## Tree
 
-> Parents out of step (3): EPIC-003 in-progress, every child closed → `/tasks close EPIC-003`, or keep it open; STORY-027 in-progress, every child closed → `/tasks close STORY-027`, or keep it open; STORY-029 in-progress, every child closed → `/tasks close STORY-029`, or keep it open.
+> Parents out of step (3): EPIC-003 in-progress, every child closed → `/tasks close EPIC-003`, or keep it open; EPIC-009 in-progress, every child closed → `/tasks close EPIC-009`, or keep it open; STORY-029 in-progress, every child closed → `/tasks close STORY-029`, or keep it open.
 
 - EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (50/52 tasks done)
   - STORY-001 Bootstrap the universal layer on this repo — done (1/1 done)
@@ -155,7 +155,7 @@ _None_
     - [x] TASK-287 `/specs regen` flags a requirement it writes or rewrites past ~500 characters · FEATURE-004
     - [x] TASK-288 `/specs regen --all` writes each area as soon as its review is accepted · FEATURE-004
     - [x] TASK-289 `/specs regen` keeps a spec file's existing line endings · FEATURE-004
-  - STORY-027 Checks that do not depend on anyone running the skill — in-progress (2/2 done)
+  - STORY-027 Checks that do not depend on anyone running the skill — done (2/2 done)
     - [x] TASK-290 `skills-lint.sh` fails a structurally broken spec file · FEATURE-004
     - [x] TASK-291 A weekly workflow opens one labelled issue per new OpenSpec release · FEATURE-004
 - EPIC-011 Skills review 2026-11 — in-progress (11/16 tasks done)
