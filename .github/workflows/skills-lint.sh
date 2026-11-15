@@ -55,6 +55,14 @@ exists_exact() {
   [ -n "$(find "$d" -maxdepth 1 -name "$b" 2>/dev/null)" ]
 }
 
+# A broken strip_noise prints nothing, and checks 2, 3 and 10 would each read that as a clean file (TASK-399).
+probe=$(mktemp)
+printf 'a\n```\nb\n```\nc `d` e\n' > "$probe"
+if [ "$(strip_noise "$probe" 2>/dev/null)" != "$(printf 'a\n\n\n\nc  e')" ]; then
+  err "strip_noise is broken — checks 2, 3 and 10 read every file through it and would pass with nothing read"
+fi
+rm -f "$probe"
+
 for tree in skills skills-pi; do
   [ -d "$tree" ] || err "expected tree '$tree' is missing — the lint would pass vacuously"
 done
@@ -370,9 +378,8 @@ printf '== 10. spec files are well formed ==\n'
 spec_bad=0
 if [ -d docs/specs ]; then
   while IFS= read -r f; do
-    while IFS=$'\t' read -r ln msg; do
-      err "$f:$ln $msg"; spec_bad=1
-    done < <(strip_noise "$f" | tr -d '\r' | awk '
+    # Read into a variable, not a process substitution, so a pipeline that fails is seen rather than read as no findings.
+    findings=$(strip_noise "$f" | tr -d '\r' | awk '
       function endscen() {
         if (st == "scen" && !((g || w) && t))
           printf "%d\tscenario \"%s\" needs a Given or When line and a Then line\n", sl, sn
@@ -409,7 +416,17 @@ if [ -d docs/specs ]; then
       st == "reqs" { printf "%d\tprose before the first requirement: %s\n", NR, substr($0, 1, 60); next }
       st == "scen" { if (/\*\*Given\*\*/) g = 1; if (/\*\*When\*\*/) w = 1; if (/\*\*Then\*\*/) t = 1; next }
       END { endscen(); endpurpose() }
-    ')
+    ' 2>&1)
+    rc=$?
+    if [ "$rc" -ne 0 ]; then
+      why=$(printf '%s' "$findings" | head -1)
+      err "check 10 could not read $f — its pipeline exited $rc${why:+: $why}"; spec_bad=1
+      continue
+    fi
+    while IFS=$'\t' read -r ln msg; do
+      [ -n "$ln" ] || continue
+      err "$f:$ln $msg"; spec_bad=1
+    done <<< "$findings"
   done < <(find docs/specs -maxdepth 1 -name '*.md' | sort)
   [ "$spec_bad" -eq 0 ] && printf '  every spec file is well formed\n'
 else

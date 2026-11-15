@@ -374,7 +374,7 @@ The test suite SHALL build a fresh fixture for every case: a copy of the lint pl
 
 ### Requirement: Spec files are well formed
 
-The system SHALL check every `docs/specs/*.md`, ignoring frontmatter, fenced blocks and HTML comment blocks, and SHALL fail the run naming the file and its own line number, counting the lines of any ignored block, when: `## Purpose` is empty or holds a `{{` placeholder; a scenario lacks a Given or When line, or a Then line; two requirement names in one spec differ only in case; a heading has no space after its `#` run; a heading is not one of the title, `## Purpose`, `## Requirements`, `### Requirement:` or `#### Scenario:` under a requirement; or prose sits between `## Requirements` and the first requirement. A closing `#` run SHALL be read as the plain heading. With no `docs/specs/` it SHALL say there is nothing to check.
+The system SHALL check every `docs/specs/*.md`, ignoring frontmatter, fenced blocks and HTML comment blocks, and SHALL fail the run naming the file and its own line number, counting the lines of any ignored block, when: `## Purpose` is empty or holds a `{{` placeholder; a scenario lacks a Given or When line, or a Then line; two requirement names in one spec differ only in case; a heading has no space after its `#` run; a heading is not one of the title, `## Purpose`, `## Requirements`, `### Requirement:` or `#### Scenario:` under a requirement; or prose sits between `## Requirements` and the first requirement. A closing `#` run SHALL be read as the plain heading. With no `docs/specs/` it SHALL say there is nothing to check. When the pipeline that produces a file's findings fails, it SHALL fail the run naming check 10 and the file, never reading the empty output as a well-formed spec; and before any check, it SHALL fail the run when the shared fence-and-code stripper does not produce its known output, since checks 2, 3 and 10 read every file through it.
 
 #### Scenario: A scenario with no outcome
 
@@ -393,3 +393,9 @@ The system SHALL check every `docs/specs/*.md`, ignoring frontmatter, fenced blo
 - **Given** a spec whose Purpose holds a three-line fenced block, with prose at line 17 between `## Requirements` and the first requirement
 - **When** the lint runs
 - **Then** it reports `core.md:17`, the line in the file, not a number shortened by the fence
+
+#### Scenario: A broken check program
+
+- **Given** a lint whose check-10 awk program no longer parses
+- **When** the lint runs over a well-formed spec
+- **Then** it fails with `check 10 could not read docs/specs/core.md`, rather than reporting every spec well formed

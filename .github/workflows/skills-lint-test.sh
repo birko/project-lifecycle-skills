@@ -631,6 +631,11 @@ case_is           "[10] a closed heading reads as plain"        0 m_specclosed
 case_fails_saying "[10] an unrecognised section"                 m_specunknown "unrecognised section"
 case_fails_saying "[10] prose before the first requirement"      m_specprose   "prose before the first requirement"
 case_fails_saying "[10] a line number after a fence is the file's own" m_specfenceline "core.md:17 prose before the first requirement"
+# A broken awk program must fail the gate, not empty it: the mutation edits the fixture's copy of the lint (TASK-399).
+m_check10awk()  { m_specok "$1"; sed -i 's/function endscen() {/function endscen( {/' "$1/.github/workflows/skills-lint.sh"; }
+m_stripawk()    { sed -i 's/n = length(f)$/n = length(f/' "$1/.github/workflows/skills-lint.sh"; }
+case_fails_saying "[10] check 10's own awk failing fails the check" m_check10awk "check 10 could not read docs/specs/core.md"
+case_fails_saying "[all] strip_noise failing fails the run"     m_stripawk    "strip_noise is broken"
 
 # TASK-384: a line opening with inline triple-backtick code is not a fence.
 m_inlinefence() { printf '\n%s%s%snpm test%s%s%s runs the suite.\n\nSee [[beta]].\n' "$bt" "$bt" "$bt" "$bt" "$bt" "$bt" >> "$1/skills/alpha/SKILL.md"; }

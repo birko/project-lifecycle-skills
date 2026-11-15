@@ -544,15 +544,15 @@ is what separates a finding from a taste (FEATURE-002 D10). Obtaining a reader t
 
 | File | Verdict under the destination search | Lines | Comment lines | Longest run |
 |---|---|---|---|---|
-| `.github/workflows/skills-lint.sh` | **passes** — TASK-252's last reader pair agreed on nothing here; checks 8, 9 and 10 added since, and TASK-278's two check-1 comments (mechanism, and a pointer to the measurement) TASK-290's check-10 pointer and TASK-391's `strip_noise` line-number note not yet walked by a pair | 426 | 123 (29%) | 22 |
-| `.github/workflows/skills-lint-test.sh` | **passes** — TASK-252's last reader pair agreed on one comment (its own check-8 note), cut to a pointer; two more cut by the pair before; TASK-278's two case-group comments, TASK-029's one and TASK-290's one not yet walked by a pair | 642 | 104 (16%) | 7 |
+| `.github/workflows/skills-lint.sh` | **passes** — TASK-252's last reader pair agreed on nothing here; checks 8, 9 and 10 added since, and TASK-278's two check-1 comments (mechanism, and a pointer to the measurement) TASK-290's check-10 pointer and TASK-391's `strip_noise` line-number note and TASK-399's two (the `strip_noise` self-test, check 10's capture) not yet walked by a pair | 443 | 125 (28%) | 22 |
+| `.github/workflows/skills-lint-test.sh` | **passes** — TASK-252's last reader pair agreed on one comment (its own check-8 note), cut to a pointer; two more cut by the pair before; TASK-278's two case-group comments, TASK-029's one, TASK-290's one and TASK-399's one not yet walked by a pair | 647 | 105 (16%) | 7 |
 | `pi-install.sh` | **passes** — mechanism and pointers only; the restated line removed by TASK-166 | 49 | 6 (12%) | 5 |
 | `pi-install.ps1` | **passes** — same shape as `pi-install.sh`; TASK-277's `Resolve-Real` comment is mechanism | 61 | 5 (8%) | 4 |
 | `install.sh` | **passes** — mechanism and pointer only (TASK-148); TASK-277's Git Bash line is mechanism too | 46 | 6 (13%) | 5 |
 | `install.ps1` | **passes** — same shape as `install.sh` | 55 | 5 (9%) | 4 |
 
-Counts re-measured 2026-11-15 (nineteenth time — after TASK-391) with `wc -l` and `grep -cE '^[[:space:]]*#'` — **which counts the
-shebang**, so a re-run excluding `#!` gets 122 / 103 / 5 / 5 for the four shell scripts and will look
+Counts re-measured 2026-11-15 (twentieth time — after TASK-399) with `wc -l` and `grep -cE '^[[:space:]]*#'` — **which counts the
+shebang**, so a re-run excluding `#!` gets 124 / 104 / 5 / 5 for the four shell scripts and will look
 stale unless it uses the same command. Longest run is the longest unbroken sequence matching that
 same pattern. The counts are context for where to look; they are **not** the verdict, and the
 2026-09-19 row for `skills-lint.sh` (288 / 123 / 35) had already gone stale through ordinary edits
