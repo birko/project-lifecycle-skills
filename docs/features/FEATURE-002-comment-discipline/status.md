@@ -1,6 +1,6 @@
 ---
 id: FEATURE-002
-generated: 2026-11-15 12:51
+generated: 2026-11-15 14:16
 ---
 
 # Comment discipline — keep the source free of everything that belongs elsewhere — Status

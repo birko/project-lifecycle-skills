@@ -3,7 +3,7 @@ id: FEATURE-004
 created: 2026-10-08
 owner: František Bereň
 # status — one of: idea, review (built, sign-off pending), done, dropped, superseded
-status: idea
+status: done
 ---
 
 # Specs learn from OpenSpec — reviewable regen diffs, checked spec files, and a watch on upstream

@@ -1,6 +1,6 @@
 ---
 id: FEATURE-003
-generated: 2026-11-15 12:51
+generated: 2026-11-15 14:16
 ---
 
 # Task states follow common practice — "blocked" becomes a flag — Status

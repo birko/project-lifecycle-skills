@@ -1,6 +1,6 @@
 ---
 id: FEATURE-001
-generated: 2026-11-15 12:51
+generated: 2026-11-15 14:16
 ---
 
 # Task worktrees — run a task in its own checkout — Status

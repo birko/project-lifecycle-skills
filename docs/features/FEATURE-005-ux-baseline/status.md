@@ -1,6 +1,6 @@
 ---
 id: FEATURE-005
-generated: 2026-11-15 12:51
+generated: 2026-11-15 14:16
 ---
 
 # UX baseline for UI review and prototypes — Status
