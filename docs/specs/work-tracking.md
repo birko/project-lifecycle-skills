@@ -1,6 +1,6 @@
 ---
 area: work-tracking
-generated-at: 4f2c45ec899c9d4f34e331ea9e12466b4f09ce0a
+generated-at: 88ab1a56f16b5822d52b5d60fe98b9846ea21526
 generated-on: 2026-11-15
 sources:
   - skills/tasks/SKILL.md
@@ -909,13 +909,25 @@ The system SHALL, after any child status or placement change, or the creation of
 
 ### Requirement: Moving a task or story
 
-The system SHALL re-home one or more tasks or stories under a story, an epic or the loose folder by moving the file (with history-preserving move under git) and updating `parent:` with a frontmatter-anchored edit, after confirming a plan line per move. It SHALL refuse an unknown id, an epic as the moved item, a missing destination (never creating one), a task as destination, and a story under a story. It SHALL roll up the parents on both sides, report each parent changed and each checked and left alone, keep status and body untouched, and warn when a review finding is moved to loose. `--dry-run` writes nothing.
+The system SHALL re-home one or more tasks or stories under a story, an epic or the loose folder by moving the file (with history-preserving move under git) and updating `parent:` with a frontmatter-anchored edit, after confirming a plan line per move. It SHALL refuse an unknown id, an epic as the moved item, a missing destination (never creating one), a task as destination, and a story under a story. It SHALL roll up the parents on both sides, report each parent changed and each checked and left alone, keep status and body untouched, and warn when a review finding is moved to loose. A task not `done` or `cancelled` moved under a story carrying a `Waits on` line SHALL inherit each id it names into `depends-on:` (and its own id into the `blocks:` of each task named), as a task created there would, with each inherited id reported and an `in-progress` one reported as a wait not honoured; a task leaving such a story SHALL keep every `depends-on:` id, since nothing records which were inherited, and the report SHALL name each id the source story's line names that the task still carries. `--dry-run` writes nothing, and its plan names those waits.
 
 #### Scenario: Loose findings into an epic
 
 - **Given** three loose defect tasks and an existing epic
 - **When** the user runs `/tasks move TASK-101 TASK-102 TASK-103 --to EPIC-009`
 - **Then** the files move under the epic, each `parent:` reads `EPIC-009`, and the report lists the epic as re-evaluated
+
+#### Scenario: Task moved under a story that waits
+
+- **Given** `STORY-002`'s body carries `Waits on STORY-001.` and `TASK-010` is `todo` under `STORY-003` with `depends-on: []`
+- **When** the user runs `/tasks move TASK-010 --to STORY-002`
+- **Then** `TASK-010` reads `depends-on: [STORY-001]` and the report reads `TASK-010 depends-on: STORY-001 — inherited from STORY-002 (move)`
+
+#### Scenario: Task moved out of a story that waits
+
+- **Given** `TASK-010` under `STORY-002`, whose body carries `Waits on STORY-001.`, with `depends-on: [STORY-001]`
+- **When** it is moved `--to STORY-003`
+- **Then** `TASK-010` still reads `depends-on: [STORY-001]` and the report names the id as `STORY-002`'s wait, possibly inherited, to remove by hand if it no longer applies
 
 #### Scenario: Typo in destination
 

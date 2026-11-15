@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-15 17:26. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-15 18:30. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 2                  | —                   |
-| todo         | —                  | —                  | 8                   |
+| todo         | —                  | —                  | 7                   |
 | in-progress  | 4                  | 4                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 7                  | 24                 | 370                 |
+| done         | 7                  | 24                 | 371                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 6× P2 · 2× P3.
+`todo` by priority: 5× P2 · 2× P3.
 
 ## In progress now
 
@@ -28,7 +28,7 @@ _None_
 
 ## Tree
 
-> Parents out of step (4): EPIC-003 in-progress, every child closed → `/tasks close EPIC-003`, or keep it open; STORY-008 in-progress, every child closed → `/tasks close STORY-008`, or keep it open; STORY-027 in-progress, every child closed → `/tasks close STORY-027`, or keep it open; STORY-030 planned, 1 of 6 children started → `/tasks pick` of one of its open tasks.
+> Parents out of step (5): EPIC-003 in-progress, every child closed → `/tasks close EPIC-003`, or keep it open; STORY-008 in-progress, every child closed → `/tasks close STORY-008`, or keep it open; STORY-027 in-progress, every child closed → `/tasks close STORY-027`, or keep it open; STORY-029 in-progress, every child closed → `/tasks close STORY-029`, or keep it open; STORY-030 planned, 1 of 6 children started → `/tasks pick` of one of its open tasks.
 
 - EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (50/52 tasks done)
   - STORY-001 Bootstrap the universal layer on this repo — done (1/1 done)
@@ -158,8 +158,8 @@ _None_
   - STORY-027 Checks that do not depend on anyone running the skill — in-progress (2/2 done)
     - [x] TASK-290 `skills-lint.sh` fails a structurally broken spec file · FEATURE-004
     - [x] TASK-291 A weekly workflow opens one labelled issue per new OpenSpec release · FEATURE-004
-- EPIC-011 Skills review 2026-11 — in-progress (8/14 tasks done)
-  - STORY-029 Regressions and stale siblings left by the 2026-11-15 changes — in-progress (7/8 done)
+- EPIC-011 Skills review 2026-11 — in-progress (9/14 tasks done)
+  - STORY-029 Regressions and stale siblings left by the 2026-11-15 changes — in-progress (8/8 done)
     - [x] TASK-386 `/specs regen --all` skips an area whose sources have uncommitted edits
     - [x] TASK-387 TASK-385's meaning of "with an upstream" never reached `pick` step 8, the tasks router, or the unlanded-record checks
     - [x] TASK-388 TASK-001's story edges: two readers treat only `done` as satisfied, and a story's wait is promised to its first task by nothing
@@ -167,7 +167,7 @@ _None_
     - [x] TASK-390 LAYER.md still names two delegating rows, and test files alone are both a working runner and `unknown`
     - [x] TASK-399 Lint check 10 reports "every spec file is well formed" when its own awk pipeline fails
     - [x] TASK-391 Three small defects: a section pointer in `domain`, check 10's line numbers after a fence, and the watcher's grep under pipefail
-    - [ ] TASK-397 `/tasks move` puts a task under a story that waits, and the task does not inherit the wait
+    - [x] TASK-397 `/tasks move` puts a task under a story that waits, and the task does not inherit the wait
   - STORY-030 Ambiguities a cold read found in text that predates 2026-11-15 — planned (1/6 done)
     - [x] TASK-392 `change-review` and `skill-authoring-rules` are stale: TASK-385 and TASK-384 changed their sources unrestamped
     - [ ] TASK-393 `specs` `regen`: thirteen places a cold reader had to guess or found two sentences disagreeing

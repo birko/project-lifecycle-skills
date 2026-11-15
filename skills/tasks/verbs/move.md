@@ -33,7 +33,8 @@ defect tasks, pool = 2.** They were re-homed by hand because no verb could.
    - a STORY is being moved under a STORY, or under itself.
 
 3. **Report the plan and confirm** — one line per move, `TASK-041: STORY-011 → STORY-015`, plus the
-   parents that will need re-evaluating on **both** sides. Stop here for `--dry-run`.
+   parents that will need re-evaluating on **both** sides, and each wait step 5b would add or keep. Stop here for
+   `--dry-run`.
 
 4. **Move the file.** Use `git mv` in a work tree so history follows; a plain `mv` otherwise. The file
    name never changes — ids are global, so the destination cannot collide.
@@ -42,6 +43,23 @@ defect tasks, pool = 2.** They were re-homed by hand because no verb could.
    the first two `---` fences. **Not an unanchored substring replace** — the frontmatter's own commented
    enum lines contain the words a loose match will hit, and a write that hits one succeeds silently against
    the comment, leaving the real field unchanged.
+
+5b. **Carry the destination story's wait onto a moved task.** A task created under a story whose body carries a
+   `Waits on <id>[, <id>].` line under its `# Heading` inherits each id it names ([`new`](new.md) step 8), and a
+   task moved in waits for the same reason, so it gets the same edges: add each named id to the moved task's
+   `depends-on:` (skipping one already there, and the task's own id), and add the task's id to the `blocks:` of each
+   **task** named (a story has no `blocks:`). Edit both fields anchored to the frontmatter, as in step 5. Report
+   each id as `TASK-NNN depends-on: <id> — inherited from STORY-NNN (move)`; when the moved task is already
+   `in-progress`, end the line `— already in progress, so the wait was not honoured`. A task that is `done` or
+   `cancelled` inherits nothing, since a wait orders work not yet finished; a destination epic or `_loose` carries
+   no wait; a moved **story** keeps its own line, and its tasks already carry it.
+   **A task moving out of a waiting story keeps every `depends-on:` id.** Nothing records which ids were inherited
+   and which were named for the task's own reason, and the two look identical, so dropping the source story's ids
+   could remove a wait somebody set on purpose. A wait kept by mistake delays a pick and is reported; one dropped by
+   mistake lets work start out of order, silently. For each id the source story's `Waits on` line names that the
+   task still carries, report `TASK-NNN keeps depends-on: <id> — STORY-NNN's wait, possibly inherited; remove it
+   by hand if this task no longer waits on it`. Never ask: an unstated wait is no wait ([`new`](new.md) step 8), and
+   this verb only reports what it found.
 
 6. **Roll up both sides, per SKILL.md § Roll status up to parents.** A move changes two child sets, and
    the *source* is the one that gets forgotten: a STORY that just lost its last open task may now be
@@ -60,7 +78,7 @@ defect tasks, pool = 2.** They were re-homed by hand because no verb could.
 
 8. **Report**: each move, each parent whose status changed (a reopen as `STORY-NNN reopened: <child id> is
    now <its status>`), each that was re-evaluated and left alone, and every `record/<ID> is unlanded …` or
-   `record/<ID> not checked: <reason>` line step 6's check produced. Say the left-alone ones out loud —
+   `record/<ID> not checked: <reason>` line step 6's check produced, and every inherited or kept wait from step 5b. Say the left-alone ones out loud —
    "checked, unchanged" and "not checked" look identical afterwards, and this verb's whole risk is a stale
    parent.
 
@@ -74,7 +92,8 @@ defect tasks, pool = 2.** They were re-homed by hand because no verb could.
     [`new`](new.md)'s `--from-field` instead, which mints a `FIELD-NNN`. Worth saying here because this
     verb is where a field-found defect usually surfaces — it was filed loose, someone re-homes it, and
     "backfill `findings:`" reads as an available step when for that task nothing could supply the value.
-- **Change status.** A moved task keeps it. `close`, `block` and `cancel` own status, and a re-home is
+- **Change status.** A moved task keeps it, including a moved-in task that now waits on an open id (step 5b): `pick`
+  warns on the unmet wait, and a wait is not a block. `close`, `block` and `cancel` own status, and a re-home is
   not a reason to re-open or re-close anything.
 - **Edit the task's body.** If the move makes its `## Context` wrong, that is an edit for whoever knows
   why — flag it, do not rewrite it.
