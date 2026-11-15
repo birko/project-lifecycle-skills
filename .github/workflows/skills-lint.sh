@@ -36,11 +36,12 @@ strip_noise() {
         c = substr(f, 1, 1)
         if (n >= 3) {
           # The info string of a backtick fence cannot hold a backtick (CommonMark), so ```x``` is inline code.
-          if (!inblock) { if (!(c == "`" && index(substr($0, RSTART + RLENGTH), "`"))) { inblock = 1; flen = n; fch = c; next } }
-          else if (c == fch && n >= flen)     { inblock = 0; next }
+          if (!inblock) { if (!(c == "`" && index(substr($0, RSTART + RLENGTH), "`"))) { inblock = 1; flen = n; fch = c; print ""; next } }
+          else if (c == fch && n >= flen)     { inblock = 0; print ""; next }
         }
       }
-      if (!inblock) print
+      # A dropped line still prints as a blank one, so NR in a caller is the line number in the file.
+      print (inblock ? "" : $0)
     }
     END { if (inblock) print "SKILLS_LINT_UNBALANCED_FENCE" }
   ' "$1" | sed 's/``[^`]*``//g; s/`[^`]*`//g'

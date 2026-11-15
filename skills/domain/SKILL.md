@@ -111,7 +111,7 @@ against the code it describes, and when the two disagree, put this question:
 > a new record supersede it?**
 
 - **Still right:** the code is what moved. Say so; the record stays, and the code is the project's call.
-- **Supersede it:** write a new record under § *The bar*, with `Supersedes: ADR NNNN` under its title, and add one
+- **Supersede it:** write a new record under § *The bar is a conjunction — all three, or no record*, with `Supersedes: ADR NNNN` under its title, and add one
   line under the old record's title, `Superseded by ADR MMMM (YYYY-MM-DD).` **Never rewrite the old record's
   Decision**: its reasoning is the history the new record answers. A record carrying that line, or named by
   another's `Supersedes:`, is superseded; [[improve-architecture]] reads the same two marks.

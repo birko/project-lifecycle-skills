@@ -606,6 +606,19 @@ The system SHALL add two integers.
 
 - **When** added
 - **Then** the sum"; }
+m_specfenceline() { spec_is "$1" "$SPEC_HEAD
+
+## Purpose
+
+Integer arithmetic.
+
+\`\`\`
+x
+\`\`\`
+
+## Requirements
+
+These are the arithmetic rules."; }
 case_is           "[10] a well-formed spec"                     0 m_specok
 case_says         "[10] no docs/specs is stated, not silent"     m_noop        "no docs/specs"
 case_fails_saying "[10] an empty Purpose"                        m_specpurpose "Purpose is empty"
@@ -617,6 +630,7 @@ case_fails_saying "[10] a heading with no space after #"         m_specunspaced 
 case_is           "[10] a closed heading reads as plain"        0 m_specclosed
 case_fails_saying "[10] an unrecognised section"                 m_specunknown "unrecognised section"
 case_fails_saying "[10] prose before the first requirement"      m_specprose   "prose before the first requirement"
+case_fails_saying "[10] a line number after a fence is the file's own" m_specfenceline "core.md:17 prose before the first requirement"
 
 # TASK-384: a line opening with inline triple-backtick code is not a fence.
 m_inlinefence() { printf '\n%s%s%snpm test%s%s%s runs the suite.\n\nSee [[beta]].\n' "$bt" "$bt" "$bt" "$bt" "$bt" "$bt" >> "$1/skills/alpha/SKILL.md"; }

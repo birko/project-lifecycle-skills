@@ -32,14 +32,22 @@ jobs:
           seen=$(gh issue list --label "$LABEL" --state all --limit 1000 --json title -q '.[].title' |
             sed -n 's/^OpenSpec \([^ ]*\) .*/\1/p')
 
-          # Published, non-draft, non-prerelease releases, oldest first.
+          # Published, non-draft, non-prerelease releases, oldest first. Sorted on the full timestamp, then the tag:
+          # two releases on one day must keep one order, or the cut after the last seen tag can skip one.
           gh api "repos/$UPSTREAM/releases" --paginate \
-            -q '.[] | select(.draft | not) | select(.prerelease | not) | [.tag_name, .published_at[0:10], .html_url, .name] | @tsv' |
-            sort -t$'\t' -k2,2 > releases.tsv
+            -q '.[] | select(.draft | not) | select(.prerelease | not) | [.tag_name, .published_at, .html_url, .name] | @tsv' |
+            sort -t$'\t' -k2,2 -k1,1 > releases.tsv
 
           if [ -n "$seen" ]; then
-            last=$(grep -F -x -f <(printf '%s\n' $seen) <(cut -f1 releases.tsv) | tail -1)
-            todo=$(awk -F'\t' -v l="$last" 'p {print $1} $1 == l {p = 1}' releases.tsv)
+            # No seen tag left among the releases (withdrawn, or re-marked prerelease) is not an error: file the
+            # newest only, as a first run does, rather than ending the job or filing every release.
+            last=$(grep -F -x -f <(printf '%s\n' $seen) <(cut -f1 releases.tsv) | tail -1 || true)
+            if [ -n "$last" ]; then
+              todo=$(awk -F'\t' -v l="$last" 'p {print $1} $1 == l {p = 1}' releases.tsv)
+            else
+              echo "no seen OpenSpec tag is among the published releases — filing the newest only"
+              todo=$(tail -1 releases.tsv | cut -f1)
+            fi
           elif [ -n "$START_AFTER" ]; then
             todo=$(awk -F'\t' -v l="$START_AFTER" 'p {print $1} $1 == l {p = 1}' releases.tsv)
           else
@@ -48,7 +56,8 @@ jobs:
 
           for tag in $todo; do
             printf '%s\n' $seen | grep -qxF "$tag" && continue
-            IFS=$'\t' read -r _ date url name < <(grep -P "^\Q$tag\E\t" releases.tsv)
+            IFS=$'\t' read -r _ published url name < <(grep -P "^\Q$tag\E\t" releases.tsv)
+            date=${published:0:10}
             gh api "repos/$UPSTREAM/releases/tags/$tag" -q .body > notes.md
             { printf 'OpenSpec %s was released on %s: %s\n\n' "$tag" "$date" "$url"
               printf 'Read it for anything worth adopting into `/specs` (FEATURE-004). This issue changes nothing by itself.\n\n---\n\n'

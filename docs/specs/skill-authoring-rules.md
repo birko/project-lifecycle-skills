@@ -374,7 +374,7 @@ The test suite SHALL build a fresh fixture for every case: a copy of the lint pl
 
 ### Requirement: Spec files are well formed
 
-The system SHALL check every `docs/specs/*.md`, ignoring frontmatter, fenced blocks and HTML comment blocks, and SHALL fail the run naming the file and line when: `## Purpose` is empty or holds a `{{` placeholder; a scenario lacks a Given or When line, or a Then line; two requirement names in one spec differ only in case; a heading has no space after its `#` run; a heading is not one of the title, `## Purpose`, `## Requirements`, `### Requirement:` or `#### Scenario:` under a requirement; or prose sits between `## Requirements` and the first requirement. A closing `#` run SHALL be read as the plain heading. With no `docs/specs/` it SHALL say there is nothing to check.
+The system SHALL check every `docs/specs/*.md`, ignoring frontmatter, fenced blocks and HTML comment blocks, and SHALL fail the run naming the file and its own line number, counting the lines of any ignored block, when: `## Purpose` is empty or holds a `{{` placeholder; a scenario lacks a Given or When line, or a Then line; two requirement names in one spec differ only in case; a heading has no space after its `#` run; a heading is not one of the title, `## Purpose`, `## Requirements`, `### Requirement:` or `#### Scenario:` under a requirement; or prose sits between `## Requirements` and the first requirement. A closing `#` run SHALL be read as the plain heading. With no `docs/specs/` it SHALL say there is nothing to check.
 
 #### Scenario: A scenario with no outcome
 
@@ -387,3 +387,9 @@ The system SHALL check every `docs/specs/*.md`, ignoring frontmatter, fenced blo
 - **Given** a spec whose Purpose heading reads `## Purpose ##`
 - **When** the lint runs
 - **Then** the heading is read as `## Purpose` and nothing is reported
+
+#### Scenario: A finding after a fenced block
+
+- **Given** a spec whose Purpose holds a three-line fenced block, with prose at line 17 between `## Requirements` and the first requirement
+- **When** the lint runs
+- **Then** it reports `core.md:17`, the line in the file, not a number shortened by the fence
