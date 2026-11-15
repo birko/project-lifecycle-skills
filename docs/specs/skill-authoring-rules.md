@@ -1,6 +1,6 @@
 ---
 area: skill-authoring-rules
-generated-at: da03b9015c948ae42a588aeaa7e92bde48076a5e
+generated-at: 742ac762d3efe57c1fa5e2318d8ec3309e310857
 generated-on: 2026-11-15
 sources:
   - .github/workflows/skills-lint-test.sh
@@ -146,7 +146,7 @@ The system SHALL fail the run when the text after `description:` on that line is
 
 ### Requirement: Every wikilink resolves to a skill folder or a known runtime built-in
 
-The system SHALL scan every `.md` file under `skills/` and `skills-pi/`, including files under `templates/`. In each file it SHALL extract every `[[target]]` or `[[target|alias]]` and fail the run unless `target` exactly matches, case included, the name of a folder in either tree or one of the runtime references `init`, `update-config` and `Explore`. Content inside fenced code blocks (backtick or tilde, at least three, with the fence length tracked so a shorter inner fence does not close an outer one) and inside single- or double-backtick inline code spans SHALL be ignored. Files that do not end in `.md`, and wikilinks anywhere outside the two trees, SHALL NOT be checked.
+The system SHALL scan every `.md` file under `skills/` and `skills-pi/`, including files under `templates/`. In each file it SHALL extract every `[[target]]` or `[[target|alias]]` and fail the run unless `target` exactly matches, case included, the name of a folder in either tree or one of the runtime references `init`, `update-config` and `Explore`. Content inside fenced code blocks (backtick or tilde, at least three, with the fence length tracked so a shorter inner fence does not close an outer one; a line opening with a backtick run that has another backtick later on the line is inline code, not a fence, because a backtick fence's info string cannot hold a backtick) and inside single- or double-backtick inline code spans SHALL be ignored. Files that do not end in `.md`, and wikilinks anywhere outside the two trees, SHALL NOT be checked.
 
 #### Scenario: Unknown, mis-cased or misspelled target
 
@@ -165,6 +165,12 @@ The system SHALL scan every `.md` file under `skills/` and `skills-pi/`, includi
 - **Given** `[[my-new-skill]]` inside a backtick fence, `[[no-such-thing]]` inside a tilde fence, `[[nope-skill]]` inside a three-backtick fence nested in a four-backtick fence, and `[[no-such-skill]]` inside a double-backtick span
 - **When** the lint runs
 - **Then** none of them is reported
+
+#### Scenario: A line opening with inline triple-backtick code
+
+- **Given** a line that opens with ```` ```x``` ```` followed by prose, and no closing fence anywhere in the file
+- **When** the lint runs
+- **Then** the line is read as inline code, no fence is opened, and no unbalanced fence is reported
 
 ### Requirement: An unclosed code fence fails the file
 
