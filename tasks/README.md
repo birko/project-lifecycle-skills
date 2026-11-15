@@ -1,8 +1,8 @@
 # Tasks — project-lifecycle-skills
 
-> ⚠ **Feature drift (2):** specs/change-review DV7 1 source changed since 97c1ab7, specs/glossary-and-adrs DV7 1 source changed since 1da066a — run `/roadmap --check`.
+> Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-15 19:03. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-15 19:04. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
@@ -10,10 +10,10 @@ _Generated 2026-11-15 19:03. Run `/tasks triage` to refresh. **Do not hand-edit*
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 1                  | —                   |
 | todo         | —                  | —                  | 7                   |
-| in-progress  | 3                  | 2                  | 0                   |
+| in-progress  | 2                  | 2                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 8                  | 27                 | 373                 |
+| done         | 9                  | 27                 | 373                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
 `todo` by priority: 5× P2 · 2× P3.
@@ -27,8 +27,6 @@ _None_
 - [TASK-124](EPIC-001-adopt-yolobox-ideas/STORY-006-slicing-doctrine/TASK-124.md) — `/feature prototype` gains a fourth form — "does this state model feel right?" (P2, agent) ⚠ blocked: deferred by the owner — waiting for a tester who does not know this codebase
 
 ## Tree
-
-> Parents out of step (1): EPIC-009 in-progress, every child closed → `/tasks close EPIC-009`, or keep it open.
 
 - EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (50/52 tasks done)
   - STORY-001 Bootstrap the universal layer on this repo — done (1/1 done)
@@ -97,16 +95,6 @@ _None_
     - [x] TASK-281 Three specs omit behaviour their sources state
   - STORY-009 Multi-repo adoption — one layer over many repositories — planned (0/1 done)
     - [ ] TASK-059 Reconcile the already-adopted repos against the grown layer
-- EPIC-009 Specs learn from OpenSpec — in-progress (7/7 tasks done)
-  - STORY-026 The regen review reads one requirement at a time, and loses nothing silently — done (5/5 done)
-    - [x] TASK-285 `/specs regen`'s review lists changes per requirement, with renames shown FROM → TO · FEATURE-004
-    - [x] TASK-286 `/specs regen` names every scenario a regeneration dropped · FEATURE-004
-    - [x] TASK-287 `/specs regen` flags a requirement it writes or rewrites past ~500 characters · FEATURE-004
-    - [x] TASK-288 `/specs regen --all` writes each area as soon as its review is accepted · FEATURE-004
-    - [x] TASK-289 `/specs regen` keeps a spec file's existing line endings · FEATURE-004
-  - STORY-027 Checks that do not depend on anyone running the skill — done (2/2 done)
-    - [x] TASK-290 `skills-lint.sh` fails a structurally broken spec file · FEATURE-004
-    - [x] TASK-291 A weekly workflow opens one labelled issue per new OpenSpec release · FEATURE-004
 - EPIC-011 Skills review 2026-11 — in-progress (11/16 tasks done)
   - STORY-029 Regressions and stale siblings left by the 2026-11-15 changes — done (8/8 done)
     - [x] TASK-386 `/specs regen --all` skips an area whose sources have uncommitted edits
@@ -144,7 +132,7 @@ _None_
 - [ ] TASK-374 Retire FEATURE-003's state-model playground once TASK-124's test no longer needs it (P3, human)
 
 <details>
-<summary>Completed (8 epics)</summary>
+<summary>Completed (9 epics)</summary>
 
 - EPIC-002 Close-gate findings on the skill set — done (121/121 tasks done)
   - STORY-010 `verify-conventions` — what the lint skips and what it fails to say — done (2/2 done)
@@ -478,6 +466,16 @@ _None_
   - STORY-025 Changes that ripple across skill folders — done (2/2 done)
     - [x] TASK-268 A change to a cross-skill contract ripples through up to 21 files in six skill folders
     - [x] TASK-269 `adopt-project` changes with `new-project`'s LAYER.md in 19 commits, and both keep needing fixes
+- EPIC-009 Specs learn from OpenSpec — done (7/7 tasks done)
+  - STORY-026 The regen review reads one requirement at a time, and loses nothing silently — done (5/5 done)
+    - [x] TASK-285 `/specs regen`'s review lists changes per requirement, with renames shown FROM → TO · FEATURE-004
+    - [x] TASK-286 `/specs regen` names every scenario a regeneration dropped · FEATURE-004
+    - [x] TASK-287 `/specs regen` flags a requirement it writes or rewrites past ~500 characters · FEATURE-004
+    - [x] TASK-288 `/specs regen --all` writes each area as soon as its review is accepted · FEATURE-004
+    - [x] TASK-289 `/specs regen` keeps a spec file's existing line endings · FEATURE-004
+  - STORY-027 Checks that do not depend on anyone running the skill — done (2/2 done)
+    - [x] TASK-290 `skills-lint.sh` fails a structurally broken spec file · FEATURE-004
+    - [x] TASK-291 A weekly workflow opens one labelled issue per new OpenSpec release · FEATURE-004
 - EPIC-010 Interaction-design (UX) guidance in the skill set — done (1/1 tasks done)
   - STORY-028 A UX baseline that the review and prototype skills read — done (1/1 done)
     - [x] TASK-293 A UX baseline that `/verify-conventions` and `/feature prototype` read, the way they read the smell inventory · FEATURE-005
