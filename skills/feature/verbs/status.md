@@ -10,7 +10,8 @@ Rebuild `status.md` for a feature (or all features) so a PM or other non-technic
    feature gets exactly one phase. The rules overlap (a built prototype beside approved rows, say), and without an
    order two runs pick differently. Read the prototype from `idea.md`'s `## Prototype` line, not from the folder,
    because a prototype is deleted once it has answered its question. The line reads **Built**, **Built, then
-   deleted**, **Skipped**, or records nothing yet (blank, or still the template's placeholder).
+   deleted**, **Skipped**, or records nothing yet (blank, or still the template's placeholder). Which paragraph of the
+   section is the line is step 4's rule; read it there, because the template's hint names every state word too.
 
    | # | When | Phase |
    |---|---|---|
@@ -61,9 +62,13 @@ Rebuild `status.md` for a feature (or all features) so a PM or other non-technic
    - `{{TESTABLE_SUMMARY}}` — `Ready to test: TASK-NNN, TASK-NNN.` in task order, then, when any built task's plan is
      `N/A`, `No manual test: TASK-NNN.`; `Nothing to test yet.` when no task is ready.
    - **Which part of `idea.md`'s `## Prototype` section is "the line".** The section can hold several paragraphs: an
-     italic placeholder hint, the state, and later notes. The state is the **first paragraph that opens with a state
-     word**, bold or plain: `Built`, `Skipped`, `N/A`, `Pending`, or the deleted form (`Built — …` and `**Skipped**
-     (2026-09-24) — …` both open with one). Render that paragraph
+   italic placeholder hint, the state, and later notes. The state is the **first plain paragraph that opens with a
+     state word**, bold or plain: `Built`, `Skipped`, `N/A`, `Pending`, or the deleted form (`Built — …` and `**Skipped**
+     (2026-09-24) — …` both open with one). **A list item is never the line, and neither is a paragraph wrapped in
+     `_…_` italics**: the template's hint is exactly those two shapes, an italic sentence and a list whose items open
+     with **Built**, **Skipped** and **Pending/N/A**, and it sits above the real line, so a reader taking the first
+     state word would render the hint. Every writer puts the line as a plain paragraph (`prototype` step 4b, `new`).
+     Render that paragraph
      alone, its lines joined into one, and nothing else from the section: the hint and any later note are for the
      feature's authors, and the rollup is stakeholder-facing. No such paragraph → "none yet", as **Pending**.
    - `{{PROTOTYPE_LINK}}` — link to `prototype.html` / `prototype.md` / `prototype-states.html` / the spike branch, or "none yet". A prototype already deleted renders as the `idea.md` line says (`built, then deleted — answered D<n>`), never as a link to a file that is gone. A prototype recorded as
@@ -138,7 +143,11 @@ Rebuild `status.md` for a feature (or all features) so a PM or other non-technic
    `drift: <target> DV<x> <short reason> — run /roadmap --check` (the reason verbatim from [[roadmap]]'s rule table), since `status.md` has no slot for them and the index's
    note is not rewritten; nothing when there are none.
    **When the index does not exist, a single-feature run renders all of it**, exactly as all-features
-   mode does, and reports `created docs/features/README.md — it was absent`. A row needs a file to hold
+   mode does. **Every run that writes the whole index reports one line**, in either mode:
+   `regenerated docs/features/README.md`, ending `— it was absent, rendered whole` when there was no file. Never
+   *created* and never *current*: a generated file is re-rendered whole, so it has no older shape to be current
+   against, and the one word is what [[adopt-project]] and `LAYER.md`'s `docs/features/` row relay (absence is the
+   suffix, not a second outcome). A row needs a file to hold
    it, and this verb owns that file. Every line in it is derived from the collection pass, so rendering
    it whole decides nothing, and two runs over the same tree write the same file. Never skip it: an absent
    index is a gap in the layer (`skills/new-project/LAYER.md` requires it), not a choice to respect.

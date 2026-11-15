@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-15 15:53. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-15 16:04. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 2                  | —                   |
-| todo         | —                  | —                  | 12                  |
+| todo         | —                  | —                  | 11                  |
 | in-progress  | 4                  | 4                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 7                  | 24                 | 364                 |
+| done         | 7                  | 24                 | 365                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 3× P1 · 8× P2 · 1× P3.
+`todo` by priority: 2× P1 · 8× P2 · 1× P3.
 
 ## In progress now
 
@@ -158,12 +158,12 @@ _None_
   - STORY-027 Checks that do not depend on anyone running the skill — in-progress (2/2 done)
     - [x] TASK-290 `skills-lint.sh` fails a structurally broken spec file · FEATURE-004
     - [x] TASK-291 A weekly workflow opens one labelled issue per new OpenSpec release · FEATURE-004
-- EPIC-011 Skills review 2026-11 — in-progress (2/12 tasks done)
-  - STORY-029 Regressions and stale siblings left by the 2026-11-15 changes — in-progress (2/7 done)
+- EPIC-011 Skills review 2026-11 — in-progress (3/12 tasks done)
+  - STORY-029 Regressions and stale siblings left by the 2026-11-15 changes — in-progress (3/7 done)
     - [x] TASK-386 `/specs regen --all` skips an area whose sources have uncommitted edits
     - [ ] TASK-387 TASK-385's meaning of "with an upstream" never reached `pick` step 8, the tasks router, or the unlanded-record checks
     - [x] TASK-388 TASK-001's story edges: two readers treat only `done` as satisfied, and a story's wait is promised to its first task by nothing
-    - [ ] TASK-389 The prototype-line rule can pick the template's hint, and the features index is reported both *created* and *regenerated*
+    - [x] TASK-389 The prototype-line rule can pick the template's hint, and the features index is reported both *created* and *regenerated*
     - [ ] TASK-390 LAYER.md still names two delegating rows, and test files alone are both a working runner and `unknown`
     - [ ] TASK-391 Three small defects: a section pointer in `domain`, check 10's line numbers after a fence, and the watcher's grep under pipefail
     - [ ] TASK-397 `/tasks move` puts a task under a story that waits, and the task does not inherit the wait

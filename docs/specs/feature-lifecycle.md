@@ -1,6 +1,6 @@
 ---
 area: feature-lifecycle
-generated-at: 9fb8237971948fce16419e565ba9898d8fea847d
+generated-at: 55b1d26837806acca46dc8d4b5d9843cfe0f09f7
 generated-on: 2026-11-15
 sources:
   - skills/feature/SKILL.md
@@ -629,7 +629,7 @@ The system SHALL keep the feature's own coarse `review` marker distinct from tas
 
 ### Requirement: Status regenerates the rollup and the index, read-only on everything else
 
-The system SHALL, on `/feature status`, collect features and tasks through the roadmap's shared cross-tree pass and read each feature's tasks from that collection rather than searching the task tree again, derive each phase, overwrite each target feature's plain-language rollup (phase, decision counts by state, build progress counting `done/total` with cancelled tasks left out of both, every task listed in the shared task order with its title verbatim and its status, the tasks ready to test — built (`done` or awaiting verification) with a filled human test plan, never an unbuilt or cancelled one —, the prototype link — or for a deleted prototype the recorded "built, then deleted" text, and for a skipped or not-applicable one the recorded line with its reason, linking nothing, the recorded line being the section's first paragraph that opens with a state word, bold or plain, rendered alone on one line — and one next step whose sentence is fixed by the phase, with stated wording for an empty task list and for nothing to test), and change no decision or task. Every count noun it prints — in the rollup's fixed lines, the next step and the digest — SHALL be singular for a count of exactly 1. In all-features mode it SHALL also print a one-line-per-feature digest, debt features first and the rest in id order, its decision part listing only non-zero states in ledger order, and overwrite the features index with one row per feature plus the verification-debt and drift notes, the drift note carrying every open finding the roadmap check reports, spec-layer targets included, and one quiet line when every finding is accepted, and the prototype cell labelled by the prototype's form, never by its file or host; a single-feature run SHALL update only that feature's rollup and its index row, leave the index header's timestamp dating the last full render, and print the feature's open findings in one line, except that when the index does not exist it SHALL render the whole index as all-features mode does and report that it created it.
+The system SHALL, on `/feature status`, collect features and tasks through the roadmap's shared cross-tree pass and read each feature's tasks from that collection rather than searching the task tree again, derive each phase, overwrite each target feature's plain-language rollup (phase, decision counts by state, build progress counting `done/total` with cancelled tasks left out of both, every task listed in the shared task order with its title verbatim and its status, the tasks ready to test — built (`done` or awaiting verification) with a filled human test plan, never an unbuilt or cancelled one —, the prototype link — or for a deleted prototype the recorded "built, then deleted" text, and for a skipped or not-applicable one the recorded line with its reason, linking nothing, the recorded line being the section's first plain paragraph that opens with a state word, bold or plain — never a list item or an italic paragraph, the two shapes of the template's hint — rendered alone on one line — and one next step whose sentence is fixed by the phase, with stated wording for an empty task list and for nothing to test), and change no decision or task. Every count noun it prints — in the rollup's fixed lines, the next step and the digest — SHALL be singular for a count of exactly 1. In all-features mode it SHALL also print a one-line-per-feature digest, debt features first and the rest in id order, its decision part listing only non-zero states in ledger order, and overwrite the features index with one row per feature plus the verification-debt and drift notes, the drift note carrying every open finding the roadmap check reports, spec-layer targets included, and one quiet line when every finding is accepted, and the prototype cell labelled by the prototype's form, never by its file or host; a single-feature run SHALL update only that feature's rollup and its index row, leave the index header's timestamp dating the last full render, and print the feature's open findings in one line, except that when the index does not exist it SHALL render the whole index as all-features mode does. Every run, in either mode, that writes the whole index SHALL report `regenerated docs/features/README.md`, ending `— it was absent, rendered whole` when there was no file, and never *created* or *current*.
 
 #### Scenario: Single-feature run
 
@@ -647,7 +647,13 @@ The system SHALL, on `/feature status`, collect features and tasks through the r
 
 - **Given** FEATURE-012 and FEATURE-013 exist and `docs/features/README.md` does not
 - **When** `/feature status FEATURE-012` runs
-- **Then** FEATURE-012's rollup is written, the whole index is rendered with a row for each feature, and the report says the index was created because it was absent
+- **Then** FEATURE-012's rollup is written, the whole index is rendered with a row for each feature, and the report reads `regenerated docs/features/README.md — it was absent, rendered whole`
+
+#### Scenario: Prototype section still holding the template hint
+
+- **Given** a feature whose `## Prototype` section holds only the template's italic hint and its list of state words
+- **When** `/feature status` renders it
+- **Then** the prototype reads "none yet", as Pending, and nothing from the hint is rendered
 
 #### Scenario: Deleted prototype is not linked
 
