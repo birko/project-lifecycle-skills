@@ -1,6 +1,6 @@
 ---
 area: defect-draining
-generated-at: b92f2ed1dcdc5ebc0013350c05861a23e5d6ec64
+generated-at: 9fb8237971948fce16419e565ba9898d8fea847d
 generated-on: 2026-11-15
 sources:
   - skills/fix-next/SKILL.md
@@ -79,13 +79,19 @@ The system SHALL NOT resume a skill-owned in-progress task that has since been b
 
 ### Requirement: The pool is explicit, never inferred
 
-The system SHALL admit a task to the pool only when it is `todo` (or an old-form blocked task) and either carries a non-empty `findings:` list or sits under an epic stamped `kind: review-intake`; it SHALL never infer a defect from an epic title or task prose, and SHALL drop any task whose task branch already exists locally or on a remote. A defect already filed without an id SHALL join through the task tracker's already-filed path for field findings, which mints the id, writes it into the task's `findings:` and reports it, and does nothing that creates, drafts or plans.
+The system SHALL admit a task to the pool only when it is `todo` (or an old-form blocked task) and either carries a non-empty `findings:` list or sits under an epic stamped `kind: review-intake`; it SHALL never infer a defect from an epic title or task prose; a defect found by using the product, with no review pass behind it, SHALL enter through `/tasks new task --from-field`, which mints a `FIELD-NNN` into the new task's `findings:`, or appends it to an already-filed task's existing list without creating or planning anything; and SHALL drop any task whose task branch already exists locally or on a remote. A defect already filed without an id SHALL join through the task tracker's already-filed path for field findings, which mints the id, writes it into the task's `findings:` and reports it, and does nothing that creates, drafts or plans.
 
 #### Scenario: A task carries a finding id outside any review epic
 
 - **Given** TASK-910 is `todo` in the loose tree with `findings: [FIELD-007]`
 - **When** the pool is built
 - **Then** TASK-910 is in the pool
+
+#### Scenario: A defect found in use, already filed without an id
+
+- **Given** TASK-920, filed by hand with `findings: []`, describing a misfire a user hit
+- **When** `/tasks new task --from-field` is run for it
+- **Then** `FIELD-NNN` is appended to its `findings:`, no other file is created, and the next pool includes TASK-920
 
 #### Scenario: A defect-looking task without a stamp or finding
 

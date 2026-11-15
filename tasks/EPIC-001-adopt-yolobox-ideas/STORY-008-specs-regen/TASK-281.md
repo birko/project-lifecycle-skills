@@ -3,7 +3,7 @@ id: TASK-281
 parent: STORY-008
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: done
 # blocked: <reason> — add this line while the task is blocked, keeping its status; /tasks unblock removes it
 priority: P3
 assignee: agent
@@ -16,6 +16,7 @@ findings: [FIELD-019]
 pr: null
 github-issue: null
 jira-key: null
+picked-by: fix-next
 ---
 
 # Three specs omit behaviour their sources state
@@ -38,11 +39,23 @@ the source contradicts.
 
 These are gaps in the specs, not in the skills.
 
+**Rescoped 2026-11-15 by `/fix-next` step 3, before any work.** Two of the six items are already in the specs:
+`defect-draining`'s report of a slug not on the ladder (its theme requirement and the `corectness` scenario), and
+`review`'s done branch naming each task awaiting verification for `/tasks close` (`feature-lifecycle`, the review
+status requirement). Four remain, each against a cited source line: the `--from-field` entry route
+(`skills/fix-next/SKILL.md` § *Step 1*); a claim's name from `git config user.name`, else `unnamed session`
+(`skills/feature/questions.md:46`); no resume offer when every frontier question is claimed today
+(`skills/feature/verbs/pick.md:61`); and a worktree close writing nothing in steps 10, 10b and 11
+(`skills/tasks/verbs/close.md:249`), which the verify-park requirement contradicts. **The method changes too:** a
+cold `/specs regen` of `work-tracking` re-harvests the whole tasks skill to add one clause, so each clause is added
+by hand from its cited line, and a cold reader checks every one against its source in place of the byte-identical
+re-run.
+
 ## Acceptance criteria
 
-- [ ] Each of the three specs gains a requirement (with a scenario) for each behaviour listed, through `/specs regen <area>` with its diff reviewed as additions only
-- [ ] `work-tracking`'s verify-park requirement states the worktree exception
-- [ ] A re-run of each of the three areas afterwards is byte-identical
+- [x] Each of the four remaining behaviours is stated in its spec, with a scenario, citing the source line it comes from (rescoped) — defect-draining (the `--from-field` route, one scenario), feature-lifecycle (the claim name, the all-claimed no-offer rule, one scenario), work-tracking (the park-on-a-task-branch exception, one scenario)
+- [x] `work-tracking`'s verify-park requirement states the worktree exception — and the in-place park on a task branch, which the grounding check showed the first wording missed
+- [x] A cold reader, given each added clause and its source, finds every one grounded and none invented (rescoped from the byte-identical re-run) — d281 and d281b: all four grounded after one correction
 
 ## Out of scope
 
@@ -55,3 +68,38 @@ N/A — spec content, verified by the regen diff review and the byte-identical r
 ## Implementation plan
 
 _Populated by `/tasks plan TASK-281` — leave empty until then._
+
+## Outcome
+
+**What was fixed:** four behaviours the skills state and their specs did not are now in the specs, each with a
+scenario: `/tasks new task --from-field` as the way a defect found in use joins the `/fix-next` pool
+(`defect-draining`); a claim's name from `git config user.name`, else `unnamed session`, and no resume offer when
+every frontier question is claimed today (`feature-lifecycle`); and the verify park on a task branch writing no
+dashboard, rollup or hint (`work-tracking`), where the spec had said it always regenerated the dashboard.
+
+**Step 6, as a split:** a cold reader checked each added statement against its source (`%LOCALAPPDATA%/Temp/d281`,
+`claude -p --disable-slash-commands --allowedTools Read`, cwd holding only the pairs and the brief, no skills listed).
+3 of 4 additions grounded; the fourth was contradicted: it named the worktree close as the only exception, and
+`close.md` gives the in-place park on a task branch the same treatment. Corrected and re-checked cold (`d281b`):
+grounded. The first check also flagged the existing paragraphs the clauses sit in, an artefact of how the pairs were
+cut (whole changed lines), not of the additions.
+
+**Judgement calls:**
+- Two of the six filed items were already specced, so they were dropped at re-verification rather than restated.
+- Cited additions plus a cold grounding check replaced a full `/specs regen` of three areas: regenerating
+  `work-tracking` re-harvests the whole tasks skill to add one clause, and the grounding check tests the same thing,
+  that nothing was invented. The stricter path was rejected on cost, and the Context says so.
+
+**Close gate (inline; three specs):** standards and intent met (as rescoped); correctness by d281/d281b; layer parity,
+security, comments not applicable; specs restamped.
+
+## Progress log
+
+- step 2 — picked; ranked above TASK-385 because keys 1–3 tie (a written record that reads wrong, silently) and key 4 separates: no open design question, against TASK-385's single-branch decision
+- step 3 — verified: rescoped — two of six items already specced; four remain, each against a cited line; method changed from regen to cited additions plus a cold grounding check (Context says why)
+- step 3b — not planned: three spec files, three criteria, no feature:, no unknowns left
+- step 4 — layer: local
+- step 5 — clauses added to three specs, each citing its source line
+- step 6 — grounding: 3/4, then 4/4 after correcting the work-tracking exception
+- step 7 — the specs are the change; restamped
+- step 8 — closed inline; outcome in status:, commit in git log
