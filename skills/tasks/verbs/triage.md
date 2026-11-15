@@ -5,7 +5,9 @@ Rebuild `tasks/README.md` from the current state of every file in `tasks/`.
 This verb is also chained automatically by every verb that changes the tree: a task's status, its placement, or the set of task files. Each such verb's own steps say where it chains this one, so no list of them is kept here to go stale ([[feature]] `review` and `decide`, outside this skill, chain it too). When called directly, it just refreshes the dashboard and prints a one-line summary.
 
 **Never inside a task's linked worktree** (`git rev-parse --path-format=absolute --git-dir` differs from the same command's `--git-common-dir`, both absolute, as [pick.md](pick.md) step 6b explains),
-whichever verb chained it — `spawn` and `block` run there mid-task. Skip it and say so in one line. Every
+judged on the tree whose `tasks/README.md` this run would write, whichever verb chained it. A caller that names
+another tree's task root (`close` step 10 names the main copy from a session that could not leave a worktree)
+runs the check there, with `git -C "<that tree>"` — `spawn` and `block` run there mid-task. Skip it and say so in one line. Every
 task branch committing its own copy of this timestamped file is a merge conflict per parallel task; the
 dashboard is regenerated on the default branch when `close` merges.
 
@@ -150,4 +152,4 @@ dashboard is regenerated on the default branch when `close` merges.
 
 ## When NOT to chain triage
 
-Skip the dashboard refresh if a chained verb already succeeded but hit an error before file write (avoid stale state). The verb file owns deciding when to chain.
+Skip the dashboard refresh when the chaining verb stopped before writing the change it exists to make (a refused or failed run): the tree did not change, so there is nothing new to show, and a refresh would only restamp it. The verb file owns deciding when to chain.

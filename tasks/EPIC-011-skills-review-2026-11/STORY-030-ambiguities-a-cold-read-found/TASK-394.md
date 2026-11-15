@@ -3,7 +3,7 @@ id: TASK-394
 parent: STORY-030
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -17,6 +17,7 @@ findings: [DRILL-1115-C]
 pr: null
 github-issue: null
 jira-key: null
+picked-by: fix-next
 ---
 
 # `tasks` `close`: about two dozen places a cold reader had to guess or found two sentences disagreeing
@@ -101,10 +102,10 @@ I've finished reading the files. I read `SKILL.md`, `verbs/close.md` and `verbs/
 
 ## Acceptance criteria
 
-- [ ] Each point in the report is either fixed in the file that owns it, or recorded here as not a defect with the
+- [x] Each point in the report is either fixed in the file that owns it, or recorded here as not a defect with the
       reason (a point is not a defect when the text already settles it and the reader missed it)
-- [ ] Points that need an owner's decision are listed under an *Open decision* heading, not guessed
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] Points that need an owner's decision are listed under an *Open decision* heading, not guessed
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
@@ -112,9 +113,82 @@ I've finished reading the files. I read `SKILL.md`, `verbs/close.md` and `verbs/
 
 ## Human test plan
 
-- [ ] Re-run the same cold read (`%LOCALAPPDATA%/Temp/drev/close/brief.txt`, `skills/` at the fix). Expected: none of the
+- [x] Re-run the same cold read (`%LOCALAPPDATA%/Temp/drev/close/brief.txt`, `skills/` at the fix). Expected: none of the
       fixed points in its report
+      **Passed 2026-11-15:** `claude -p --disable-slash-commands --allowedTools "Read" "Grep" "Glob" < brief.txt`, cwd
+      `%TEMP%/d394` holding only `skill/` (a copy of `skills/` after the first round of fixes) and the original brief;
+      coldness check: the runner answered "None. I have no Skill tool". None of the 31 points came back. It raised 11
+      new ones: four (its 1, 2, 6, 7) were siblings of this task's fixes or caused by its new resume wording, and were
+      fixed here, with its 5 (a pointer to an AGENTS.md section no consumer has) as a one-line incidental; the other
+      six are in text this task did not touch and went to TASK-400. The second round of fixes was not re-read cold
+
+## Outcome
+
+Every point in the cold reader's report is fixed in the file that owns it: `close.md`, the router `SKILL.md`, and
+`triage.md`. None was a misreading, and none needed an owner's decision.
+
+| Point | Fix |
+|---|---|
+| 1a | SKILL.md § *Roll status up*: closing a container is never automatic (reported, suggested, flagged by triage); what updates at once is the parent body's list of children. Container close step 3 says the same, and the router's *Parent files are part of "done"* line points there |
+| 1b | Step 11: a park gets the dashboard and feature refresh wherever step 10's table writes for it, nothing on an unmerged task branch |
+| 1c | Step 8: with an upstream, an in-place merge goes through the remote too, never a local `git merge` |
+| 1d | Step 8, step 4 and Edge cases: a failed merge leaves the close commit on the task branch reading `done`, the default branch at the pre-close status, and a re-close resumes at the merge, in place too, from whichever branch the checkout is on |
+| 1e | Container close: with an upstream no dashboard or rollup is written, and the record carries only the container files |
+| 1f | 4b's resume row names the remote merge with an upstream |
+| 1g | Step 5: steps 6–9 are skipped apart from step 8's kept bullet |
+| 1h | Step 10 chains triage with the main copy as its task root; triage's worktree guard reads the tree it writes |
+| 2a | SKILL.md: progress commit is step 7 |
+| 2b | Step 6 ticks each criterion the diff meets, as 5b's intent pass judged it |
+| 2c, 4c | Step 12's count reads `decided not to do`; a 5d work bullet nobody answers about is spawned |
+| 2d, 4a | SKILL.md's default-branch question gains `close`'s answer-less path: stop before writing, `ci: not read` at 5a |
+| 3a | A new contract row: an unattended close with a 🛑 or intent finding nobody addressed refuses and writes nothing; [[fix-next]] step 8 says to fix it and re-close, or take the decision-pending path |
+| 3b | The park commit follows step 7's rules whole, so Skip and `--no-pr` leave it uncommitted |
+| 3c | Step 7: Reference commits like Commit; Skip commits nothing and is not offered on a task branch |
+| 3d | `cancelled` asks the same question and aborts with no answer |
+| 3e | Contract row: `--unattended` runs the early 5b checks at a park |
+| 3f, 4b | The placeholder warning is a stated question (N/A with reason, write the steps, pause) with no "proceed as it is"; no answer resolves it as unattended does |
+| 3g | Container close stops before writing when the checkout is not on `<default>` (no upstream) |
+| 3h | triage's skip rule: the chaining verb stopped before its own write |
+| 4d, 4e, 4f, 4g | 5c merges, the park pushes and opens the PR, the spec regen is skipped, and Jira is skipped, each when nobody answers |
+| 4h | An unprefixed id naming several items is listed and the close stops |
+
+**Second read.** The same brief over the fixed text raised none of these and 11 new points. Fixed here as siblings:
+the router's *merge is part of done* line (merging needs a go-ahead, which contradicted 5c's unattended row), the
+*Parent files* line (1a's sibling), the in-place merge order (check out the default branch first, then merge, then
+delete), the resume's branch (my own new wording said `task/TASK-NNN`; a failed merge leaves the default branch
+checked out), and step 8's skip exception now covers that resume. Fixed as a one-line incidental: a pointer to an
+AGENTS.md section that no consumer install has, replaced with its sense. The other six are older text and are
+TASK-400.
+
+**Siblings.** `fix-next` step 8, the only caller of `--unattended`, now handles the new 5b refusal. No other verb
+carries close's placeholder, cancelled or count wording (grep).
+
+**Step 6 split.** The guard is the cold re-read (Human test plan): before the fix, 31 points; after, none of them. No
+lint case applies, since this is prose an agent reads.
+
+**Judgement calls.**
+- *An unattended blocker refuses rather than parks or defers.* Parking at `verify` would say the code is finished;
+  recording a deferral is the *decided not to do* 5d already forbids unattended. Refusing writes nothing and leaves
+  the finding with the caller, which is the only one who can fix it.
+- *A failed merge keeps the branch's `done` commit rather than undoing it.* Undoing it needs a reset or a revert on a
+  branch other clones may have; keeping it is what the worktree path already did, and step 4 already resumes from it.
+- *No answer means the interactive default* wherever the step had one (merge, push the park, spawn), because each
+  default is what `--unattended` already does for the reason the row gives.
+- *Specs*: `work-tracking` (nine requirements touched, one scenario's count wording), `defect-draining` (step 8's
+  refusal) and `change-review` (no requirement changes; the 5b refusal is its *a blocker holding the close*) restamped
+  to `baeee82`. Sources unchanged since each spec's last commit.
 
 ## Implementation plan
 
 _Populated by `/tasks plan TASK-394` — leave empty until then._
+
+## Progress log
+
+- step 2 — picked; ranked above TASK-393 because close is the merge gate every task passes through (key 1/2: a contradiction there misdirects every close, regen only a scoped re-harvest); keys 6–8 tie (same theme contract-drift, P2, same created)
+- step 3 — verified: held; all 31 points read true against close.md, SKILL.md and triage.md, none a misreading
+- step 3b — planned inline: one fix per point in its owning file, cold re-read, respec
+- step 4 — layer: local
+- step 5 — close.md, SKILL.md, triage.md fixed point by point; fix-next step 8 handles the new 5b refusal
+- step 6 — cold re-read: none of the 31 back; 11 new, 5 fixed here (siblings and own wording), 6 spawned to TASK-400
+- step 7 — work-tracking (9 requirements), defect-draining, change-review respecced and restamped to baeee82
+- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log

@@ -1,6 +1,6 @@
 ---
 area: defect-draining
-generated-at: b216bee11a297ac46d3180de272ef5332d2fbccf
+generated-at: baeee8279a78b0688f619b131132d27effeae227
 generated-on: 2026-11-15
 sources:
   - skills/fix-next/SKILL.md
@@ -407,7 +407,7 @@ The system SHALL find the spec area whose map globs cover the changed files and 
 
 ### Requirement: Close through the merge gate unattended
 
-The system SHALL, before handing over, write an outcome section into the task file stating what the fix was, the step-6 split with names, the judgement calls and why the stricter option was rejected, and anything flagged but not fixed; SHALL write step 8's progress line beside it, in the same copy of the task file, naming neither the closing status nor the commit; and SHALL then close the task with `/tasks close --unattended`, writing nothing to the task file after close starts, never re-implementing the review passes, merge decision, commit or rollups that close owns, and never skipping the gate because a review skill's name did not resolve. The copy written is the working tree's on a single-branch project, the checked-out task branch's on an in-place pull-request-per-task project, and the worktree's under worktree workspaces. The task's status and the newest commit whose subject's first task id is this task's then record how close ended, and a reset session judges step 8 complete from those rather than from the line: a task still reading `in-progress`, unblocked, with step 8's line last, has no close commit and step 8 runs again.
+The system SHALL, before handing over, write an outcome section into the task file stating what the fix was, the step-6 split with names, the judgement calls and why the stricter option was rejected, and anything flagged but not fixed; SHALL write step 8's progress line beside it, in the same copy of the task file, naming neither the closing status nor the commit; and SHALL then close the task with `/tasks close --unattended`, writing nothing to the task file after close starts, never re-implementing the review passes, merge decision, commit or rollups that close owns, and never skipping the gate because a review skill's name did not resolve. The copy written is the working tree's on a single-branch project, the checked-out task branch's on an in-place pull-request-per-task project, and the worktree's under worktree workspaces. The task's status and the newest commit whose subject's first task id is this task's then record how close ended, and a reset session judges step 8 complete from those rather than from the line: a task still reading `in-progress`, unblocked, with step 8's line last, has no close commit and step 8 runs again. A close that refuses at its review gate (a blocker or an intent failure nobody addressed) SHALL be met by fixing the finding and running step 8 again, or, when the fix needs a decision only the user can make, by the decision-pending path, never by recording a deferral to get the close through.
 
 #### Scenario: Closing a pull-request-per-task project
 

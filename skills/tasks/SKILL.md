@@ -419,6 +419,10 @@ the answer is asked for, never guessed. Put this question:
 default branch*: `pick` step 7 cuts nothing, step 6b falls back where it would have used one, and the rest of
 the pick goes on in the current checkout (its status flip included, left uncommitted). Print
 `default branch: not determined — <n> candidate branches and no remote HEAD; no branch was cut and nothing was committed`.
+**`close` reaching a step that needs `<default>`** (step 4's unmerged-close check, 4b, step 8, a container
+close's branch check) stops there before anything is written and prints
+`default branch: not determined — <n> candidate branches and no remote HEAD; nothing was closed`. Its step 5a
+prints `ci: not read — default branch not determined` instead, since that step never holds a close.
 An answer applies to this run only and is never written down, since remembering it would record a decision
 nobody declared.
 
@@ -594,7 +598,7 @@ non-obvious rules travel with this:
 **No archiving.** Status-only. Epics and stories are often open-ended areas of concern that gain new work over time; only TASKs are atomic completable units — [slicing.md](slicing.md) owns how work is cut into them. The dashboard hides done items by default and shows them in a collapsed "Completed" section.
 
 **Roll status up to parents — don't leave them stale.** A child changing status is not done until its parents reflect reality:
-- `close` (and any status change): after updating a TASK, re-evaluate its parent STORY, then that STORY's EPIC. A STORY whose every TASK is done should not still read `in-progress`; a container whose children are all `cancelled` is `cancelled`, and a mix of `done` and `cancelled` is `done` (`close --story`/`--epic` and `cancel` both apply this); an EPIC's body/status and any requirement→feature table it carries must match its children. Update the parent files, not just the leaf + the dashboard. (Real failure this guards: leaves and the dashboard were kept current but `EPIC.md` sat at `in-progress` with a stale prose story list and an obsolete roadmap line.)
+- `close` (and any status change): after updating a TASK, re-evaluate its parent STORY, then that STORY's EPIC. **Closing a container is never automatic**: a STORY whose every TASK is closed is reported, `close` suggests `/tasks close <STORY-ID>` ([verbs/close.md](verbs/close.md) step 11) and triage counts it as out of step, but its `status:` changes only through its own close, because areas of concern keep gaining work. When that close runs, a container whose children are all `cancelled` is `cancelled`, and a mix of `done` and `cancelled` is `done` (`close --story`/`--epic` and `cancel` both apply this). What *is* updated at once is what a parent's body says about its children: an EPIC's story list and any requirement→feature table it carries must match them. Update the parent files, not just the leaf + the dashboard. (Real failure this guards: leaves and the dashboard were kept current but `EPIC.md` sat at `in-progress` with a stale prose story list and an obsolete roadmap line.)
 - **Starting a task rolls up too.** A task leaving `todo` for `in-progress` (`pick`, and [[fix-next]]'s pick) moves
   its parent STORY to `in-progress` when the story reads `planned`, then the EPIC above it the same way, or the EPIC
   the task is parented to directly. Without it a story reads `planned` while most of its tasks are done. Edit the
@@ -655,12 +659,12 @@ non-obvious rules travel with this:
 
 ## Conventions
 
-- **No `Co-Authored-By:` trailers** in any commit messages this skill produces — including the optional progress commit offered by `/tasks close` step 6.
+- **No `Co-Authored-By:` trailers** in any commit messages this skill produces — including the optional progress commit offered by `/tasks close` step 7.
 - Use `gh` CLI for GitHub (cross-platform, already authenticated on user's machine).
 - For Jira, use the Atlassian MCP (`mcp__claude_ai_Atlassian__*` — search via ToolSearch before calling), or hand off to a `jira-task` skill, if one is installed, for the full ticket workflow.
 - PowerShell-compatible (no `2>/dev/null`, no inline `VAR=x cmd`).
-- **Parent files are part of "done".** Closing a task without rolling its STORY/EPIC status forward leaves the tree lying about itself — treat the parent rollup as a required step, not optional cleanup.
-- **The merge is part of "done".** Closing a task without merging `task/TASK-NNN` into the default branch leaves `done` meaning "committed somewhere, not integrated" — `tasks/README.md` and `docs/features/*/status.md` will reflect `done` while `main` doesn't carry the work. The close verb's step 8 enforces this as a hard stop; do not advance past it without the user's explicit go-ahead (or a deferral, which `close` records as the task staying `in-progress` with a `blocked: 'merge deferred: …'` field, its steps 5c and 6).
+- **Parent files are part of "done".** Closing a task without re-evaluating its STORY/EPIC leaves the tree lying about itself — treat the parent rollup as a required step, not optional cleanup. Its directions are § *Roll status up to parents*: a reopen is written at once, a container whose children are all closed is reported and suggested for its own close, never flipped.
+- **The merge is part of "done".** Closing a task without merging `task/TASK-NNN` into the default branch leaves `done` meaning "committed somewhere, not integrated" — `tasks/README.md` and `docs/features/*/status.md` will reflect `done` while `main` doesn't carry the work. The close verb's step 8 enforces this as a hard stop: it merges what step 5c decided, and nothing advances past it otherwise. Step 5c asks; with no answer, nobody to ask, or `--unattended` it decides *merge*, and a person's *no* is a deferral, which `close` records as the task staying `in-progress` with a `blocked: 'merge deferred: …'` field (its steps 5c and 6).
 
 ## Related skills
 

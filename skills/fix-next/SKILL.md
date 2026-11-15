@@ -489,6 +489,12 @@ this task's** (the rule [[specs]] `regen` attributes by). Step 9's report quotes
 
 Log: `- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log`
 
+**A `close` that refuses at its 5b row** (`not closed: TASK-NNN — <pass>: <finding>`: a 🛑 finding or an intent
+failure nobody addressed) wrote nothing, and the task still reads `in-progress`. The finding is about this task's
+own diff, so fix it, re-run step 6's proof if the fix touched the guard, and run step 8 again. When fixing it needs
+a decision only the user can make, end through § *Guardrails*' `decision pending` path instead; never record a
+deferral to get the close through.
+
 **Step 0 tells whether step 8 completed from git, never from this line.** The line is the same whether
 `close` finished or was interrupted, because it is written before `close` runs. A `close` that committed
 wrote some status other than an unblocked `in-progress`, because setting it is what its step 6 is for. So
