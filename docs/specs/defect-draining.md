@@ -1,6 +1,6 @@
 ---
 area: defect-draining
-generated-at: baeee8279a78b0688f619b131132d27effeae227
+generated-at: cff9b94bdecbfea5112b20c4269616cb4cfb880c
 generated-on: 2026-11-15
 sources:
   - skills/fix-next/SKILL.md
@@ -391,7 +391,7 @@ The system SHALL NOT skip proving the guard can fail; it SHALL run one of the po
 
 ### Requirement: Respec the fixed area
 
-The system SHALL find the spec area whose map globs cover the changed files and regenerate it under the stable-wording rule, review the diff, answering the regeneration's "was this intended" question from the task's acceptance criteria and never for a change those criteria do not cover, and file anything unintended as a new task; where the project has no usable spec map it SHALL print "no usable spec map — run `/specs init` to bootstrap the spec layer" and continue.
+The system SHALL find the spec area whose map globs cover the changed files and regenerate it under the stable-wording rule, review the diff, answering the regeneration's "was this intended" question from the task's acceptance criteria and never for a change those criteria do not cover, and file anything unintended as a new task, logging the area as not written when the regeneration leaves it unwritten for that reason; where the project has no usable spec map it SHALL print "no usable spec map — run `/specs init` to bootstrap the spec layer" and continue.
 
 #### Scenario: No spec map
 

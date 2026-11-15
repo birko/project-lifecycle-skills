@@ -16,7 +16,7 @@ this skill records *actuality*.
 
 ## Verbs (router)
 
-User invokes as `/specs <verb> [args]`. Read **only** the verb file matching the request.
+User invokes as `/specs <verb> [args]`. Read **only** the verb file matching the request, then the files it links to, as its steps need them.
 
 | Verb | What it does | File |
 |---|---|---|

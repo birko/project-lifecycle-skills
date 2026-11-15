@@ -1,6 +1,6 @@
 ---
 area: feature-lifecycle
-generated-at: 97c1ab704a7c2dc4b7926029c9ae2d22f595a741
+generated-at: cff9b94bdecbfea5112b20c4269616cb4cfb880c
 generated-on: 2026-11-15
 sources:
   - skills/feature/SKILL.md
@@ -33,7 +33,7 @@ The feature lifecycle carries a raw idea through capture, interrogation, prototy
 
 ### Requirement: Verb routing and the bare listing
 
-The system SHALL accept `/feature <verb>` for the verbs `new`, `prototype`, `decide`, `decompose`, `status`, `review`, `pick`, `show` and `help`, reading only the instructions of the verb requested, and SHALL treat a bare `/feature` with no verb as a request to list every feature with its decision counts and task progress, rendered from the shared cross-tree collection and optionally marking any feature the divergence audit flags.
+The system SHALL accept `/feature <verb>` for the verbs `new`, `prototype`, `decide`, `decompose`, `status`, `review`, `pick`, `show` and `help`, reading only the instructions of the verb requested and then the files they link to as its steps need them, and SHALL treat a bare `/feature` with no verb as a request to list every feature with its decision counts and task progress, rendered from the shared cross-tree collection and optionally marking any feature the divergence audit flags.
 
 #### Scenario: Bare invocation lists features
 

@@ -1,6 +1,6 @@
 ---
 area: specs-from-code
-generated-at: 9fc4e99d4eaa031e00b75b80cca1f66e66101b91
+generated-at: cff9b94bdecbfea5112b20c4269616cb4cfb880c
 generated-on: 2026-11-15
 sources:
   - skills/specs/SKILL.md
@@ -26,7 +26,7 @@ This capability keeps a project's behavioural specifications honest by deriving 
 
 ### Requirement: Verb routing and the bare command
 
-The system SHALL accept `init`, `regen`, `verify`, `show` and `help` as verbs, read only the instructions for the verb requested, and treat the bare command with no verb as `verify` in summary mode.
+The system SHALL accept `init`, `regen`, `verify`, `show` and `help` as verbs, read only the instructions for the verb requested, then the files those instructions link to as its steps need them, and treat the bare command with no verb as `verify` in summary mode.
 
 #### Scenario: Bare command gives the compact staleness answer
 
@@ -296,7 +296,7 @@ The system SHALL accept named areas, `--all`, `--story STORY-NNN` (areas resolve
 
 ### Requirement: Harvest grounds the spec in the code as it is
 
-The system SHALL resolve an area's globs to a concrete file list, read any existing spec before the sources, and write a Purpose paragraph followed by requirement blocks stated as "The system SHALL …", each with at least one Given/When/Then scenario, describing behaviour as the code actually has it including behaviour that looks like a bug.
+The system SHALL resolve an area's globs to a concrete file list, read any existing spec before the sources, and write a Purpose paragraph followed by requirement blocks stated as "The system SHALL …", each with at least one Given/When/Then scenario, describing behaviour as the code actually has it including behaviour that looks like a bug. An area whose sources exceed one read pass SHALL get no spec: the run reports it as too large with a suggested split and goes on to the other areas.
 
 #### Scenario: Apparent bug in the source
 
@@ -312,7 +312,7 @@ The system SHALL resolve an area's globs to a concrete file list, read any exist
 
 ### Requirement: Regeneration keeps stable wording
 
-The system SHALL, when an existing spec is regenerated, change only what the code contradicts and keep requirements the code still satisfies verbatim; a first-ever harvest of an area SHALL write the full spec and present it for a skim with no diff review.
+The system SHALL, when an existing spec is regenerated, change only what the code contradicts and keep requirements the code still satisfies verbatim; a first-ever harvest of an area SHALL present the whole new spec as its review, every requirement counted as added and none classified, and SHALL write it only once accepted.
 
 #### Scenario: Unchanged behaviour
 
@@ -324,7 +324,7 @@ The system SHALL, when an existing spec is regenerated, change only what the cod
 
 - **Given** a mapped area with no spec file
 - **When** it is regenerated
-- **Then** the full spec is written and shown for a skim without a diff classification
+- **Then** the whole spec is shown as its review with no requirement classified, and it is written once accepted
 
 ### Requirement: A long requirement the diff writes is flagged, an untouched one never
 
@@ -338,7 +338,7 @@ The system SHALL, in a regen's review, measure the statement of every requiremen
 
 ### Requirement: Fan-out harvests in parallel and reviews serially
 
-The system SHALL, under `--all`, harvest areas in parallel with one agent per area and then run the diff reviews one at a time. Under `--all` each accepted area SHALL be written before the next review starts, so an interrupted run keeps every area already accepted; a run SHALL report an area `already current` and neither harvest nor review it only when its spec is fresh, its resolved file list equals the spec's `sources`, and none of its sources (each external one checked in its own repo) nor the map has an uncommitted change, untracked files included.
+The system SHALL, under `--all`, harvest areas in parallel with one agent per area where the runtime lets the run use a multi-agent tool, and otherwise one after another with the same result, and then run the diff reviews one at a time. Under `--all` each accepted area SHALL be written before the next review starts, so an interrupted run keeps every area already accepted; a run SHALL report an area `already current` and neither harvest nor review it only when its spec is fresh, its resolved file list equals the spec's `sources`, and none of its sources (each external one checked in its own repo) nor the map has an uncommitted change, untracked files included.
 
 #### Scenario: Many areas
 
@@ -354,7 +354,7 @@ The system SHALL, under `--all`, harvest areas in parallel with one agent per ar
 
 ### Requirement: Every behavioural change in a spec diff is classified
 
-The system SHALL present a regen's diff one requirement at a time, never as a whole-file diff: requirement blocks are paired by exact name; a pair that differs is shown as changed with only its changed lines; an old and a new block left unpaired whose statements are identical once whitespace is collapsed are shown as renamed, old name to new name, and never paired because their names look alike; any other new block is shown as added with its full text, and any other old block as removed with its full statement; unchanged blocks are not listed, and frontmatter stamps are never presented as behaviour. For each changed or renamed requirement it SHALL compare the scenario names before and after, a renamed one against the scenarios under its old name, and SHALL name every scenario lost; before writing, a lost scenario whose behaviour the code still shows SHALL be restored word for word, and one whose behaviour is gone SHALL be classified as a change. A pure rename SHALL be listed and not classified. The system SHALL show each changed area's spec diff and classify every behavioural change as matching an approved decision (checked against the approved and changed rows of features resolved from story or feature context), intended anyway (confirmed by the user in answer to a fixed question, or by the verb that made the change in the same run — today the defect-draining run respeccing its own fix — answering from that task's acceptance criteria and named in the classification), or unexplained — a finding for which it offers a new task or reopening a deferred or removed decision; in feature context it SHALL report an approved decision absent from the diff as an incomplete feature, and when the user rejects the regeneration it SHALL write nothing.
+The system SHALL present a regen's diff one requirement at a time, never as a whole-file diff: requirement blocks are paired by exact name; a pair that differs is shown as changed with only its changed lines; an old and a new block left unpaired whose statements are identical once whitespace is collapsed are shown as renamed, old name to new name, and never paired because their names look alike; any other new block is shown as added with its full text, and any other old block as removed with its full statement; unchanged blocks are not listed, and frontmatter stamps are never presented as behaviour. For each changed or renamed requirement it SHALL compare the scenario names before and after, a renamed one against the scenarios under its old name, and SHALL name every scenario lost; before writing, a lost scenario whose behaviour the code still shows SHALL be restored word for word, and one whose behaviour is gone SHALL be classified as a change. A pure rename SHALL be listed and not classified. The system SHALL show each changed area's spec diff and classify every behavioural change as matching an approved decision (checked against the approved and changed rows of features resolved from story or feature context), intended anyway (confirmed by the user in answer to a fixed question, or by the verb that made the change in the same run — today the defect-draining run respeccing its own fix — answering from that task's acceptance criteria and named in the classification), or unexplained — a finding for which it offers a new task or reopening a deferred or removed decision, filing nothing when no answer comes and reporting each finding with its outcome; in feature context it SHALL report an approved decision absent from the diff as an incomplete feature. It SHALL ask whether to write each area; when the user rejects the regeneration it SHALL write nothing, and with no answer it SHALL write an area only when none of its changes is unexplained, reporting any other area as not written with its count of unexplained changes.
 
 #### Scenario: Unexplained change
 
@@ -367,6 +367,12 @@ The system SHALL present a regen's diff one requirement at a time, never as a wh
 - **Given** an unattended regen whose diff shows a change a done task's acceptance criteria support, with no approved decision behind it
 - **When** the diff is reviewed
 - **Then** the change is classified unexplained with `nobody confirmed it was intended`, the offers are reported but not acted on, and nothing is classified intended anyway
+
+#### Scenario: Nobody accepts an area with an unexplained change
+
+- **Given** an unattended regen of an area whose diff holds one change classified unexplained
+- **When** the review ends with no answer to whether to write it
+- **Then** the area's spec is not written and is reported `not written — 1 unexplained change nobody accepted`
 
 #### Scenario: Expected change missing
 
@@ -502,7 +508,7 @@ The system SHALL write `shaped-by-derived: true` when the evidence pass ran and 
 
 ### Requirement: Regen reports unmapped files under every tree the map reaches
 
-The system SHALL, after writing, find files git tracks — in this repository and under the roots that the map's own source globs reach outside it (not only the project root) — that match no area and no ignore entry, list them with suggested map additions without editing the map, report the count in the confirmation even when it is zero, and end by suggesting the spec changes be committed with the related work without committing them.
+The system SHALL, after writing, find files git tracks — in this repository and under the repository root of each source the map's globs reach outside it (not only the project root) — that match no area and no ignore entry, matching ignore entries like sources against each file's path as the map spells it, `../` included, list them with suggested map additions without editing the map, report the count in the confirmation even when it is zero, and end by suggesting the spec changes be committed with the related work without committing them.
 
 #### Scenario: New sibling file in a mapped project
 

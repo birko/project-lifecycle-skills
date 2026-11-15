@@ -3,11 +3,12 @@ id: TASK-393
 parent: STORY-030
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
 assignee: agent
+picked-by: fix-next
 created: 2026-11-15
 depends-on: []
 blocks: []
@@ -97,22 +98,101 @@ I read `skill/specs/SKILL.md` and `skill/specs/verbs/regen.md` in full, plus the
 
 **A note outside the text:** regen.md:25 says to fan out "via the Workflow tool". In this harness that tool needs the user's explicit opt-in to multi-agent orchestration. An agent following `--all` exactly may not be allowed to use it, and the skill gives no fallback.
 
+## Decisions (2026-11-15, the user)
+
+Two points needed an owner's call. Both were put to the user with a recommendation, and the user chose it:
+
+- **Point 14, unattended accept.** With nobody to answer *"Write the regenerated spec for <area>?"*, an area is
+  written only when it has no **Unexplained** entry: every behaviour change matched an approved decision or was
+  answered *intended anyway* by the verb that made it (today `/fix-next` step 7), or nothing changed behaviour. An
+  area with an Unexplained entry is not written and is reported `not written — <n> unexplained changes nobody
+  accepted`, so it stays stale where `/specs verify` shows it. Rejected: never writing unattended (would leave every
+  `/fix-next` respec unlanded), and always writing (would bury an unexplained change in a commit that reads fresh).
+- **Point 12, `ignore:` on external files.** Each `ignore:` glob is matched against the file's path as `sources:`
+  spells it (project-root-relative, `../` included). Rejected: globbing a sibling's files by their path inside their
+  own repo, where a root-anchored entry like `docs/**` would silently hit every sibling.
+
 ## Acceptance criteria
 
-- [ ] Each point in the report is either fixed in the file that owns it, or recorded here as not a defect with the
+- [x] Each point in the report is either fixed in the file that owns it, or recorded here as not a defect with the
       reason (a point is not a defect when the text already settles it and the reader missed it)
-- [ ] Points that need an owner's decision are listed under an *Open decision* heading, not guessed
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] Points that need an owner's decision are listed under an *Open decision* heading, not guessed — both were put
+      to the user instead and are recorded under *Decisions* above, so nothing is left open
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
 - Findings filed under other tasks of EPIC-011
+- Older points the re-reads found in text this task did not write: TASK-402
 
 ## Human test plan
 
-- [ ] Re-run the same cold read (`%LOCALAPPDATA%/Temp/drev/regen/brief.txt`, `skills/` at the fix). Expected: none of the
+- [x] Re-run the same cold read (`%LOCALAPPDATA%/Temp/drev/regen/brief.txt`, `skills/` at the fix). Expected: none of the
       fixed points in its report
+      **Passed 2026-11-15**, twice. Runner: `cd %LOCALAPPDATA%/Temp/drev/regen && claude -p --disable-slash-commands
+      --allowedTools "Read" "Grep" "Glob" < brief.txt`, `skill/` replaced by a fresh copy of `skills/` before each run;
+      coldness check: both runners said no skills were loaded and they had no Skill tool. Neither run raised any of
+      points 2–14 or the Workflow note, and both found every question had an answer-less path. Each run raised points
+      in text this task wrote, fixed in this task: run 1 the first-harvest classify wording, the Workflow opt-in and a
+      leftover "on a re-run"; run 2 the unattended accept rule leaving out a user's *intended anyway*, `ignore:`'s
+      `../` reading against the `:(glob)` pathspec rule, and the Workflow opt-in again. **The tick covers the original
+      points, read on the text before run 2's three fixes; those three fixes were not re-read.** Points in older text went to TASK-402.
 
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-393` — leave empty until then._
+Drafted by the Plan subagent, 2026-11-15 (`/tasks plan --no-grill`, from `/fix-next` step 3b).
+
+### Point by point
+
+- **2** — defect: `--story` (regen.md:9) and the sibling `tasks/verbs/close.md` step 11 use bare `git show --name-only <sha>`; change both to `git show -m --first-parent --name-only --format= <sha>`, step 5a's form.
+- **3** — defect: `templates/spec.md`'s comment restates half of step 5b's list; replace it with a pointer to regen step 5a/5b.
+- **4** — defect in wording, in all three routers (`specs`, `feature`, `tasks`): *read only the verb file*, then the files it links to as its steps need them.
+- **5** — "(see below)" → "(step 5d's note)".
+- **6** — "step 5's stamp" → "step 5a's `shaped-by`".
+- **7** — the scan-set pointer names the dot-prefixed-path bullet too.
+- **8** — first-ever harvest: the whole spec is step 4's review; suspected bugs and long requirements are raised as there; written only once accepted.
+- **9** — huge area: write no spec for it, report it, carry on.
+- **10** — not a defect: step 5a's "A declared `pr:` outranks the state field" settles it; the missing-status rule belongs to the inferred-evidence test.
+- **11** — step 7 reports a state contradicting a landed `pr:`; "Record the outcome" names step 7's findings.
+- **12** — search root = each external source's repo root (step 5c's nearest `.git` ancestor). How `ignore:` applies to external files: **owner decision**.
+- **13** — step 7 gains the zero-files and too-large states.
+- **14** — suspected-bug and post-"no" offers get their question and answer-less path; the accept/reject question's unattended outcome: **owner decision** (it decides whether `/fix-next` step 7 can respec on its own).
+- **Workflow note** — fallback: harvest the areas one after another, same result.
+
+### Risks
+
+- Point 14's unattended accept decides whether `/fix-next` can still respec unattended; it is asked, not guessed.
+- The close.md sibling is a cross-skill edit; nothing downstream depends on the bare form.
+
+## Outcome
+
+`/specs regen` now settles the thirteen places a cold reader had to guess. `--story` (and `close`'s regen offer) use
+the merge-safe `git show -m --first-parent` form. A first-ever harvest is reviewed whole and written only once
+accepted. A huge area is reported and skipped. An external source's search root is its repo root. Step 7 reports the
+zero-file, too-large and not-written states and contradictions with a landed `pr:`. Every question regen asks now
+has an answer-less path: an unexplained change or a suspected bug is reported and not filed, and an unanswered accept
+writes an area only when none of its changes is unexplained. `--all` harvests serially where the Workflow tool is
+unavailable. The `specs`, `feature` and `tasks` routers say to follow a verb's links.
+
+- **Step-6 split:** 0/0. No automated test can read prose, and lint passes with or without the fix, so lint is a
+  contract pin, not evidence. The evidence is the cold re-read: the first read raised the 13 points, and two re-reads
+  on the fixed text raised none of them.
+- **Judgement calls:** point 10 recorded as not a defect (step 5a's "A declared `pr:` outranks the state field"
+  settles it), with one clarifying sentence. Two owner decisions were put to the user rather than guessed (see
+  *Decisions*). The stricter unattended rule, never writing, was rejected because it would leave every `/fix-next`
+  respec unlanded. The router fix was applied to all three skills carrying the line, not only `specs`.
+- **Siblings fixed:** `tasks/verbs/close.md` step 11 (bare `git show`); `feature/SKILL.md` and `tasks/SKILL.md`
+  router lines; `fix-next` step 7, which now handles regen's new `not written` outcome (found by the close's
+  correctness pass), with `defect-draining` respecced to match.
+- **Flagged, not fixed:** seventeen older points the re-reads found → TASK-402. Run 2's three fixes were not re-read.
+
+## Progress log
+
+- step 2 — picked; ranked above TASK-401 because key 3 (silence): point 1 here makes `/specs regen --all` report an edited area `already current` and never re-harvest it — a plausible wrong answer on a common path that `/fix-next` step 7 itself depends on — while TASK-401's silent case (point 8) needs hybrid mode plus a queued merge; key 4 also favours it, since TASK-401 must first restructure a ~730-line file. Keys 6 (all five share `contract-drift`) and 7 did not discriminate
+- step 3 — verified: rescoped. Point 1 is already fixed (regen.md step 3's third skip condition, TASK-386) and was excluded from this task's scope by its own Context, so step 2's stated reason does not hold; the pick stands on point 14 instead — whether an unattended regen writes an area is unstated, and `/fix-next` step 7 runs regen unattended on every defect it closes. Points 2–14 and the Workflow note hold as written against regen.md, SKILL.md and templates/spec.md. Siblings with the same text: `tasks/verbs/close.md` step 11 uses the same bare `git show --name-only <sha>` as point 2, and the `Read **only** the verb file` router line of point 4 is also in `feature/SKILL.md` and `tasks/SKILL.md`
+- step 3b — planned: /tasks plan --no-grill (more than one file, Context names unknowns)
+- step 4 — layer: local (the defects are this repo's own skill prose)
+- step 5 — fix in skills/specs/verbs/regen.md, skills/specs/templates/spec.md, the three router lines (specs, feature, tasks SKILL.md) and tasks/verbs/close.md step 11; no automated test can read prose, so the regression check is the cold re-read; lint OK (20 skills)
+- step 6 — reverted fix: 0/0 failed (no automated test reads prose); fix-dependent = none; contract pins = skills-lint (passes with and without the fix). Evidence instead: cold re-reads 1 and 2 on the fixed text raised none of points 2–14 (record under Human test plan); their findings in new text were fixed, older ones spawned as TASK-402
+- step 7 — respecced specs-from-code (requirements changed: verb routing, stable wording/first harvest, fan-out, classification + unattended accept, unmapped check under every tree), feature-lifecycle (verb routing); work-tracking and change-review restamped, no requirement changed (close.md step 11's git show form is in no requirement); defect-draining (respec requirement gains the not-written log, after the close's correctness pass found fix-next step 7 had no path for it)
+- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log

@@ -9,7 +9,7 @@ Hierarchical task tracking: **Epics** → **Stories** → **Tasks** as markdown 
 
 ## Verbs (router)
 
-User invokes as `/tasks <verb> [args]`. Read **only** the verb file matching the request — don't preload all of them.
+User invokes as `/tasks <verb> [args]`. Read **only** the verb file matching the request — don't preload all of them — then the files it links to, as its steps need them.
 
 | Verb | What it does | File |
 |---|---|---|

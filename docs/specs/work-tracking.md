@@ -1,6 +1,6 @@
 ---
 area: work-tracking
-generated-at: 97c1ab704a7c2dc4b7926029c9ae2d22f595a741
+generated-at: cff9b94bdecbfea5112b20c4269616cb4cfb880c
 generated-on: 2026-11-15
 sources:
   - skills/tasks/SKILL.md

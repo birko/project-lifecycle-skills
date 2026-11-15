@@ -438,11 +438,14 @@ when they assert the old behaviour. Reviewing that diff is part of the step, not
 in it you did not intend is a finding, and gets a [`/tasks spawn`](../tasks/verbs/spawn.md). When regen asks
 whether a change was intended, this run answers from the task's acceptance criteria, as regen step 4 allows
 the verb that made the change; a change those criteria do not cover is not yours to call intended.
+Such a change leaves regen's unattended accept unmet, so it reports the area `not written`: the spec still
+documents the defect. Log that instead of a respec, and spawn the unexplained change like any other finding;
+the area stays stale where `/specs verify` shows it.
 
 If the project has no `docs/specs/.map.yml`, or its `areas:` list is empty, print one line — *"no
 usable spec map — run `/specs init` to bootstrap the spec layer"* — and continue. Don't skip silently.
 
-Log: `- step 7 — respecced <area>; requirements changed: <list>`
+Log: `- step 7 — respecced <area>; requirements changed: <list>`, or `- step 7 — not written: <area>; <n> unexplained → <spawned ids>`
 
 ## Step 8 — Close through the merge gate
 
