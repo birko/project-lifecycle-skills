@@ -1,6 +1,6 @@
 ---
 area: work-tracking
-generated-at: 0c9afbf15260a78d72488295e4d7bdfa5b10aa48
+generated-at: af414a9a70cb9380d72f821741303b21eee10c39
 generated-on: 2026-11-15
 sources:
   - skills/tasks/SKILL.md
@@ -127,7 +127,7 @@ The system SHALL find the task root by walking up from the working directory: a 
 
 ### Requirement: Tracking mode
 
-The system SHALL record the mode (`local` or `hybrid` with a GitHub repo or Jira project) in the task configuration file. When the file is missing on a verb's first run it SHALL suggest a mode from signals (an issue-template folder suggests GitHub, a Jira-shaped URL in the guide or README suggests Jira, otherwise local) and ask; with no answer it SHALL write `mode: local` annotated as defaulted and nobody asked, and say so. A Jira project key with no answer falls back to `local`. An external, files-free mode is never offered.
+The system SHALL record the mode (`local` or `hybrid` with a GitHub repo or Jira project) in the task configuration file. When the file is missing on a verb's first run it SHALL suggest a mode from signals (an issue-template folder suggests GitHub, a Jira-shaped URL in the guide or README suggests Jira, otherwise local) and ask; with no answer it SHALL write `mode: local` annotated as defaulted and nobody asked, and say so — except on a task root inferred with no answer this run, where it SHALL write nothing, use `local` for that run only, and report the root and the mode as inferred. A Jira project key with no answer falls back to `local`. An external, files-free mode is never offered.
 
 #### Scenario: Mode defaulted unattended
 
@@ -819,7 +819,7 @@ The system SHALL, after a close commit on `task/TASK-NNN` that was decided as me
 
 ### Requirement: Unattended close contract
 
-The system SHALL, under `close --unattended`, ask nothing at any step: refuse a closed or blocked task, refuse a task whose review left a blocker or an intent failure neither addressed nor recorded as deferred (`not closed: TASK-NNN — <pass>: <finding>`, writing nothing further — what the test-plan step wrote stays uncommitted and is named — and never recording a deferral itself), run the review passes before a `verify` park, print the CI line without asking, resolve an unfilled test plan itself, push and open the PR when parking at `verify`, merge at the merge decision, spawn every work bullet (treating unclassifiable bullets as work, with "decided not to do" unavailable) with each of the spawn's own questions taking its answer-less path — the spawn's defaults standing unmarked, any other field marked as inferred, and a `cancelled` parent left cancelled — commit with explicit staging, skip the clean-tree reference prompt, offer the spec regen over the areas the resolved tasks reached and report the tasks whose references are missing, and skip an unauthenticated Jira step and report it. Every step that could ask SHALL have a defined unattended row.
+The system SHALL, under `close --unattended`, ask nothing at any step: refuse a closed or blocked task, refuse a task whose review left a blocker or an intent failure neither addressed nor recorded as deferred (`not closed: TASK-NNN — <pass>: <finding>`, writing nothing further — what the test-plan step wrote stays uncommitted and is named — and never recording a deferral itself), run the review passes before a `verify` park, print the CI line without asking, resolve an unfilled test plan itself, push and open the PR when parking at `verify`, merge at the merge decision, spawn every work bullet (treating unclassifiable bullets as work, with "decided not to do" unavailable) with each of the spawn's own questions taking its answer-less path — the spawn's defaults standing unmarked, any other field marked as inferred, and a `cancelled` parent left cancelled — take the answer-less paths of the root and mode questions, writing no configuration on an inferred root — commit with explicit staging, skip the clean-tree reference prompt, offer the spec regen over the areas the resolved tasks reached and report the tasks whose references are missing, and skip an unauthenticated Jira step and report it. Every step that could ask SHALL have a defined unattended row.
 
 #### Scenario: Drain-driven close
 

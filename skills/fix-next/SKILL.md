@@ -351,6 +351,7 @@ with no fix, drill or close.
 - **Commit the record**, because neither `/tasks cancel` nor `/tasks block` commits, and step 9's reset check
   needs a clean tree. When the task file is on the default branch (an in-place pick that cut no task branch),
   commit exactly the files the outcome wrote, the task file and any dashboard or rollup its verb regenerated:
+  `git add -- <each of them git does not track yet>` (since `--only` refuses a path git has never seen), then
   `git commit --only -m "TASK-NNN: cancelled — not a defect" -- <files>`, or
   `"TASK-NNN: blocked — fix belongs upstream"`, or `"TASK-NNN: blocked — decision pending"`. A pending decision
   also commits the non-controversial work already done, since that work belongs to this task. Both lead with the id because they touch only the task tree,
@@ -368,7 +369,8 @@ with no fix, drill or close.
 
   **The branch commit carries the task tree's own record, never the dashboard.** `cancel` and `block` also
   chain `triage`, and in place that writes `tasks/README.md` on the task-branch checkout. Commit only the task
-  file and any container their rollup changed, with `git commit --only` and the same subject as the in-place
+  file, any container their rollup changed and, for a kept branch, the work, with `git commit --only` (after
+  `git add` for any of them git does not track yet) and the same subject as the in-place
   commit above, so it leads with the id. Then discard this run's own dashboard write (`git restore --
   tasks/README.md`): a dashboard committed on a task branch is the per-task conflict `close` step 10's table
   forbids. Write the step-9 log line **before** that commit, so it rides in it, as step 8 does for `close`.

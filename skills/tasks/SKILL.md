@@ -287,7 +287,8 @@ and the aggregator half is executing as written — what was missing was only th
 
 Configured in `tasks/.config.yml` (see [templates/config.yml](templates/config.yml)).
 
-`/tasks init` creates it explicitly (a caller like [[new-project]] passes the mode as an arg so nothing is re-asked). If `.config.yml` is missing when any other verb runs first, fall back to the same flow, [verbs/new.md](verbs/new.md) § *Mode detection flow*, answer-less path included (no answer, nobody to ask, or `close --unattended`: write `mode: local` annotated as defaulted, and say so): ask the user, suggesting based on signals:
+`/tasks init` creates it explicitly (a caller like [[new-project]] passes the mode as an arg so nothing is re-asked). If `.config.yml` is missing when any other verb runs first, fall back to the same flow, [verbs/new.md](verbs/new.md) § *Mode detection flow*, answer-less path included (no answer, nobody to ask, or `close --unattended`: write `mode: local` annotated as defaulted, and say so — on a root § *Shape detection* inferred, write nothing; new.md
+says why): ask the user, suggesting based on signals:
 - `.github/ISSUE_TEMPLATE/` present → `hybrid` (github)
 - CLAUDE.md / README mentions a `*.atlassian.net` or other Jira-shaped URL → `hybrid` (jira)
 - Neither → `local`

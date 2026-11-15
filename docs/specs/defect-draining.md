@@ -1,6 +1,6 @@
 ---
 area: defect-draining
-generated-at: 0c9afbf15260a78d72488295e4d7bdfa5b10aa48
+generated-at: af414a9a70cb9380d72f821741303b21eee10c39
 generated-on: 2026-11-15
 sources:
   - skills/fix-next/SKILL.md

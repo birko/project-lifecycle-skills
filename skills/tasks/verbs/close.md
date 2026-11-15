@@ -33,7 +33,7 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      | 4 | already `done`/`cancelled` → ask "reopen and re-close?" | **refuse and report.** Never silently reopen a closed record |
      | 4 (uncommitted `done`/`verify`) | read `HEAD`'s status and run the close again, gate included | **the same.** It is not the closed record the row above refuses |
      | 4 (blocked) | ask "Unblock it and close?" | **refuse and report** (`not closed: … is blocked`), write nothing. Never clear a block nobody asked to clear |
-     | 5 | unfilled plan → "confirm it's `N/A` or fill it", user proceeds or pauses | **resolve it**: write the steps, or `N/A` with the reason. Ask nothing about whether a step ran: real manual steps not run, or failed, ⇒ `verify`, never `done` |
+     | 5 | unfilled plan → "confirm it's `N/A` or fill it": the user answers `N/A` with a reason, has the steps written, or pauses — there is no "proceed as it is" | **resolve it**: write the steps, or `N/A` with the reason. Ask nothing about whether a step ran: real manual steps not run, or failed, ⇒ `verify`, never `done` |
      | 5 (a drill pass with no acquisition line) | ask how the runner was obtained | **untick it, add the `Incomplete` line, and park at `verify`.** Never write an acquisition line nobody gave: a guessed one is the false record the check cannot catch |
      | 5 (`verify` park) | offer to push and open the PR "awaiting sign-off" | **push and open it.** And run **5d before parking** |
      | 5a | prints the `ci:` line; a red one never holds the close | **the same.** Listed although it never asks, because a red result looks like a reason to stop, and an unattended run must not invent a hold or a question |
@@ -47,7 +47,9 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      | 11 spec regen | if references are missing, ask which areas | **offer the regen over the areas the other tasks resolved, and report the rest.** Guessing an area writes a spec diff nobody asked for |
      | Jira not authenticated | prompt, and pause until confirmed | **skip the remote step and report it.** An unattended run cannot authenticate |
      | 5b [[review-comments]] | an only-copy finding asks whether to file its content and leave a pointer | **no answer is given, and that is already the right outcome** — the skill's own answer-less path leaves the comment untouched, creates nothing, and reports the finding `unresolved` with the unanswered question. So **no flag is passed and none is needed**: `review-comments` deliberately declares no `--unattended`, because a flag asserting an absent capability with no step of its own to govern promises a behaviour it has nowhere to deliver. What this row forbids is the tempting shortcut — deleting the comment because nobody was there to object, or dropping the finding so the report reads clean |
-     | 4b's default-branch derivation, when the evidence leaves several candidates | ask which branch is the default ([SKILL.md](../SKILL.md) § *The default branch is derived*) | **stop** with its `nothing was closed` line, nothing written: an answer nobody gave is never recorded |
+     | 1 (no `tasks/.config.yml`, solution file or `.git` above the cwd) | ask where `tasks/` lives ([SKILL.md](../SKILL.md) § *Shape detection* step 4) | **that step's answer-less path**: use `<cwd>/tasks/`, report the root as inferred, and write no `.config.yml` |
+     | 1 (`.config.yml` missing, a root found) | ask the task mode ([new.md](new.md) § *Mode detection flow*) | **that flow's answer-less path**: `mode: local`, written annotated as defaulted — or, on a root the row above inferred, written nowhere |
+     | 4b's default-branch derivation (or step 4's, for its unmerged-close check), when the evidence leaves several candidates | ask which branch is the default ([SKILL.md](../SKILL.md) § *The default branch is derived*) | **stop** with its `nothing was closed` line, nothing written: an answer nobody gave is never recorded |
      | 4b (the shape and its stops), 8 (every shape's merge and tail), 9, 10b | nothing is asked — every failure prints its line and stops, and a landed merge that cannot be tidied prints its outstanding commands | **nothing is asked**; each failure prints its line and stops. Recorded rather than assumed, for the reason the next row gives |
      | 5b [[verify-intent]] | its no-task branch asks what the change was meant to do | **cannot fire here** — a close always supplies the closing task, so its intent source is resolved. Recorded rather than assumed: adding a pass that *can* ask into a step this flag governs is how the gap this table exists to close would come back |
 
@@ -98,14 +100,19 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      cannot be finished while it carries the flag; closing it anyway writes `done` beside a
      `blocked:` field, the contradiction `audit` reports. Put this question:
      > **TASK-NNN is blocked: "<reason>". Unblock it and close?**
-     > · **Yes** — run [`unblock`](block.md), then continue this close. · **No** — leave it blocked; nothing is written.
+     > · **Yes** — run [`unblock`](block.md) once 4b has settled the shape (at the start of step 5, where a reopen is
+     > written too), then continue this close. · **No** — leave it blocked; nothing is written.
+
+     Deferring the unblock keeps every 4b stop true when it says nothing was written.
 
      An old-form `status: blocked` shows `prior state unknown` as its reason. **No answer, nobody to ask, or
      `--unattended`:** refuse — print `not closed: TASK-NNN is blocked: <reason>` and write nothing. Clearing
      a block nobody asked to clear overrides a decision a person made.
      A deferred merge is not caught here: it resumes with `/tasks unblock` first (§ Edge cases), so the
      re-close arrives unblocked.
-   - Already `done` → warn, ask "reopen and re-close?" or abort. **No answer, or nobody to ask:** abort and
+   - Already `done` → warn, ask "reopen and re-close?" or abort. **With an upstream and the task branch gone** (a merged
+     task), do not ask: a reopen could only end at 4b's *upstream, no task branch* stop, so print that stop's line, which
+     names `/tasks new`, and write nothing. **No answer, or nobody to ask:** abort and
      write nothing, since a reopen nobody chose overrides a closed record.
    - `cancelled` → the same question and the same answer-less path: ask "reopen and re-close?", and with no
      answer, or nobody to ask, abort and write nothing.
@@ -160,8 +167,9 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
    written, from evidence read in this order — the first that settles it wins:
    1. **The default branch** — derive `<default>` ([SKILL.md](../SKILL.md) § *The default branch is derived*) for
       every close in a git repo, here rather than when a later step first needs it. Undetermined → print its
-      `nothing was closed` line and stop. Settled here, the stop is true: nothing has been written yet, apart from an
-      unblock step 4 ran on the user's own answer, which the stop line then names.
+      `nothing was closed` line and stop. Settled here, the stop is true: nothing has been written yet (step 4's unblock and
+      reopen both wait for step 5). **Step 4's unmerged-close check**, which runs before this, derives it the same way
+      when it needs it — only when the task branch's copy reads `done` — with the same stop.
    2. **Upstream or no upstream** — by step 10's definition (a remote **and** `integration: pr-per-task`).
    3. **Is there a task branch?** — step 4's unmerged-close result, or a local `task/TASK-NNN`, or a linked worktree
       holding it. Never the checkout alone: a failed in-place merge leaves the checkout on `<default>` with the
@@ -179,7 +187,9 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
    Four cases are not shapes, and each stops here with nothing written:
    - **Upstream, no task branch** → `close: TASK-NNN not closed — <default> tracks <upstream> and no task/TASK-NNN
      exists, so nothing may be committed here; pick the task again to cut one`. A commit on a tracked default branch
-     diverges from the remote the moment a PR merges there.
+     diverges from the remote the moment a PR merges there. **When step 4's reopen led here** (the task read `done`
+     or `cancelled`, and its merged branch is gone), end the line `…; pick refuses a closed task, so file the redo
+     with /tasks new` instead: `pick` errors on a closed task (its § *Edge cases*).
    - **The main copy on a branch that is neither `<default>` nor `task/TASK-NNN`** → `close: TASK-NNN not closed —
      the checkout is on <branch>, not <default> or task/TASK-NNN; switch and re-run`, as a container close stops.
      A status committed there lands, or vanishes, with that other branch (decided by the user, 2026-11-15, TASK-401).
@@ -192,6 +202,8 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
    table names where its files are left. **Every later step reads the shape by these names.**
 
 5. **Verify the Human test plan** (tasks only):
+   - **After step 4's *Yes* to unblock, run [`unblock`](block.md) first**, now that 4b has settled the shape and no 4b
+     stop can follow it.
    - **After step 4's reopen, reset the plan first.** Set every ticked `## Human test plan` step, and every failed one (a
      reopened `cancelled` task can carry one), back to **not run**: untick it and append `**Reopened YYYY-MM-DD:** re-close — re-run before closing`, keeping its
      earlier lines as history. This is the reset [SKILL.md](../SKILL.md) § *Lifecycle* gives a feature change
@@ -310,7 +322,7 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      - **Then commit the finished work on the task branch**, after the three bullets above so the commit carries
        what 5d spawned and wrote, under step 7's rules whole — its git check, its `--no-pr`
        skip, its question and its `--unattended` row, so a **Skip** or `--no-pr` leaves the park uncommitted (the
-       table above's *nowhere* row) — with a message noting the parked state (`TASK-NNN: … (verify — human test plan pending)`, or `failed` in place of `pending` when a step failed), and on a PR project **offer to push and open the PR marked "awaiting sign-off"** — `verify` is exactly the moment a PR should exist; finished code must never float uncommitted while a human schedules the test. **No answer, nobody to ask, or `--unattended` → do it rather than offer it**; the reason the offer exists is that finished code must not float, and that is not weaker when nobody is watching. For the *single-branch* shape, whose park commit lands on the default branch, run steps 10–11 before it and stage what they write, per step 10's table. "A PR project" here is any shape with a task branch whose project has a remote that takes PRs.
+       table above's *nowhere* row) — with a message noting the parked state (`TASK-NNN: … (verify — human test plan pending)`, or `failed` in place of `pending` when a step failed), and on a PR project **offer to push and open the PR marked "awaiting sign-off"** (step 8's **open the PR**, as a draft) — `verify` is exactly the moment a PR should exist; finished code must never float uncommitted while a human schedules the test. **No answer, nobody to ask, or `--unattended` → do it rather than offer it**; the reason the offer exists is that finished code must not float, and that is not weaker when nobody is watching. For the *single-branch* shape, whose park commit lands on the default branch, run steps 10–11 before it and stage what they write, per step 10's table. "A PR project" here is any shape with a task branch whose project has a remote that takes PRs.
      - **Then skip to step 10**, and read the *parked* cell of each step from there by the close's shape (4b): steps
        10, 10b and 11 write nothing for a park on a task branch (*in place*, *worktree* and the *upstream* shapes),
        because the parked status exists only on that branch, and they run on the default branch for a
@@ -408,7 +420,9 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      review surfacing an adjacent bug or a wanted refactor is a [`/tasks spawn`](spawn.md), not an
      extra commit on this branch. Spawn it, note it in `## Out of scope`, then close on this task's
      own criteria. (Blockers *inside* scope still block.)
-   - **If a PR exists** (the PR-per-task default — `pick` cuts a `task/TASK-NNN` branch, `close` is the merge gate), run [[review]] on the PR diff before merging (runtime-provided; no such skill → read `gh pr diff <n>` and run the same correctness pass at PR altitude). **This per-task pass is where code correctness is reviewed, once, at the right altitude** — `/feature review` then only *confirms completeness*, it does **not** re-review the code wholesale.
+   - **If a PR exists**, run [[review]] on the PR diff before merging. Before step 8 opens one there is none — a first
+     close of every shape — so report `review: not applicable — no PR until step 8`; the working-diff [[code-review]]
+     above is that close's correctness pass, and a re-close after a park or a deferral finds the PR they opened. Run it (runtime-provided; no such skill → read `gh pr diff <n>` and run the same correctness pass at PR altitude). **This per-task pass is where code correctness is reviewed, once, at the right altitude** — `/feature review` then only *confirms completeness*, it does **not** re-review the code wholesale.
 
 5c. **Merge decision — settle it BEFORE writing frontmatter** (every shape with a task branch, step 4b; skip
    entirely for the *single-branch* shape and a non-git project, which have no merge, and an unmerged close, whose
@@ -556,10 +570,10 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
    | Shape | 5c: merge now | 5c: defer | parked at `verify` (step 5) |
    |---|---|---|---|
    | single-branch | nothing to merge: step 7 committed on `<default>`, which is what `done` means for this shape | does not occur: 5c does not run for this shape | nothing: step 5's park commit is on `<default>` |
-   | in place | **local merge** | **park the branch** | nothing more: step 5's park commit and its push and PR offer did it |
+   | in place | **local merge** | **park the branch** | **open the PR**, as a draft, when the project has a remote that takes PRs and step 5's offer was taken (no answer, or `--unattended`, takes it — the offer is this procedure); declined, or no such remote: nothing more |
    | worktree | **worktree tail**, steps 1–5 | **park the branch**, then **keep** | **keep** |
    | upstream in place | **open the PR**, **remote merge**, then `git switch <default>`, `git pull --ff-only` and `git branch -d task/TASK-NNN` (never `-D`; it refuses after a squash merge: print the **branch kept** line) | **open the PR** | **open the PR**, as a draft |
-   | upstream worktree | **open the PR**, **remote merge**, then the **worktree tail** with its step 3 replaced by `git pull --ff-only` | **open the PR**, then **keep** | **open the PR**, as a draft, then **keep** |
+   | upstream worktree | **open the PR**, **remote merge**, then the **worktree tail** with its step 3 replaced by `git pull --ff-only` — after **remote merge**'s no-PR path, which already ran the tail's steps 1–3, resume it at step 4 | **open the PR**, then **keep** | **open the PR**, as a draft, then **keep** |
 
    - **STOP HERE until the cell's procedures finish.** Do not silently advance to step 9 — on a task branch the close
      commit is not yet on the default branch, and continuing there bakes a stale branch-state into the refreshes that
@@ -583,8 +597,8 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
    remote**, delete it there too (`git push <remote> --delete task/TASK-NNN`) unless the host already did, and say
    which: left behind, it builds up there. On an unmerged-close resume, run it from whichever branch the checkout is
    on (a failed merge leaves it on the default branch). Subsequent steps run on the default branch.
-   **The merge failing is a failed close**, not a footnote: on conflict (`git merge --abort` first) or a rejected
-   push, stop and print the **merge-failed** line. The close commit stays on `task/TASK-NNN`, reading `done`; the
+   **The merge failing is a failed close**, not a footnote: on conflict (`git merge --abort` first), stop and print
+   the **merge-failed** line. The close commit stays on `task/TASK-NNN`, reading `done`; the
    default branch, the copy that counts, keeps the pre-close status, and nothing is written there. Do not undo the
    branch commit: a re-close finds it as an unmerged close (step 4) and resumes here.
 
@@ -616,7 +630,8 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      when there is no worktree. The next close of this task sees the merge landed (step 4) and runs the tail, then steps 9–12.
      `done` rides into the merge. A host that cannot auto-merge → print the **merge-failed** line naming what is
      outstanding. Re-closing once it clears pushes nothing new, so no check restarts.
-   - **No PR mechanism** → merge **in the main copy** (after leaving, from a worktree), as **local merge** does, then
+   - **No PR mechanism** → merge **in the main copy**, as **local merge** does — from a worktree, after the **worktree
+     tail**'s steps 1 and 2 and in place of its step 3, which the cell's `git pull --ff-only` then does not repeat — then
      `git push <remote> <default-branch>`. A refused push (a protected branch) → the **merge-failed** line, and the
      local merge is undone (`git reset --merge`, back to `<upstream>`), so nothing unpushed stays on the local default
      branch. When it is unclear which kind of remote this is, treat it as a PR host without a client: stop with the
@@ -663,10 +678,10 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
         file, stage it, and `git commit --no-edit`, so the backfill still rides in the merge commit.
         The in-place trick of carrying a staged edit from the task branch cannot work here, because that
         index belongs to the worktree. A conflict → `git merge --abort` and the **merge-failed** line.
-        **Re-closing resumes at this merge.** Step 4 finding `done` on the task branch while the default
-        branch still reads otherwise means an unmerged close, not a closed record. It neither asks to
-        reopen nor refuses under `--unattended`. It re-enters here, from the worktree (step 1 first) or
-        from the main copy directly (step 4b's resume row). From here on the task is `done`: `done` means merged, and it is.
+        **Re-closing reaches this merge through step 2's check.** Step 4 finding `done` on the task branch while
+        the default branch still reads otherwise means an unmerged close, not a closed record. It neither asks
+        to reopen nor refuses under `--unattended`. It re-enters at step 2, from the worktree (step 1 first) or
+        from the main copy directly (step 4b's resume row), since a parallel session may have dirtied the main copy. From here on the task is `done`: `done` means merged, and it is.
         What follows is housekeeping.
      4. **Remove** — only a worktree this skill made: `workspace: worktree` declared, and the path
         exactly `<worktree-root>/<repo-name>-TASK-NNN`. Anything else holding the branch is merged,
@@ -681,7 +696,7 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
         merge; report it and stop.
 
    **Keep** (a deferred merge or a park, from a worktree; a park reaches it from step 5, which skips steps 6–9 but not
-   this): commit in the worktree, run **no tail**, and print the **kept** line naming the path — the re-close starts
+   this): the commit is step 7's (or step 5's park commit), already made in the worktree; run **no tail**, and print the **kept** line naming the path — the re-close starts
    from there, and so does `/tasks unblock`, since the parked status exists only on the task branch. The default
    branch's copy still reads what `pick` left there, which is not free work, so nothing misreads it as available.
 
@@ -729,7 +744,9 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
     10's table says *step 10b commits them*; every other shape has nothing here; run it after step 11.** The dashboard and the feature
     rollups are written into the main copy after the merge; left uncommitted, they dirty it, and the next
     `pick` falls back while the next `close` fails its clean check. Commit exactly those files and nothing
-    else from the index, with the subject `chore: dashboard and rollups after TASK-NNN`, which deliberately does not
+    else from the index — after `git add -- <each written file git does not track yet>` (`git -C "<main>" add` for the
+    *worktree* row; a first `tasks/README.md` or
+    `status.md`), since `--only` refuses a path git has never seen — with the subject `chore: dashboard and rollups after TASK-NNN`, which deliberately does not
     **lead** with the id, so [[specs]] attributes no behaviour to this commit:
 
     | Shape | Commit |
@@ -762,6 +779,7 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
     | Shape | `done` | parked or deferred | queued, merge failed, not left, pull failed |
     |---|---|---|---|
     | single-branch | write the rollup before step 7's commit; every hint below | write the rollup (a park); no ship-moment hint | does not occur |
+    | single-branch, with `--no-pr` or step 7's **Skip**; or no git | write the rollup, leave it uncommitted (step 10); every hint | write the rollup (a park), uncommitted; no ship-moment hint | does not occur |
     | in place | write the rollup on the default branch after the merge; every hint | write nothing (step 10); no ship-moment hint | write nothing; no hint until the re-close that merges |
     | worktree | write the rollup **in the main copy** — change directory there, or address it by absolute path when the tail could not leave — so step 10b finds it; written in the worktree it would be left on a branch about to be deleted; every hint | write nothing; no ship-moment hint | write nothing; no hint until the re-close that merges |
     | upstream in place, upstream worktree | write nothing on the default branch (step 10); print every hint | write nothing; no ship-moment hint | write nothing; no hint until the close that finds the merge landed |
@@ -824,7 +842,8 @@ Container closes are simpler than task closes — no human-test plan, no merge g
 4. **Regenerate the dashboard** (step 10) and run step 11's hints, reading their *single-branch* row and *merged*
    column when there is no upstream and their *upstream* rows when there is (a container has no task branch) — for a STORY, that's where the **spec regen offer** fires; the changelog nudge applies only to feature-less containers. **With an upstream, step 10 writes no dashboard and step 11 no rollup**, here as for a task: the record carries only the container files steps 2–3 wrote, and the confirmation names `/tasks triage` and `/feature status` for a person to refresh through a PR.
 5. **Commit the close** (git repo, `--no-pr` not passed): the container files steps 2–3
-   flipped and the files step 4 wrote, and nothing else from the index —
+   flipped and the files step 4 wrote, and nothing else from the index — with no upstream, `git add -- <each of them
+   git does not track yet>` first (a first `tasks/README.md`), since `--only` refuses a path git has never seen, then
    `git commit --only -m "chore: close STORY-NNN" -- <those files>` (`EPIC-NNN` for an epic). The subject
    does not lead with the id, so [[specs]] attributes no behaviour to it: a container close changes no
    code. Without this step the flip floats uncommitted, and the next close's clean-tree check finds it.

@@ -1,6 +1,6 @@
 ---
 area: change-review
-generated-at: 0c9afbf15260a78d72488295e4d7bdfa5b10aa48
+generated-at: af414a9a70cb9380d72f821741303b21eee10c39
 generated-on: 2026-11-15
 sources:
   - skills-pi/code-review/SKILL.md
@@ -397,7 +397,7 @@ The system SHALL apply confirmed findings to the working tree with `--fix` only 
 
 ### Requirement: Correctness and security axes — findings route by scope
 
-The system SHALL route correctness and security findings by scope: in scope for the task being closed → fixed on its branch, a blocker holding the close, which with no answer to whether to fix it or record a deferral refuses the close rather than recording a deferral nobody chose; outside its acceptance criteria → `/tasks spawn` as its own task, never folded in, silently fixed or dropped; found at `/feature review` → a new or reopened task, the feature holding at `review`; a whole pass at project or module scale → `/tasks intake` as one `kind: review-intake` epic with stories by severity theme and one task per fix group, for `fix-next` to drain.
+The system SHALL route correctness and security findings by scope: in scope for the task being closed → fixed on its branch (the PR-diff review reported not applicable before a first close opens its PR), a blocker holding the close, which with no answer to whether to fix it or record a deferral refuses the close rather than recording a deferral nobody chose; outside its acceptance criteria → `/tasks spawn` as its own task, never folded in, silently fixed or dropped; found at `/feature review` → a new or reopened task, the feature holding at `review`; a whole pass at project or module scale → `/tasks intake` as one `kind: review-intake` epic with stories by severity theme and one task per fix group, for `fix-next` to drain.
 
 #### Scenario: An adjacent bug the diff exposed
 

@@ -333,9 +333,12 @@ Runs once per project, when `.config.yml` is missing.
    mode: local                    # defaulted — nobody was asked; change with /tasks migrate
    ```
 
-   then say in the confirmation that the mode was defaulted rather than chosen. `local` is the only
+   then say in the confirmation that the mode was defaulted rather than chosen. **Unless [SKILL.md](../SKILL.md)
+   § *Shape detection* inferred the task root this run** (its step 4's answer-less path): then write nothing, use
+   `local` for this run only, and report both the root and the mode as inferred — a written `.config.yml` is the marker
+   that makes the root question never come back, so writing it would turn a guess into the permanent answer. `local` is the only
    option that needs no external credential and no remote, so it is the one value a run can pick without
-   asserting something about the world. Unlike `integration:`, **omitting `mode:` is not available** —
+   asserting something about the world. Unlike `integration:`, **omitting `mode:` is not available** where a root was found —
    every other verb reads it — so this is the write-and-mark case rather than the leave-absent one, and
    the annotation is what stops a later reader taking a fallback for a decision. **`/tasks migrate` is what
    clears it**, not a later run of this flow — mode detection runs only when `.config.yml` is missing, so
