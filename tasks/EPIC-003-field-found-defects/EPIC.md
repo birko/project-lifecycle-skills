@@ -1,7 +1,7 @@
 ---
 id: EPIC-003
 # status — one of: planned, in-progress, done, cancelled
-status: in-progress
+status: done
 created: 2026-09-16
 owner: František Bereň
 affects: skills/
