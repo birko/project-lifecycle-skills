@@ -55,9 +55,27 @@ container closes in one sequence. Before fixing point by point again, consider w
 path (a table routing to one file per close shape) — that is a design question, so it goes to the user as an open
 decision rather than being decided here.
 
+## Decision (2026-11-15, the user): restructure in place before fixing points
+
+Of the three options put to the user — **A** one file with the close shape named once and per-shape tables,
+**B** a split into a shared gate plus one landing file per shape, **C** keep fixing point by point — the user chose
+**A**. Why it was recommended: about half of the ~55 points across three cold reads sit where one shape's rule was
+written inside another shape's bullet, and a table makes a missing rule an empty cell instead of an exception
+nobody wrote. A keeps every step number, so the 37 references from 22 files that cite `close` steps stay valid. B
+stays available if A leaves the file too long for one reader; A's rows are then B's files. The other half of the
+points (questions with no answer-less path, stale references) is a sweep that applies under any layout.
+
 ## Acceptance criteria
 
-- [ ] Each of the eleven points is fixed in the file that owns it, or recorded here as not a defect with the reason
+- [ ] Step 4b names the close's shape once, from a fixed list (single-branch; PR-per-task in place; worktree;
+      upstream in place; upstream from a worktree), and every later step reads it by name rather than restating
+      the conditions
+- [ ] Steps 7–12 carry one table each keyed by that shape, replacing their per-shape prose exceptions; no cell is
+      left empty, and a cell that does nothing says so
+- [ ] Every question `close.md` puts (ask, offer, prompt) states its outcome when nobody answers
+- [ ] Step numbers are unchanged, so no reference in another file needs editing (checked by grep)
+
+- [ ] Each of the eleven points is fixed (after the restructure) in the file that owns it, or recorded here as not a defect with the reason
 - [ ] Points that need an owner's decision are listed under an *Open decision* heading, not guessed
 - [ ] `bash .github/workflows/skills-lint.sh` passes
 
