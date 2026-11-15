@@ -419,10 +419,10 @@ the answer is asked for, never guessed. Put this question:
 default branch*: `pick` step 7 cuts nothing, step 6b falls back where it would have used one, and the rest of
 the pick goes on in the current checkout (its status flip included, left uncommitted). Print
 `default branch: not determined — <n> candidate branches and no remote HEAD; no branch was cut and nothing was committed`.
-**`close` reaching a step that needs `<default>`** (step 4's unmerged-close check, 4b, step 8, a container
-close's branch check) stops there before anything is written and prints
-`default branch: not determined — <n> candidate branches and no remote HEAD; nothing was closed`. Its step 5a
-prints `ci: not read — default branch not determined` instead, since that step never holds a close.
+**`close` reaching a step that needs `<default>`** (step 4's unmerged-close check, and 4b, which derives it
+for every later step of a task close, step 8 included; a container close's branch check) stops there before anything is written and prints
+`default branch: not determined — <n> candidate branches and no remote HEAD; nothing was closed`. A task close settles it in its step 4b,
+before its step 5a ever reads CI, so that step never meets an undetermined default branch.
 An answer applies to this run only and is never written down, since remembering it would record a decision
 nobody declared.
 

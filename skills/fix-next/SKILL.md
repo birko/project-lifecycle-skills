@@ -376,7 +376,8 @@ with no fix, drill or close.
   **Land the branch** through [[tasks]] `close` step 8, by whichever of its paths applies (in place, from a
   worktree, or through the remote with an upstream), with its failure lines, and never forced. Skip every
   `pr:` write it makes, the backfill and the PR number alike: there is no work commit to reference, and the
-  record's own commit is the trail. Then run `close` steps 10 and 10b on the default branch, which regenerate
+  record's own commit is the trail. Then run `close` steps 10 and 10b on the default branch, reading their *merged* column, since the branch landed,
+  which regenerate
   the dashboard and commit it as `chore: dashboard and rollups after TASK-NNN` (with an upstream they write
   nothing, as their table says). The merge carries the `cancelled` or blocked record to the default branch,
   and deleting the branch ends the taken signal. A landing that fails stops the run with `close`'s line for
