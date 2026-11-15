@@ -82,7 +82,7 @@ Analyze every task and report duplicates, mergeable/splittable items, stale work
 
 4. **If `--fix`** — walk the **safe** findings only, one at a time, each gated by an explicit confirm. Safe = reversible/non-destructive:
    - **Merge** → set the absorbed task `status: cancelled` (removing any `blocked:` field, as [`cancel`](cancel.md) step 5 does), append a body line `> Merged into TASK-NNN on <today>` (and copy any unique acceptance items into the survivor). **Never delete the file** — keeps the audit trail, mirrors how `decisions.md` never deletes rows.
-   - **Prune a satisfied dependency** → remove the satisfied (done) ID from the dependent's `depends-on`.
+   - **Prune a satisfied dependency** → remove the satisfied (`done` or `cancelled`) ID from the dependent's `depends-on`.
      **This does not unblock**, and is not called unblocking: a `blocked:` field stays, because its reason
      may be more than the dependency, and clearing it is [`unblock`](block.md)'s call. When the task carries
      one and none of its remaining `depends-on` is open, print

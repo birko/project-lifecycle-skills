@@ -182,10 +182,18 @@ Interactive scaffold of a new task tree node.
    - `{{TITLE}}` — the title from step 3
    - `depends-on:` (not a token; the task template renders `[]`) — left as `[]` unless the request names what the new
      item waits on, and **never asked for**: an unstated wait is no wait. For a **task**, write the named task or
-     story ids, and add this task's id to the `blocks:` of each **task** named (a story has no `blocks:`). A
-     **story** or **epic** carries no edge field: write the wait as one line under its `# Heading` (`Waits on STORY-NNN.`), and step 13's
-     confirmation says its first task will carry `depends-on: [<id>]` ([slicing.md](../slicing.md) § *Where the
-     edges live*)
+     story ids, and add this task's id to the `blocks:` of each **task** named (a story has no `blocks:`).
+     **A task created under a story that waits inherits the wait.** When the parent story's body carries a
+     `Waits on <id>[, <id>].` line under its `# Heading`, add each id it names to the new task's `depends-on:`
+     (skipping one already there) and treat it as named above, `blocks:` included. Do it for **every** task created
+     under that story, not only the first: each one waits for the same reason, and the line is the only record
+     of the wait a later task could be created from. A wait the story's line names is copied, never asked about.
+     A **story** carries no edge field: write the wait as one line under its `# Heading` (`Waits on STORY-NNN.`),
+     naming tasks or stories only, and step 13's confirmation says each task created under it will carry
+     `depends-on: [<id>]` ([slicing.md](../slicing.md) § *Where the edges live*).
+     An **epic** records no wait, and neither does a story's line name an epic: an epic id is not an edge target.
+     Write nothing for it, and step 13 reports `wait not recorded: <id> — an epic neither waits nor is waited on;
+     name the story that waits, or the story inside <id> it waits for`
 
 9. **For task: offer to draft body sections** (Context / Acceptance / Out-of-scope / **Human test plan**) using any context already in the conversation. User reviews/edits before writing. If you can't draft confidently, leave the templates' placeholder copy and tell the user to fill it in.
    Put this question, naming only the sections no step-0 flag drafted, in this order: Context, Acceptance
@@ -253,7 +261,8 @@ Interactive scaffold of a new task tree node.
       with its report line
     - **Every `record/<ID> is unlanded …` or `record/<ID> not checked: <reason>` line** step 10's check produced
     - **A wait step 8 recorded**: `depends-on: <ids>` for a task (and each task whose `blocks:` gained it); for a
-      story, `waits on <id> — its first task carries depends-on: [<id>]`
+      story, `waits on <id> — each task created under it carries depends-on: [<id>]`; for a task under a waiting
+      story, `depends-on: <ids> — inherited from STORY-NNN`; and step 8's `wait not recorded` line for an epic
     - Next-step hint depending on level:
       - epic → "Add stories with `/tasks new story`"
       - story → "Add tasks with `/tasks new task`"

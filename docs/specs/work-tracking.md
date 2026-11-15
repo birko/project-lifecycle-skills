@@ -1,6 +1,6 @@
 ---
 area: work-tracking
-generated-at: 9fb8237971948fce16419e565ba9898d8fea847d
+generated-at: b216bee11a297ac46d3180de272ef5332d2fbccf
 generated-on: 2026-11-15
 sources:
   - skills/tasks/SKILL.md
@@ -241,7 +241,7 @@ The system SHALL regenerate the dashboard file only through `triage` (chained by
 
 ### Requirement: Creating epics, stories and tasks
 
-The system SHALL create a node by asking its level (with a decision test when unsure), title, parent (an existing epic for a story; a story, an epic or none for a task), and for tasks priority and assignee (defaults P1 and `agent`, the assignee drawn from the vocabulary the task template's comment states, never writing `ai`, with any `P<n>` priority written as given rather than limited to the values offered); it SHALL mint the id, compute the path from the parent chain, render the level's template with `planned` for containers and `todo` for tasks (but `done` for an epic that intake files as the record of a pass that dropped every finding), offer to draft the task body (writing `N/A — fully covered by automated tests` for a plainly unit-testable task rather than filler steps), regenerate the dashboard, and auto-run `plan` for a task unless `--no-plan` was passed. Template fields with no value for this node (an epic's `kind:`/`source:`, a story's `theme:`) SHALL be omitted rather than rendered empty. Whenever the new task carries a `feature:` link, by any route, it SHALL be written into the owning decision row's task column, and if no approved or changed row covers it a new `proposed` row SHALL be appended instead.
+The system SHALL create a node by asking its level (with a decision test when unsure), title, parent (an existing epic for a story; a story, an epic or none for a task), and for tasks priority and assignee (defaults P1 and `agent`, the assignee drawn from the vocabulary the task template's comment states, never writing `ai`, with any `P<n>` priority written as given rather than limited to the values offered); it SHALL mint the id, compute the path from the parent chain, render the level's template with `planned` for containers and `todo` for tasks (but `done` for an epic that intake files as the record of a pass that dropped every finding), offer to draft the task body (writing `N/A — fully covered by automated tests` for a plainly unit-testable task rather than filler steps), regenerate the dashboard, and auto-run `plan` for a task unless `--no-plan` was passed. Template fields with no value for this node (an epic's `kind:`/`source:`, a story's `theme:`) SHALL be omitted rather than rendered empty. Whenever the new task carries a `feature:` link, by any route, it SHALL be written into the owning decision row's task column, and if no approved or changed row covers it a new `proposed` row SHALL be appended instead. A wait SHALL be recorded only when the request names it, never asked for: on a task as `depends-on` (and the `blocks:` of each task named), on a story as one `Waits on <id>.` line naming tasks or stories, and on an epic not at all, reported as not recorded. Every task created under a story carrying a `Waits on` line SHALL inherit each id it names into its `depends-on`, and the confirmation SHALL say it was inherited.
 
 #### Scenario: Task inheriting a feature
 
@@ -254,6 +254,12 @@ The system SHALL create a node by asking its level (with a decision test when un
 - **Given** `/tasks new task --no-plan`
 - **When** the task is created
 - **Then** no plan is drafted and the confirmation says to run `plan` later
+
+#### Scenario: A task under a story that waits
+
+- **Given** STORY-002's body carries `Waits on STORY-001.`
+- **When** `/tasks new task` creates a task under STORY-002, with no wait named in the request
+- **Then** the task is written with `depends-on: [STORY-001]` and the confirmation reads `depends-on: STORY-001 — inherited from STORY-002`
 
 ### Requirement: Creation questions and the inferred-values mark
 
@@ -357,7 +363,7 @@ The system SHALL draft a task's `## Implementation plan` by handing its title, C
 
 ### Requirement: Cutting work into slices
 
-The system SHALL cut work into vertical tasks that each pass three hard checks — Context stands alone, every criterion is verifiable inside the task beyond its `depends-on`, and the gate cannot go red after it lands — with a prefactor as its own task that `blocks` the change, a one-line reason in Context for any tripped size signal kept as one task, and the rule or check named for every rejected slice. A change whose readers span more owners than one slice may touch SHALL be sequenced expand → migrate (batches by fan-out) → contract, with ordering recorded as `blocks:`/`depends-on:` on both task files rather than by blocking. A task's `depends-on:` MAY name a story, which it then waits on until that story is done or cancelled; stories and epics SHALL carry no edge fields, so a story that waits records it on its tasks, never names an epic and never its own parent story, and nothing is written on the story waited on. When batches cannot stay green under `single-branch`, it SHALL collapse them into one task or widen the expand and report which in a fixed line, never changing `integration:` to fit.
+The system SHALL cut work into vertical tasks that each pass three hard checks — Context stands alone, every criterion is verifiable inside the task beyond its `depends-on`, and the gate cannot go red after it lands — with a prefactor as its own task that `blocks` the change, a one-line reason in Context for any tripped size signal kept as one task, and the rule or check named for every rejected slice. A change whose readers span more owners than one slice may touch SHALL be sequenced expand → migrate (batches by fan-out) → contract, with ordering recorded as `blocks:`/`depends-on:` on both task files rather than by blocking. A task's `depends-on:` MAY name a story, which it then waits on until that story is done or cancelled; stories and epics SHALL carry no edge fields, so a story that waits records it on its tasks — one `Waits on` line in the story's body, which `new` copies onto every task created under it — never names an epic and never its own parent story, and nothing is written on the story waited on. When batches cannot stay green under `single-branch`, it SHALL collapse them into one task or widen the expand and report which in a fixed line, never changing `integration:` to fit.
 
 #### Scenario: Horizontal cut rejected
 

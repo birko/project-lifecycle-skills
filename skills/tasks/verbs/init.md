@@ -131,7 +131,7 @@ current template first (step 3), because a file that merely exists cannot be rep
        | # | Source | Written as |
        |---|---|---|
        | 1 | the newest `>` note whose text, read through any Markdown emphasis and in any letter case, opens `Blocked <date> —` — the note [`block`](block.md) writes, so it wins — **unless an `Unblocked <date> —` note, read the same way, is dated after it** (same date: placed after it), which says that block is over | the note's own words after its label, as below |
-       | 2 | its `depends-on` tasks that are neither `done` nor `cancelled` — a cancelled task will never finish, so it is not something to wait on | `waiting on TASK-X, TASK-Y`, in `depends-on` order; an id not found in the tree stays in the list as written, and the report names it unresolved |
+       | 2 | its `depends-on` tasks and stories that are neither `done` nor `cancelled` — a cancelled one will never finish, so it is not something to wait on | `waiting on TASK-X, STORY-Y`, in `depends-on` order; an id not found in the tree stays in the list as written, and the report names it unresolved |
        | 3 | **the sentence that says why this task is held**, wherever the file states it: a body line, a heading, or the comment on the `status:` line with its indented `#` continuation lines | its own words after any label, as below |
        | 4 | nothing above answered | `reason unknown` |
 

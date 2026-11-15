@@ -104,8 +104,9 @@ files carry the order.
 **A task's `depends-on:` may also name a story**: the task waits until that story is `done` or
 `cancelled`. That is how one story waits on another. `STORY.md` and `EPIC.md` carry **no edge fields of their
 own**, because order matters only where there is work to pick, and that is always a task: a story with no tasks
-has nothing to start out of turn. So the story that waits records it on its tasks, from the first one created
-under it (`depends-on: [STORY-NNN]`). Three limits travel with it:
+has nothing to start out of turn. So the story that waits records it on its tasks (`depends-on: [STORY-NNN]`):
+the story's body carries one `Waits on <id>[, <id>].` line naming tasks or stories, and [`new`](verbs/new.md) step 8 copies it onto every task
+created under that story. Three limits travel with it:
 - **One side only.** A story has no `blocks:` field, so nothing is written on the story waited on.
 - **Tasks and stories only.** An epic id in `depends-on:` is a broken link: name the story inside it that the
   work actually waits for.

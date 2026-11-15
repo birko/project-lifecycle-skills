@@ -82,7 +82,7 @@ blocks itself (its § *A run that ends without a fix*). Report the files left un
 
 1. **Locate** the TASK file.
 2. **Read current status** — if the task is not blocked by either form ([SKILL.md](../SKILL.md) § *Lifecycle*), warn ("not blocked — nothing to clear") and stop.
-3. **Clear depends-on (optional)** — if `--clear-deps` is passed, drop now-satisfied (`done`) IDs from `depends-on`; otherwise leave `depends-on` as the historical record and only change status.
+3. **Clear depends-on (optional)** — if `--clear-deps` is passed, drop now-satisfied (`done` or `cancelled`) IDs from `depends-on`; otherwise leave `depends-on` as the historical record and only change status.
 4. **Edit frontmatter** — remove the `blocked:` field and **leave `status:` alone**: the task goes back to the state it was in — the flag never replaced it, so there is nothing to restore. An old-form `status: blocked` has no state to return to, so read it from the file's history exactly as [init.md](init.md) step 3b does, and ask its question when history cannot tell — but **never take init's no-answer fallback here**, which writes a `blocked:` field: an unblock must end unblocked. **No answer, or nobody to ask:** write `status: todo` with no `blocked:` field, add the note `> Unblocked {{today}} — state before blocking unknown; set to todo, nobody chose it.`, and print the fallback form in step 7. If the user says work resumes immediately, allow `→ in-progress` instead (or just run `/tasks pick <ID>` next).
 5. **Write a body note** — `> Unblocked {{today}} — <reason / what resolved it>`, placed as `block`'s step 5 places its note.
    **Keep that shape** too: [init.md](init.md) step 3b reads it to tell that an earlier `Blocked` note is

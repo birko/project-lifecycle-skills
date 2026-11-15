@@ -1,6 +1,6 @@
 ---
 area: defect-draining
-generated-at: 9fb8237971948fce16419e565ba9898d8fea847d
+generated-at: b216bee11a297ac46d3180de272ef5332d2fbccf
 generated-on: 2026-11-15
 sources:
   - skills/fix-next/SKILL.md
@@ -123,13 +123,19 @@ The system SHALL keep a blocked task in the pool — whether `todo` with a `bloc
 
 ### Requirement: Unmet dependencies and decision tasks are excluded
 
-The system SHALL exclude from the pool any task with an unmet `depends-on` — a task or a story not yet done — except a blocked task, which stays even when its block is one of those dependencies; and SHALL exclude any task whose acceptance is to decide something, surfacing such decision tasks in the closing report instead.
+The system SHALL exclude from the pool any task with an unmet `depends-on` — a task or a story that is neither done nor cancelled — except a blocked task, which stays even when its block is one of those dependencies; and SHALL exclude any task whose acceptance is to decide something, surfacing such decision tasks in the closing report instead.
 
 #### Scenario: A plain unmet dependency
 
 - **Given** TASK-930 is `todo`, unblocked, and depends on TASK-929 which is not done
 - **When** the pool is built
 - **Then** TASK-930 is excluded
+
+#### Scenario: A dependency on a cancelled story is met
+
+- **Given** TASK-932 is `todo`, unblocked, and depends on STORY-040, which is `cancelled`
+- **When** the pool is built
+- **Then** TASK-932 is in the pool
 
 #### Scenario: Blocked on its own dependency
 
