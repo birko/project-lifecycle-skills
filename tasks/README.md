@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-15 12:51. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-15 15:48. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 2                  | —                   |
-| todo         | —                  | —                  | 10                  |
-| in-progress  | 6                  | 13                 | 0                   |
+| todo         | —                  | —                  | 12                  |
+| in-progress  | 4                  | 4                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 4                  | 13                 | 354                 |
+| done         | 7                  | 24                 | 363                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 7× P2 · 3× P3.
+`todo` by priority: 4× P1 · 7× P2 · 1× P3.
 
 ## In progress now
 
@@ -28,9 +28,9 @@ _None_
 
 ## Tree
 
-> Parents out of step (10): STORY-011 in-progress, every child closed → `/tasks close STORY-011`, or keep it open; STORY-012 in-progress, every child closed → `/tasks close STORY-012`, or keep it open; STORY-013 in-progress, every child closed → `/tasks close STORY-013`, or keep it open; STORY-014 in-progress, every child closed → `/tasks close STORY-014`, or keep it open; STORY-015 in-progress, every child closed → `/tasks close STORY-015`, or keep it open; STORY-016 in-progress, every child closed → `/tasks close STORY-016`, or keep it open; STORY-017 in-progress, every child closed → `/tasks close STORY-017`, or keep it open; STORY-023 in-progress, every child closed → `/tasks close STORY-023`, or keep it open; STORY-024 in-progress, every child closed → `/tasks close STORY-024`, or keep it open; STORY-025 in-progress, every child closed → `/tasks close STORY-025`, or keep it open.
+> Parents out of step (3): EPIC-003 in-progress, every child closed → `/tasks close EPIC-003`, or keep it open; STORY-008 in-progress, every child closed → `/tasks close STORY-008`, or keep it open; STORY-027 in-progress, every child closed → `/tasks close STORY-027`, or keep it open.
 
-- EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (49/52 tasks done)
+- EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (50/52 tasks done)
   - STORY-001 Bootstrap the universal layer on this repo — done (1/1 done)
     - [x] TASK-002 Scaffold the universal layer onto this repo
   - STORY-002 `adopt-project` — the brownfield front door — done (15/15 done)
@@ -87,21 +87,116 @@ _None_
     - [x] TASK-266 Classes 1 and 4 both fire on co-change across modules, so one finding gets two different keys
     - [x] TASK-267 Whether a candidate "concerns one member" is a judgement, so two runs key one finding differently
     - [x] TASK-270 `intake` cannot file an epic for a small architecture run, or a new epic for its re-run
-  - STORY-008 Harvest the skill set's own specs — in-progress (5/6 done)
+  - STORY-008 Harvest the skill set's own specs — in-progress (6/6 done)
     - [x] TASK-079 `/specs init` — build the area map, and turn the spec layer on
     - [x] TASK-080 `/specs regen` — generate the specs, and review the diff as the deliverable
     - [x] TASK-104 Merge the three diff-review areas into one, because that is how they are used
     - [x] TASK-105 `change-review` and `work-tracking` describe the same gate in near-identical words
     - ~~TASK-113 Five capabilities a consumer would expect have no area, and one of them is writing the code~~
     - [x] TASK-103 Four capability areas are named for the product's shape rather than a consumer's need
-    - [ ] TASK-281 Three specs omit behaviour their sources state
+    - [x] TASK-281 Three specs omit behaviour their sources state
   - STORY-009 Multi-repo adoption — one layer over many repositories — planned (0/1 done)
     - [ ] TASK-059 Reconcile the already-adopted repos against the grown layer
-- EPIC-002 Close-gate findings on the skill set — in-progress (121/121 tasks done)
+- EPIC-003 Defects found by using the skills, not by reviewing them — in-progress (47/47 tasks done)
+  - STORY-017 Work that is filed correctly and reachable by nothing — done (4/4 done)
+    - [x] TASK-130 `/tasks` prescribes a polyrepo split it cannot then collect — sub-repo tasks are invisible from the aggregator
+    - [x] TASK-131 `fix-next` names an opt-in for hand-filed defects that has no key — a field-found bug cannot mint a finding id
+    - [x] TASK-133 `spawn`'s pool rescue fires only for a review finding, so a field-shaped discovery still lands loose
+    - ~~TASK-137 The `--from-field` door opens, but two of its edges are undefined — a cold runner reached both by inference~~
+    - [x] TASK-139 `nextUpTasks[]` sorts on two keys that routinely tie, and says nothing about the third
+  - (epic level) — 43/43 done
+    - [x] TASK-190 pi refuses six skills: descriptions that are invalid YAML or over 1024 characters
+    - [x] TASK-192 `export` and `pick` take a task's title from a `#` comment inside its frontmatter
+    - [x] TASK-206 The id scan misses task files with Windows line endings, so a new task can reuse a number
+    - [x] TASK-161 A human test plan that ran and failed cannot be told from one that never ran
+    - [x] TASK-295 `/feature review` is read two ways on a `done` task whose `N/A` test plan turns out to be false
+    - [x] TASK-297 `/feature review` sets a feature to `review` without regenerating its rollup
+    - [x] TASK-303 `/feature review` parks a `done` task at `verify` under a STORY that already reads `done`
+    - [x] TASK-304 `pick` regenerates `tasks/README.md` on the default branch when the default branch has an upstream
+    - [x] TASK-305 `/feature review` parks tasks at `verify` and never regenerates `tasks/README.md`
+    - [x] TASK-306 With an upstream, a park can miss a story whose `done` waits on an unlanded `record/` branch
+    - [x] TASK-307 `/feature decide` commits nothing, so a revert's task files and rollups stay uncommitted
+    - [x] TASK-308 A new task filed under a `done` story or epic goes there and reopens it, instead of going to `_loose/`
+    - [x] TASK-309 `/tasks new`'s title, parent, priority and draft questions carry no question text and no answer-less path
+    - [x] TASK-313 A new task under an open story whose epic is cancelled leaves open work under the cancelled epic, unreported
+    - [x] TASK-317 `move` and `new` never report an unlanded `record/<ID>` branch, though TASK-306 says every trigger does
+    - [x] TASK-319 A `decide` revert sends a task back to `verify` with its old test step still ticked, so a re-close can count the old pass
+    - [x] TASK-322 A signed-off feature with an unbuilt `changed` decision reads phase `review`, as if built
+    - [x] TASK-324 A re-close that parks a `done` task at `verify` never rolls its parents up
+    - [x] TASK-328 `pick`'s proof-mismatch fallback never pushes the task branch with an upstream, so other clones see the task as free
+    - [x] TASK-329 `/tasks pick TASK-NNN` by bare id skips the taken filter, so an in-place pick can take a task another clone holds
+    - [x] TASK-335 `/feature pick` names decompose as the next action while a sign-off waits, against the debt rule
+    - [x] TASK-385 The record-branch and nothing-on-the-default-branch rules ignore `integration: single-branch`
+    - [x] TASK-292 An in-place `close` regenerates `tasks/README.md` after its own commit and leaves it uncommitted
+    - [x] TASK-294 `/feature review` writes its result into `decisions.md` and leaves it uncommitted
+    - [x] TASK-296 With an upstream, two gates leave their record uncommitted and nothing has measured where it goes next · FEATURE-001
+    - [x] TASK-310 `/tasks new`'s `affects:` question has no answer-less path, and nothing reads the "inferred, not chosen" mark
+    - [x] TASK-311 The "inferred, not chosen" mark reaches no reader through `/fix-next`, nor on an epic or story
+    - [x] TASK-312 `/tasks pick` step 6's stale-plan offer has no question text
+    - [x] TASK-314 SKILL.md re-checks the epic only above a reopened story, while new.md checks it either way
+    - [x] TASK-315 move.md never states the reopen it performs
+    - [x] TASK-316 fix-next's tie scenario never states what happens when nobody answers
+    - [x] TASK-318 `/tasks plan` asks whether to grill the plan and never says what happens when nobody answers
+    - [x] TASK-320 Two cold runners disagreed on whether `/feature status` creates the features index when it is absent
+    - [x] TASK-321 `/feature pick`'s decompose offer has no answer-less path
+    - [x] TASK-323 A feature parked at `review` drops out of "verification debt first" while a new row waits to be decomposed
+    - [x] TASK-325 Batch verbs that run `/tasks new` drop its reopen and record lines, and repeat them per item
+    - [x] TASK-326 `close`'s "reopen and re-close" never says what reopening resets, so a re-close over a ticked plan goes straight back to `done`
+    - [x] TASK-327 `/fix-next`'s empty-pool messages have no case for a backlog that has been fully drained
+    - [x] TASK-333 `/fix-next`'s empty-pool branch miscounts its cases and leaves the final report undefined
+    - [x] TASK-334 `/feature status` templates leave a skipped prototype, the project name and the run mode undefined
+    - [x] TASK-336 `/feature pick` has no rule for an idea.md with no open-questions section, and words gate D's question twice
+    - [x] TASK-342 `/feature pick` words gate B's question twice
+    - [x] TASK-384 A line opening with inline triple-backtick code fails the lint as an unbalanced fence
+- EPIC-009 Specs learn from OpenSpec — in-progress (7/7 tasks done)
+  - STORY-026 The regen review reads one requirement at a time, and loses nothing silently — done (5/5 done)
+    - [x] TASK-285 `/specs regen`'s review lists changes per requirement, with renames shown FROM → TO · FEATURE-004
+    - [x] TASK-286 `/specs regen` names every scenario a regeneration dropped · FEATURE-004
+    - [x] TASK-287 `/specs regen` flags a requirement it writes or rewrites past ~500 characters · FEATURE-004
+    - [x] TASK-288 `/specs regen --all` writes each area as soon as its review is accepted · FEATURE-004
+    - [x] TASK-289 `/specs regen` keeps a spec file's existing line endings · FEATURE-004
+  - STORY-027 Checks that do not depend on anyone running the skill — in-progress (2/2 done)
+    - [x] TASK-290 `skills-lint.sh` fails a structurally broken spec file · FEATURE-004
+    - [x] TASK-291 A weekly workflow opens one labelled issue per new OpenSpec release · FEATURE-004
+- EPIC-011 Skills review 2026-11 — in-progress (1/11 tasks done)
+  - STORY-029 Regressions and stale siblings left by the 2026-11-15 changes — in-progress (1/6 done)
+    - [x] TASK-386 `/specs regen --all` skips an area whose sources have uncommitted edits
+    - [ ] TASK-387 TASK-385's meaning of "with an upstream" never reached `pick` step 8, the tasks router, or the unlanded-record checks
+    - [ ] TASK-388 TASK-001's story edges: two readers treat only `done` as satisfied, and a story's wait is promised to its first task by nothing
+    - [ ] TASK-389 The prototype-line rule can pick the template's hint, and the features index is reported both *created* and *regenerated*
+    - [ ] TASK-390 LAYER.md still names two delegating rows, and test files alone are both a working runner and `unknown`
+    - [ ] TASK-391 Three small defects: a section pointer in `domain`, check 10's line numbers after a fence, and the watcher's grep under pipefail
+  - STORY-030 Ambiguities a cold read found in text that predates 2026-11-15 — planned (0/5 done)
+    - [ ] TASK-392 `change-review` and `skill-authoring-rules` are stale: TASK-385 and TASK-384 changed their sources unrestamped
+    - [ ] TASK-393 `specs` `regen`: thirteen places a cold reader had to guess or found two sentences disagreeing
+    - [ ] TASK-394 `tasks` `close`: about two dozen places a cold reader had to guess or found two sentences disagreeing
+    - [ ] TASK-395 `adopt-project`: places a cold reader had to guess or found two sentences disagreeing
+    - [ ] TASK-396 `new-project` and `LAYER.md`: places a cold reader had to guess or found two sentences disagreeing
+
+## Loose tasks
+
+- [x] TASK-006 verify-conventions reports "no conventions" on repos full of conventions (P1, unassigned)
+- [x] TASK-023 `/tasks init` cannot reconcile a config written by an older version of itself (P1, agent)
+- [x] TASK-026 `/specs regen` attributes provenance on a mention, not on authorship (P1, agent)
+- [x] TASK-038 The CI isolation check over-reports on any real .NET repo (P1, agent)
+- [x] TASK-040 The loose defect backlog is filed but unschedulable — nothing can drain 15 of its 17 tasks (P1, agent)
+- [x] TASK-014 The repo's own records don't reflect the day's shipped skills (architecture doc + changelog) (P2, unassigned)
+- [x] TASK-034 `tasks/README.md` holds narrative its own template cannot regenerate (P2, agent)
+- ~~TASK-121 `/tasks pick` should offer to run the task in a subagent, and say when that is the wrong choice~~ (P2, agent)
+- [x] TASK-191 Re-measure the § Comments table for the two lint scripts TASK-190 changed (P3, unassigned)
+- [x] TASK-261 Run the deletion test on the three `help` verb files, and keep or fold each one (P3, agent)
+- [x] TASK-359 Regenerate the `test-authoring` spec, two commits behind its sources (P3, agent)
+- [x] TASK-372 Respec four spec areas whose sources changed without a respec (P3, agent)
+- [ ] TASK-374 Retire FEATURE-003's state-model playground once TASK-124's test no longer needs it (P3, human)
+
+<details>
+<summary>Completed (7 epics)</summary>
+
+- EPIC-002 Close-gate findings on the skill set — done (121/121 tasks done)
   - STORY-010 `verify-conventions` — what the lint skips and what it fails to say — done (2/2 done)
     - [x] TASK-013 verify-conventions must say which sections it read — the output format has no slot for it
     - [x] TASK-009 verify-conventions has no rule about generated and vendored files
-  - STORY-011 The `tasks` skill's own defects — templates, pick, close, triage, intake — in-progress (41/41 done)
+  - STORY-011 The `tasks` skill's own defects — templates, pick, close, triage, intake — done (41/41 done)
     - [x] TASK-050 `--unattended` promises what it does not deliver — `close` still stops to ask in three other places
     - [x] TASK-001 STORY.md cannot express dependency edges
     - [x] TASK-010 /tasks pick walks past verification debt without mentioning it
@@ -145,7 +240,7 @@ _None_
     - [x] TASK-375 `triage` is told to flag a parent that contradicts its children, and its verb file has no step for it
     - [x] TASK-376 `triage` leaves three dashboard sections to the runner: the verification heading, the Loose section's contents, and the summary with only accepted drift
     - [x] TASK-377 No verb moves a `planned` story or epic to `in-progress` when its first child starts
-  - STORY-012 The universal layer — declarations that nobody owns, owner verbs that cannot reconcile — in-progress (10/10 done)
+  - STORY-012 The universal layer — declarations that nobody owns, owner verbs that cannot reconcile — done (10/10 done)
     - [x] TASK-149 Row 3 has no admission test — a plausible classification is taken for a determined one
     - [x] TASK-024 The other owner verbs still cannot say whether an artifact is current
     - [x] TASK-027 `present, uncommitted` is blind to work that was staged but never committed
@@ -158,13 +253,13 @@ _None_
     - [x] TASK-138 A conditional row says what settles **Yes** and never what settles **No** — and a wrong No is the one state nothing reports
     - ~~TASK-150 The `docs/architecture.md` row names a state but no fill action, and the two doors disagree~~
     - [x] TASK-085 `LAYER.md`'s survey-state list has outgrown the shape it is written in
-  - STORY-013 The drift audit — a check that cannot see prose, and a finding that cannot be accepted — in-progress (5/5 done)
+  - STORY-013 The drift audit — a check that cannot see prose, and a finding that cannot be accepted — done (5/5 done)
     - [x] TASK-025 DV10's "real code" test cannot see a repo whose code is prose
     - [x] TASK-032 A divergence cannot be recorded as accepted, so triage nags about a decision already made
     - [x] TASK-207 DV1 cannot fire on a feature with no `status.md`, and its condition reads two ways
     - [x] TASK-371 `/roadmap`'s DV7 measures staleness from `generated-at` alone, where `/specs verify` takes the spec's own commit
     - [x] TASK-369 DV10's "could not decide" has no output line, and triage's summary has no singular
-  - STORY-014 `specs` — two gates that pass without checking — in-progress (6/6 done)
+  - STORY-014 `specs` — two gates that pass without checking — done (6/6 done)
     - [x] TASK-033 `/specs init`'s coverage check can pass vacuously
     - [x] TASK-036 `/specs regen`'s state gate can read the commented enum instead of the status
     - [x] TASK-087 A re-discovery rewrites `.map.yml` and nothing says the human's prose survives
@@ -175,7 +270,7 @@ _None_
     - ~~TASK-111 regen.md quotes a status-comment format the task template no longer emits~~
     - ~~TASK-129 A project with fewer capabilities than the floor has no stated answer, so the guidance invites padding~~
     - ~~TASK-134 `/specs init` step 1's meta-root ask has no question text and no unattended path~~
-  - STORY-015 CI lint and install integrity — the repo's only gate, and what it cannot see — in-progress (15/15 done)
+  - STORY-015 CI lint and install integrity — the repo's only gate, and what it cannot see — done (15/15 done)
     - [x] TASK-108 Check 4 only sees a flag that immediately follows the verb, so a fifth of real invocations are unchecked
     - [x] TASK-252 CI has been red on Linux since 2026-09-19 while the lint suite passes locally
     - [x] TASK-282 The `.ps1` installers do not parse under Windows PowerShell 5.1, the default `.ps1` host on Windows
@@ -191,7 +286,7 @@ _None_
     - [x] TASK-029 The lint's own coverage grew 16 to 25 cases with nothing recording what the nine pin
     - [x] TASK-043 The wikilink contract is only enforced inside `skills/`, and cannot naively be widened
     - [x] TASK-171 `docs/architecture.md` still calls install-root drift "check 4"
-  - STORY-016 The front doors under a cold drill — what the prose says versus what it does — in-progress (32/32 done)
+  - STORY-016 The front doors under a cold drill — what the prose says versus what it does — done (32/32 done)
     - [x] TASK-061 `LAYER.md` calls itself the whole layer while `new-project` creates three artifacts it never lists
     - [x] TASK-062 The test-harness ladder reports `missing` on the repo that ships it
     - [x] TASK-063 The upgrade path's headline case has no state and no remedy
@@ -239,154 +334,6 @@ _None_
     - [x] TASK-210 Examples in skill text are invented, never lifted from a repo the skill is drilled on
     - [x] TASK-216 Two cross-skill rules in use are missing from AGENTS.md § Conventions
     - [x] TASK-264 `feature prototype` decides whether it can publish from "the runtime", not from the session's tools
-- EPIC-003 Defects found by using the skills, not by reviewing them — in-progress (45/47 tasks done)
-  - STORY-017 Work that is filed correctly and reachable by nothing — in-progress (4/4 done)
-    - [x] TASK-130 `/tasks` prescribes a polyrepo split it cannot then collect — sub-repo tasks are invisible from the aggregator
-    - [x] TASK-131 `fix-next` names an opt-in for hand-filed defects that has no key — a field-found bug cannot mint a finding id
-    - [x] TASK-133 `spawn`'s pool rescue fires only for a review finding, so a field-shaped discovery still lands loose
-    - ~~TASK-137 The `--from-field` door opens, but two of its edges are undefined — a cold runner reached both by inference~~
-    - [x] TASK-139 `nextUpTasks[]` sorts on two keys that routinely tie, and says nothing about the third
-  - (epic level) — 41/43 done
-    - [x] TASK-190 pi refuses six skills: descriptions that are invalid YAML or over 1024 characters
-    - [x] TASK-192 `export` and `pick` take a task's title from a `#` comment inside its frontmatter
-    - [x] TASK-206 The id scan misses task files with Windows line endings, so a new task can reuse a number
-    - [x] TASK-161 A human test plan that ran and failed cannot be told from one that never ran
-    - [x] TASK-295 `/feature review` is read two ways on a `done` task whose `N/A` test plan turns out to be false
-    - [x] TASK-297 `/feature review` sets a feature to `review` without regenerating its rollup
-    - [x] TASK-303 `/feature review` parks a `done` task at `verify` under a STORY that already reads `done`
-    - [x] TASK-304 `pick` regenerates `tasks/README.md` on the default branch when the default branch has an upstream
-    - [x] TASK-305 `/feature review` parks tasks at `verify` and never regenerates `tasks/README.md`
-    - [x] TASK-306 With an upstream, a park can miss a story whose `done` waits on an unlanded `record/` branch
-    - [x] TASK-307 `/feature decide` commits nothing, so a revert's task files and rollups stay uncommitted
-    - [x] TASK-308 A new task filed under a `done` story or epic goes there and reopens it, instead of going to `_loose/`
-    - [x] TASK-309 `/tasks new`'s title, parent, priority and draft questions carry no question text and no answer-less path
-    - [x] TASK-313 A new task under an open story whose epic is cancelled leaves open work under the cancelled epic, unreported
-    - [x] TASK-317 `move` and `new` never report an unlanded `record/<ID>` branch, though TASK-306 says every trigger does
-    - [x] TASK-319 A `decide` revert sends a task back to `verify` with its old test step still ticked, so a re-close can count the old pass
-    - [x] TASK-322 A signed-off feature with an unbuilt `changed` decision reads phase `review`, as if built
-    - [x] TASK-324 A re-close that parks a `done` task at `verify` never rolls its parents up
-    - [x] TASK-328 `pick`'s proof-mismatch fallback never pushes the task branch with an upstream, so other clones see the task as free
-    - [x] TASK-329 `/tasks pick TASK-NNN` by bare id skips the taken filter, so an in-place pick can take a task another clone holds
-    - [x] TASK-335 `/feature pick` names decompose as the next action while a sign-off waits, against the debt rule
-    - [ ] TASK-385 The record-branch and nothing-on-the-default-branch rules ignore `integration: single-branch`
-    - [x] TASK-292 An in-place `close` regenerates `tasks/README.md` after its own commit and leaves it uncommitted
-    - [x] TASK-294 `/feature review` writes its result into `decisions.md` and leaves it uncommitted
-    - [x] TASK-296 With an upstream, two gates leave their record uncommitted and nothing has measured where it goes next · FEATURE-001
-    - [x] TASK-310 `/tasks new`'s `affects:` question has no answer-less path, and nothing reads the "inferred, not chosen" mark
-    - [x] TASK-311 The "inferred, not chosen" mark reaches no reader through `/fix-next`, nor on an epic or story
-    - [x] TASK-312 `/tasks pick` step 6's stale-plan offer has no question text
-    - [x] TASK-314 SKILL.md re-checks the epic only above a reopened story, while new.md checks it either way
-    - [x] TASK-315 move.md never states the reopen it performs
-    - [x] TASK-316 fix-next's tie scenario never states what happens when nobody answers
-    - [x] TASK-318 `/tasks plan` asks whether to grill the plan and never says what happens when nobody answers
-    - [x] TASK-320 Two cold runners disagreed on whether `/feature status` creates the features index when it is absent
-    - [x] TASK-321 `/feature pick`'s decompose offer has no answer-less path
-    - [x] TASK-323 A feature parked at `review` drops out of "verification debt first" while a new row waits to be decomposed
-    - [x] TASK-325 Batch verbs that run `/tasks new` drop its reopen and record lines, and repeat them per item
-    - [x] TASK-326 `close`'s "reopen and re-close" never says what reopening resets, so a re-close over a ticked plan goes straight back to `done`
-    - [x] TASK-327 `/fix-next`'s empty-pool messages have no case for a backlog that has been fully drained
-    - [x] TASK-333 `/fix-next`'s empty-pool branch miscounts its cases and leaves the final report undefined
-    - [x] TASK-334 `/feature status` templates leave a skipped prototype, the project name and the run mode undefined
-    - [x] TASK-336 `/feature pick` has no rule for an idea.md with no open-questions section, and words gate D's question twice
-    - [x] TASK-342 `/feature pick` words gate B's question twice
-    - [ ] TASK-384 A line opening with inline triple-backtick code fails the lint as an unbalanced fence
-- EPIC-007 First spec harvest review 2026-10 — in-progress (60/60 tasks done)
-  - STORY-023 Behaviour that leaves the task tree contradicting itself — in-progress (36/36 done)
-    - [x] TASK-242 `new-project`'s fill steps can ship unrendered tokens, and run a remote command before the repo exists
-    - [x] TASK-243 Two `LAYER.md` rows disagree with the front door that implements them
-    - [x] TASK-277 The installers report success for links they did not make, and the bash and PowerShell versions fail differently
-    - [x] TASK-220 Two verbs leave a `blocked:` field behind that `audit` then reports
-    - [x] TASK-221 `cancel` and container close disagree about cancelled work
-    - [x] TASK-222 `new` and Jira import offer only P0–P2
-    - [x] TASK-223 A taken task is "shown as in progress", but no index says where it is counted
-    - [x] TASK-227 `fix-next` step 8 writes a log line after `close` has committed, so the run never ends clean
-    - [x] TASK-228 `fix-next` does not say where a run goes after an outcome that is not a fix
-    - [x] TASK-229 `fix-next`'s ask-steps carry no question and no answer-less path, in a skill built to run unattended
-    - [x] TASK-230 `/specs regen`'s two ask-steps carry no question and no answer-less path
-    - [x] TASK-231 `roadmap` states DV10's trigger twice, and the two statements contradict
-    - [x] TASK-232 DV5 flags every story that has no feature behind it, including the ones that should not have one
-    - [x] TASK-233 `/roadmap --across` does not say how it combines with an epic scope, or what it prints when nothing is found
-    - [x] TASK-234 `/feature status` re-collects what it was told to consume, and its phase rules leave ledgers with no phase
-    - [x] TASK-235 `/feature review` closes open tasks after a gate that stops on open tasks
-    - [x] TASK-244 The adopter's inference rules leave one case unruled, and write where they say to write nothing
-    - [x] TASK-245 `verify-conventions` contradicts itself on the empty rulebook, drift severity, and where to register a pattern
-    - [x] TASK-246 `verify-intent` never maps its classes to severities, and leaves "which task" open
-    - [x] TASK-247 The review axes ask the user things with no question text and no unanswered path
-    - [x] TASK-256 `adopt-project` adds the seed's missing sections with their tokens unrendered
-    - [x] TASK-258 A question the grill drops or defers during `/feature new` has nowhere to land in the table
-    - [x] TASK-259 `grill-me` has no answer-less path: with nobody to answer, it neither ends nor reports
-    - [x] TASK-272 `/populate-tests survey` promises no edits, but chains `adopt`, which writes files
-    - [x] TASK-273 Ask-steps in `tdd`, `populate-tests`, `domain` and `roll-changelog` state no question or no answer-less path
-    - [x] TASK-278 Lint check 1 passes descriptions pi will not load, and AGENTS.md overclaims checks 1 and 4
-    - [x] TASK-279 `improve-architecture`'s records line cannot say what happened when filing fails or nothing is found
-    - [x] TASK-280 `improve-architecture`: the item 4 gate maps no result, and a held move whose ADR is gone has no outcome
-    - [x] TASK-284 `fix-next` step 0 cannot see a `close` interrupted between its status write and its commit
-    - [x] TASK-298 A `/fix-next` run that cancels or blocks its task on a task branch has nowhere to commit the record
-    - [x] TASK-299 `import --jira` ignores the `priority/<value>` label export sends, so a round trip changes the priority
-    - [x] TASK-300 A task exported to Jira shows the project's default priority in Jira's own priority field
-    - [x] TASK-302 A Jira priority someone edits after export is lost on re-import, because the export label still wins
-    - [x] TASK-350 `/feature decide`'s verdict question has no answer-less path, and nobody commits what `prototype` writes
-    - [x] TASK-283 `/populate-tests verify` and `ledger` never say what they do when there is no harness
-    - [x] TASK-301 `improve-architecture`'s `since <commit>` lines never say which commit they name
-  - STORY-024 Lists, labels and references that no longer match what they describe — in-progress (24/24 done)
-    - [x] TASK-224 Two restated lists of verbs have drifted from the verbs
-    - [x] TASK-225 Two sentences still describe the task states before FEATURE-003
-    - [x] TASK-226 Three references point at things that do not exist
-    - [x] TASK-236 `roadmap`'s renders and output model have drifted from the collection they describe
-    - [x] TASK-237 Three skills still advise a project-local skill that shadows them, which does not work
-    - [x] TASK-238 `/specs verify` and `show` restate the router's and `regen`'s rules, and the copies have drifted
-    - [x] TASK-239 The spec template emits a key `regen` says to omit, and `regen`'s steps run out of order
-    - [x] TASK-240 Three `feature` records name no writer, or several: the prototype line, `superseded`, and the index row
-    - [x] TASK-248 The seed templates describe a project that `new-project` does not build
-    - [x] TASK-249 The adopter's files cite rules a consumer does not have, and miscount their own buckets
-    - [x] TASK-250 The pi review fallbacks have drifted from the axes they stand in for
-    - [x] TASK-251 `review-comments` miscounts its PATH rules and offers a range it has no syntax for
-    - [x] TASK-260 `grill-me`'s description has no Slovak triggers and predates the skill it describes
-    - [x] TASK-271 Three shipped skills point at things a consumer install does not have
-    - [x] TASK-274 `roll-changelog`: a dangling skeleton link, two definitions of its boundary, an undeclared flag, and an empty release
-    - [x] TASK-275 `domain` is told it audits ADR drift but has no pass for it, and two of its pointers are wrong
-    - [x] TASK-276 `handoff` has no trigger phrases, and never says where its document went
-    - [x] TASK-241 Three stale words in `feature`: a count, a citation and a list of forms
-    - [x] TASK-349 `/specs verify`, `show` and `init` leave four rendering details to the reader
-    - [x] TASK-351 `/feature status` in single-feature mode leaves four rendering details to the reader
-    - [x] TASK-352 Decide whether `domain` gains a pass that checks decision records against the code
-    - [x] TASK-378 `/specs init`'s blessing question and unblessed confirmation print "1 areas"
-    - [x] TASK-380 `/specs show`'s one-line header: field names or values
-    - [x] TASK-381 Four rendering choices `/feature status` and `/tasks triage` still leave to the reader
-- EPIC-008 architecture — rung 2 review 2026-10 — in-progress (2/2 tasks done)
-  - STORY-025 Changes that ripple across skill folders — in-progress (2/2 done)
-    - [x] TASK-268 A change to a cross-skill contract ripples through up to 21 files in six skill folders
-    - [x] TASK-269 `adopt-project` changes with `new-project`'s LAYER.md in 19 commits, and both keep needing fixes
-- EPIC-009 Specs learn from OpenSpec — in-progress (2/7 tasks done)
-  - STORY-026 The regen review reads one requirement at a time, and loses nothing silently — in-progress (2/5 done)
-    - [ ] TASK-285 `/specs regen`'s review lists changes per requirement, with renames shown FROM → TO · FEATURE-004
-    - [ ] TASK-286 `/specs regen` names every scenario a regeneration dropped · FEATURE-004
-    - [x] TASK-287 `/specs regen` flags a requirement it writes or rewrites past ~500 characters · FEATURE-004
-    - [ ] TASK-288 `/specs regen --all` writes each area as soon as its review is accepted · FEATURE-004
-    - [x] TASK-289 `/specs regen` keeps a spec file's existing line endings · FEATURE-004
-  - STORY-027 Checks that do not depend on anyone running the skill — planned (0/2 done)
-    - [ ] TASK-290 `skills-lint.sh` fails a structurally broken spec file · FEATURE-004
-    - [ ] TASK-291 A weekly workflow opens one labelled issue per new OpenSpec release · FEATURE-004
-
-## Loose tasks
-
-- [x] TASK-006 verify-conventions reports "no conventions" on repos full of conventions (P1, unassigned)
-- [x] TASK-023 `/tasks init` cannot reconcile a config written by an older version of itself (P1, agent)
-- [x] TASK-026 `/specs regen` attributes provenance on a mention, not on authorship (P1, agent)
-- [x] TASK-038 The CI isolation check over-reports on any real .NET repo (P1, agent)
-- [x] TASK-040 The loose defect backlog is filed but unschedulable — nothing can drain 15 of its 17 tasks (P1, agent)
-- [x] TASK-014 The repo's own records don't reflect the day's shipped skills (architecture doc + changelog) (P2, unassigned)
-- [x] TASK-034 `tasks/README.md` holds narrative its own template cannot regenerate (P2, agent)
-- ~~TASK-121 `/tasks pick` should offer to run the task in a subagent, and say when that is the wrong choice~~ (P2, agent)
-- [x] TASK-191 Re-measure the § Comments table for the two lint scripts TASK-190 changed (P3, unassigned)
-- [x] TASK-261 Run the deletion test on the three `help` verb files, and keep or fold each one (P3, agent)
-- [x] TASK-359 Regenerate the `test-authoring` spec, two commits behind its sources (P3, agent)
-- [x] TASK-372 Respec four spec areas whose sources changed without a respec (P3, agent)
-- [ ] TASK-374 Retire FEATURE-003's state-model playground once TASK-124's test no longer needs it (P3, human)
-
-<details>
-<summary>Completed (4 epics)</summary>
-
 - EPIC-004 Comment discipline in agent-written code — done (28/28 tasks done)
   - STORY-018 Seed the comment-discipline rule into both rulebooks — done (17/17 done)
     - [x] TASK-140 Add the comment-discipline rule to the seeded project rulebook · FEATURE-002
@@ -459,6 +406,73 @@ _None_
     - [x] TASK-202 Migrate: tracker sync maps the blocked flag to a GitHub label and Jira's Flagged field · FEATURE-003
     - [x] TASK-211 Migrate Presenter's task tree once its local work reaches origin · FEATURE-003
     - [x] TASK-219 A task blocked on another task drops out of `fix-next`, and a few labels still say `review` · FEATURE-003
+- EPIC-007 First spec harvest review 2026-10 — done (60/60 tasks done)
+  - STORY-023 Behaviour that leaves the task tree contradicting itself — done (36/36 done)
+    - [x] TASK-242 `new-project`'s fill steps can ship unrendered tokens, and run a remote command before the repo exists
+    - [x] TASK-243 Two `LAYER.md` rows disagree with the front door that implements them
+    - [x] TASK-277 The installers report success for links they did not make, and the bash and PowerShell versions fail differently
+    - [x] TASK-220 Two verbs leave a `blocked:` field behind that `audit` then reports
+    - [x] TASK-221 `cancel` and container close disagree about cancelled work
+    - [x] TASK-222 `new` and Jira import offer only P0–P2
+    - [x] TASK-223 A taken task is "shown as in progress", but no index says where it is counted
+    - [x] TASK-227 `fix-next` step 8 writes a log line after `close` has committed, so the run never ends clean
+    - [x] TASK-228 `fix-next` does not say where a run goes after an outcome that is not a fix
+    - [x] TASK-229 `fix-next`'s ask-steps carry no question and no answer-less path, in a skill built to run unattended
+    - [x] TASK-230 `/specs regen`'s two ask-steps carry no question and no answer-less path
+    - [x] TASK-231 `roadmap` states DV10's trigger twice, and the two statements contradict
+    - [x] TASK-232 DV5 flags every story that has no feature behind it, including the ones that should not have one
+    - [x] TASK-233 `/roadmap --across` does not say how it combines with an epic scope, or what it prints when nothing is found
+    - [x] TASK-234 `/feature status` re-collects what it was told to consume, and its phase rules leave ledgers with no phase
+    - [x] TASK-235 `/feature review` closes open tasks after a gate that stops on open tasks
+    - [x] TASK-244 The adopter's inference rules leave one case unruled, and write where they say to write nothing
+    - [x] TASK-245 `verify-conventions` contradicts itself on the empty rulebook, drift severity, and where to register a pattern
+    - [x] TASK-246 `verify-intent` never maps its classes to severities, and leaves "which task" open
+    - [x] TASK-247 The review axes ask the user things with no question text and no unanswered path
+    - [x] TASK-256 `adopt-project` adds the seed's missing sections with their tokens unrendered
+    - [x] TASK-258 A question the grill drops or defers during `/feature new` has nowhere to land in the table
+    - [x] TASK-259 `grill-me` has no answer-less path: with nobody to answer, it neither ends nor reports
+    - [x] TASK-272 `/populate-tests survey` promises no edits, but chains `adopt`, which writes files
+    - [x] TASK-273 Ask-steps in `tdd`, `populate-tests`, `domain` and `roll-changelog` state no question or no answer-less path
+    - [x] TASK-278 Lint check 1 passes descriptions pi will not load, and AGENTS.md overclaims checks 1 and 4
+    - [x] TASK-279 `improve-architecture`'s records line cannot say what happened when filing fails or nothing is found
+    - [x] TASK-280 `improve-architecture`: the item 4 gate maps no result, and a held move whose ADR is gone has no outcome
+    - [x] TASK-284 `fix-next` step 0 cannot see a `close` interrupted between its status write and its commit
+    - [x] TASK-298 A `/fix-next` run that cancels or blocks its task on a task branch has nowhere to commit the record
+    - [x] TASK-299 `import --jira` ignores the `priority/<value>` label export sends, so a round trip changes the priority
+    - [x] TASK-300 A task exported to Jira shows the project's default priority in Jira's own priority field
+    - [x] TASK-302 A Jira priority someone edits after export is lost on re-import, because the export label still wins
+    - [x] TASK-350 `/feature decide`'s verdict question has no answer-less path, and nobody commits what `prototype` writes
+    - [x] TASK-283 `/populate-tests verify` and `ledger` never say what they do when there is no harness
+    - [x] TASK-301 `improve-architecture`'s `since <commit>` lines never say which commit they name
+  - STORY-024 Lists, labels and references that no longer match what they describe — done (24/24 done)
+    - [x] TASK-224 Two restated lists of verbs have drifted from the verbs
+    - [x] TASK-225 Two sentences still describe the task states before FEATURE-003
+    - [x] TASK-226 Three references point at things that do not exist
+    - [x] TASK-236 `roadmap`'s renders and output model have drifted from the collection they describe
+    - [x] TASK-237 Three skills still advise a project-local skill that shadows them, which does not work
+    - [x] TASK-238 `/specs verify` and `show` restate the router's and `regen`'s rules, and the copies have drifted
+    - [x] TASK-239 The spec template emits a key `regen` says to omit, and `regen`'s steps run out of order
+    - [x] TASK-240 Three `feature` records name no writer, or several: the prototype line, `superseded`, and the index row
+    - [x] TASK-248 The seed templates describe a project that `new-project` does not build
+    - [x] TASK-249 The adopter's files cite rules a consumer does not have, and miscount their own buckets
+    - [x] TASK-250 The pi review fallbacks have drifted from the axes they stand in for
+    - [x] TASK-251 `review-comments` miscounts its PATH rules and offers a range it has no syntax for
+    - [x] TASK-260 `grill-me`'s description has no Slovak triggers and predates the skill it describes
+    - [x] TASK-271 Three shipped skills point at things a consumer install does not have
+    - [x] TASK-274 `roll-changelog`: a dangling skeleton link, two definitions of its boundary, an undeclared flag, and an empty release
+    - [x] TASK-275 `domain` is told it audits ADR drift but has no pass for it, and two of its pointers are wrong
+    - [x] TASK-276 `handoff` has no trigger phrases, and never says where its document went
+    - [x] TASK-241 Three stale words in `feature`: a count, a citation and a list of forms
+    - [x] TASK-349 `/specs verify`, `show` and `init` leave four rendering details to the reader
+    - [x] TASK-351 `/feature status` in single-feature mode leaves four rendering details to the reader
+    - [x] TASK-352 Decide whether `domain` gains a pass that checks decision records against the code
+    - [x] TASK-378 `/specs init`'s blessing question and unblessed confirmation print "1 areas"
+    - [x] TASK-380 `/specs show`'s one-line header: field names or values
+    - [x] TASK-381 Four rendering choices `/feature status` and `/tasks triage` still leave to the reader
+- EPIC-008 architecture — rung 2 review 2026-10 — done (2/2 tasks done)
+  - STORY-025 Changes that ripple across skill folders — done (2/2 done)
+    - [x] TASK-268 A change to a cross-skill contract ripples through up to 21 files in six skill folders
+    - [x] TASK-269 `adopt-project` changes with `new-project`'s LAYER.md in 19 commits, and both keep needing fixes
 - EPIC-010 Interaction-design (UX) guidance in the skill set — done (1/1 tasks done)
   - STORY-028 A UX baseline that the review and prototype skills read — done (1/1 done)
     - [x] TASK-293 A UX baseline that `/verify-conventions` and `/feature prototype` read, the way they read the smell inventory · FEATURE-005

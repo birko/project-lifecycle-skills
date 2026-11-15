@@ -27,10 +27,19 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      write) before the next review starts, so an interrupted run keeps every area already accepted; a run that wrote
      nothing until the last review loses them all (FEATURE-004 D5, after OpenSpec v1.14.1).
    - **A re-run skips what an earlier run already wrote.** Before harvesting, run [verify](verify.md)'s staleness
-     check for each area. An area that is fresh, and whose resolved file list equals its spec's `sources:`, is
+     check for each area. An area is skipped only when all three hold: it is fresh; its resolved file list equals its
+     spec's `sources:`; and **nothing it is harvested from has an uncommitted change** — `git status --porcelain --
+     ':(glob)<glob>' ...` over its in-repo sources prints nothing, the same for each external source in its own repo
+     (`git -C <repo root>`), and `.map.yml` itself is unmodified. Untracked files count as changes. A skipped area is
      reported `already current — <area> written by an earlier run, its sources unchanged since` and is neither
      harvested nor reviewed. Any other area is harvested as usual. The file-list comparison is what catches a map
      whose globs changed while no source file did.
+     **The third condition is not optional.** `verify` does not count uncommitted edits, deliberately (its step 4),
+     so its *fresh* says nothing about the working tree. Without the condition, `--all` run right after editing
+     code (the normal case, see *Edge cases*) reports exactly the edited areas `already current` and never harvests
+     them. With it, the skip is correct on **any** run, not only a re-run after an interruption, so nothing has to
+     recognise which run this is. One cost, accepted: an interrupted run whose sources are still uncommitted
+     harvests those areas again, and the stable-wording rule makes their diff empty.
 
 4. **Diff review (per changed area):**
    - **Show the diff one requirement at a time**, never as a whole-file diff, where a renamed or reworded requirement

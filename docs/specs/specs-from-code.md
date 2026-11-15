@@ -1,6 +1,6 @@
 ---
 area: specs-from-code
-generated-at: d75784101cff115f0ac27c774316f94ff1a885b4
+generated-at: 9fc4e99d4eaa031e00b75b80cca1f66e66101b91
 generated-on: 2026-11-15
 sources:
   - skills/specs/SKILL.md
@@ -338,13 +338,19 @@ The system SHALL, in a regen's review, measure the statement of every requiremen
 
 ### Requirement: Fan-out harvests in parallel and reviews serially
 
-The system SHALL, under `--all`, harvest areas in parallel with one agent per area and then run the diff reviews one at a time. Under `--all` each accepted area SHALL be written before the next review starts, so an interrupted run keeps every area already accepted; a re-run SHALL report an area `already current` and neither harvest nor review it when its spec is fresh and its resolved file list equals the spec's `sources`.
+The system SHALL, under `--all`, harvest areas in parallel with one agent per area and then run the diff reviews one at a time. Under `--all` each accepted area SHALL be written before the next review starts, so an interrupted run keeps every area already accepted; a run SHALL report an area `already current` and neither harvest nor review it only when its spec is fresh, its resolved file list equals the spec's `sources`, and none of its sources (each external one checked in its own repo) nor the map has an uncommitted change, untracked files included.
 
 #### Scenario: Many areas
 
 - **Given** a map of twelve areas
 - **When** `regen --all` runs
 - **Then** the twelve harvests run in parallel and their diff reviews are presented sequentially
+
+#### Scenario: A fresh area with uncommitted source edits is harvested
+
+- **Given** an area whose spec is fresh and whose file list is unchanged, and a source of it edited but not committed
+- **When** `regen --all` runs
+- **Then** the area is harvested and reviewed, not reported `already current`
 
 ### Requirement: Every behavioural change in a spec diff is classified
 
