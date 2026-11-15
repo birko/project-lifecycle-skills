@@ -35,7 +35,8 @@ strip_noise() {
         f = substr($0, RSTART, RLENGTH); gsub(/[^`~]/, "", f); n = length(f)
         c = substr(f, 1, 1)
         if (n >= 3) {
-          if (!inblock)                       { inblock = 1; flen = n; fch = c; next }
+          # The info string of a backtick fence cannot hold a backtick (CommonMark), so ```x``` is inline code.
+          if (!inblock) { if (!(c == "`" && index(substr($0, RSTART + RLENGTH), "`"))) { inblock = 1; flen = n; fch = c; next } }
           else if (c == fch && n >= flen)     { inblock = 0; next }
         }
       }

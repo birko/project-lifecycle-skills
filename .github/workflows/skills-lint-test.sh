@@ -618,5 +618,11 @@ case_is           "[10] a closed heading reads as plain"        0 m_specclosed
 case_fails_saying "[10] an unrecognised section"                 m_specunknown "unrecognised section"
 case_fails_saying "[10] prose before the first requirement"      m_specprose   "prose before the first requirement"
 
+# TASK-384: a line opening with inline triple-backtick code is not a fence.
+m_inlinefence() { printf '\n%s%s%snpm test%s%s%s runs the suite.\n\nSee [[beta]].\n' "$bt" "$bt" "$bt" "$bt" "$bt" "$bt" >> "$1/skills/alpha/SKILL.md"; }
+m_inlinebad()   { printf '\n%s%s%snpm test%s%s%s runs it.\n\nSee [[no-such-skill]].\n' "$bt" "$bt" "$bt" "$bt" "$bt" "$bt" >> "$1/skills/alpha/SKILL.md"; }
+case_is "[2,3] inline triple-backtick code is not a fence"      0 m_inlinefence
+case_fails_saying "[2] a link after inline triple-backtick code is checked" m_inlinebad "references [[no-such-skill]]"
+
 printf '\nskills-lint-test: %s passed, %s failed\n' "$pass" "$fail"
 [ "$fail" -eq 0 ]
