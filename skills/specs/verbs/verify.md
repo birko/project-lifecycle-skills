@@ -108,11 +108,11 @@ Report external staleness **per repo**, not merged: *"3 changed in `../Acme.Data
      stale:            <n>   (<area>: <k> changed sources, ...)
      unknown baseline: <n>   (<area>: no source-commits entry for <repo> | <area>: in-repo anchor unresolvable, ...)
      never generated:  <n>   (<area>, ...)
-     unmapped sources: <n>   (<example paths> ...)
+     unmapped sources: <n>   (<example paths> ...)   ← or `not checked — no git`, never suppressed
 
    Run /specs regen <area> to refresh, /specs init to fix the map.
    ```
-   Suppress zero-count lines. All fresh and nothing unmapped → one line: `docs/specs/ — <A> areas, all fresh ✓`.
+   Suppress zero-count lines. All fresh and nothing unmapped (the check ran: an unmapped check *not checked* is never an all-clear) → one line: `docs/specs/ — <A> areas, all fresh ✓`.
    **Every count noun is singular for a count of exactly 1 and plural otherwise, 0 included**: `1 area`,
    `1 changed source`, `0 areas`. The same rule holds for every count line a `/specs` verb prints, so two runs over
    one tree print one line.

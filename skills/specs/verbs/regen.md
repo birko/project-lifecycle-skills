@@ -17,13 +17,20 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 1. **Find project root + load `.map.yml`.** Unknown area name → list valid areas and stop.
 
 2. **Per area — harvest:**
-   - Resolve the area's `sources` globs to a concrete file list.
+   - Resolve the area's `sources` globs to a concrete file list over the tree as harvest reads it (*Edge cases*):
+     tracked files still on disk plus untracked ones git does not ignore (`git ls-files --cached --others
+     --exclude-standard -- ':(glob)<glob>' ...`, minus what `git ls-files --deleted` lists for the same globs, for an external source run in its repo root with the glob re-rooted and its prefix restored in the paths, as
+     [verify](verify.md)'s *External sources* does; a plain filesystem glob
+     without git). SKILL.md's *Untracked files are out* scopes the unmapped scan (step 6), not this list.
+   - Record the HEAD this harvest reads (`git rev-parse HEAD`, and each external repo's): step 5d stamps that sha, never
+     HEAD at write time, which under `--all` can come after other areas' reviews.
    - Read the **existing spec first** (if any), then the sources.
    - Rewrite the spec per [templates/spec.md](../templates/spec.md): Purpose → `### Requirement:` blocks ("The system SHALL …") → `#### Scenario:` Given/When/Then blocks. Ground every requirement in the code as it **is** — including behavior that looks like a bug (spec it as-is, flag it in step 4).
    - **Stable-wording rule:** change only what the code contradicts; keep untouched requirements verbatim so the diff means "behavior changed", not "rephrased". First-ever harvest of an area has nothing to pair, so step 4's review is the whole new spec: every requirement is **added**, so the long-requirement flag measures each one; none is classified or asked
    about, since there was no earlier behaviour for it to change; suspected bugs are raised as step 4 says; and the spec is written only once accepted, as any other area is.
 
-3. **`--all` fan-out:** harvest areas in parallel via the Workflow tool (one agent per area, each returning the new spec body) where the runtime lets this run use it, by the runtime's own rule; otherwise harvest them one after another in this session, which changes the speed and nothing else. Then run the diff reviews **serially** — review is a human conversation, not a fan-out.
+3. **`--all` fan-out:** harvest areas in parallel via the Workflow tool (one agent per area, each returning the new spec body, its resolved file list and recorded HEADs, and its suspected
+   bugs — or *too large* / *map stale* (*Edge cases*) in place of a body) where the runtime lets this run use it, by the runtime's own rule; otherwise harvest them one after another in this session, which changes the speed and nothing else. Then run the diff reviews **serially** — review is a human conversation, not a fan-out.
    - **Write each area as soon as its review is accepted.** Carry an accepted area through steps 5a–5d (derive,
      stamp, write) before the next review starts, so an interrupted run keeps every area already accepted; a run that wrote
      nothing until the last review loses them all (FEATURE-004 D5, after OpenSpec v1.14.1).
@@ -36,7 +43,7 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      reported `already current — <area> written by an earlier run, its sources unchanged since` and is neither
      harvested nor reviewed. Any other area is harvested as usual. The file-list comparison is what catches a map
      whose globs changed while no source file did.
-     **The third condition is not optional.** `verify` does not count uncommitted edits, deliberately (its step 4),
+     **The third condition is not optional.** `verify` does not count uncommitted edits, deliberately (its *Staleness definition* step 4),
      so its *fresh* says nothing about the working tree. Without the condition, `--all` run right after editing
      code (the normal case, see *Edge cases*) reports exactly the edited areas `already current` and never harvests
      them. With it, the skip is correct on **any** run, not only a re-run after an interruption, so nothing has to
@@ -60,11 +67,14 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      replacement requirement often borrows its predecessor's name, and pairing on that hides a removal and an
      addition behind one rename (FEATURE-004 D2, after OpenSpec v1.15.0). A renamed block whose statement was also
      reworded does not match, so it shows as one removal and one addition, which is what happened to it. A block
-     unchanged in name and text is not listed. A Purpose change follows in one line. Stamps are not shown here and
+     unchanged in name and text is not listed. A Purpose change follows in one line; it is shown and never classified, so it cannot be **Unexplained**, but the
+     area is no longer *unchanged*. Stamps are not shown here and
      are never presented as behaviour: steps 5a–5d compute them after acceptance.
    - **Name every scenario a surviving requirement lost.** For each **changed** or **renamed** requirement, compare
      the `#### Scenario:` names under it before and after (a renamed one against the scenarios under its old name).
-     Each old scenario with no same-named scenario in the new block is listed under its requirement as
+     An old scenario whose Given/When/Then matches an unpaired new one in the same block (whitespace collapsed) is a
+     renamed scenario: by the stable-wording rule, restore its old name, and it is neither lost nor a change. Each other
+     old scenario with no same-named scenario in the new block is listed under its requirement as
      `lost scenario: "<requirement>" / "<scenario>"`. Settle each one before anything is written, by reading the code,
      never by leaving it out quietly:
      - **The code still behaves as the scenario says** → the harvest dropped it: restore it to the new body word for
@@ -75,8 +85,10 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      A scenario lost with a requirement removed whole is not listed separately: the removal is the change. This is
      the one comparison a whole-file diff never made, so a dropped example used to pass review unless a reader
      happened to spot it (FEATURE-004 D3).
-   - Classify each entry above that changes behaviour, one requirement at a time. A rename whose statement and
-     scenarios are otherwise unchanged changes none: it is listed, and not classified.
+   - Classify each entry above that changes behaviour, one requirement at a time. Every **changed**, **added** or
+     **removed** entry does (on a first-ever harvest nothing is classified, step 2): a line the code does not contradict was restored verbatim by step 2's stable-wording rule
+     before review, never shown and exempted. A rename whose statement and scenarios are otherwise unchanged changes
+     none: it is listed, and not classified.
      - **Matches an approved decision** — when `--story`/`--feature` context resolves to features, check the diff against their `decisions.md` `approved`/`changed` rows. Match → clean.
      - **Intended anyway** — user confirms it's expected (e.g. covered by task acceptance criteria). Ask, once per change:
        > **This spec change has no approved decision behind it: <the change, one line>. Was it intended? Answer yes (and why, for example the task whose criteria cover it) or no.**
@@ -152,7 +164,7 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
      A `status:` that is missing or unreadable fails the test — count the task unresolved rather than assuming either way. The test is the inferred-evidence gate, so this binds only a task with no `pr:`; a declared `pr:` that landed is evidence with or without a readable state.
 
-   **Every path: the evidence must be reachable from the harvested commit.** `shaped-by` claims a feature shaped *the code this spec was written from*, so a commit outside that history is not evidence however solid the reference looks. The fallback gets this for free — plain `git log`, **never `git log --all`**. The `pr:` paths do **not**, and that is where the rule is load-bearing: `git show <sha>` succeeds for any object in the repo and `gh pr diff <n>` works on a PR that is still open, so a task parked at `review` behind an unmerged branch would otherwise attribute files that are not in the harvested tree — the precise false positive this step exists to stop. Check it: `git merge-base --is-ancestor <sha> HEAD` — HEAD is the harvested commit, the one step 5d stamps as `generated-at`, so a first harvest checks the same way; a project without git runs no evidence pass (step 5b). For a PR number, `gh pr view <n> --json state,mergeCommit` first: a `state` other than `MERGED` is no evidence, otherwise check `mergeCommit.oid`. A PR that cannot be read (no `gh`, not authenticated, offline) is no evidence: count
+   **Every path: the evidence must be reachable from the harvested commit.** `shaped-by` claims a feature shaped *the code this spec was written from*, so a commit outside that history is not evidence however solid the reference looks. The fallback gets this for free — plain `git log`, **never `git log --all`**. The `pr:` paths do **not**, and that is where the rule is load-bearing: `git show <sha>` succeeds for any object in the repo and `gh pr diff <n>` works on a PR that is still open, so a task parked at `review` behind an unmerged branch would otherwise attribute files that are not in the harvested tree — the precise false positive this step exists to stop. Check it: `git merge-base --is-ancestor <sha> <harvested HEAD>` — the sha step 2 recorded, which step 5d stamps as `generated-at`, so a first harvest checks the same way; a project without git runs no evidence pass (step 5b). For a PR number, `gh pr view <n> --json state,mergeCommit` first: a `state` other than `MERGED` is no evidence, otherwise check `mergeCommit.oid`. A PR that cannot be read (no `gh`, not authenticated, offline) is no evidence: count
    the task unresolved and say why in step 7's confirmation. This is also what keeps `review` and `blocked` honest in both directions without a status guess.
 
    **Do not narrow the inferred-evidence gate to `done` alone.** Measured on a real project, `done`-only drops **27 of 96** attributions that are subject-authored and already in the tree — tasks parked at `review` (merged, manual sign-off open) and `blocked` (merge deferred) — while removing no false positive that the subject rule below had not already removed. Measured the other way: **10** attributions come from `todo`/`cancelled` tasks that nonetheless lead a commit subject. That is a self-contradicting trail, not evidence — count it unresolved and say so in step 7, rather than silently believing one side over the other.
@@ -190,9 +202,9 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
    Also surface both in step 7's confirmation, so the person running the regen sees the shortfall immediately rather than only on the next audit.
 
-5c. **Stamp each external source repo** — for every source glob that resolves outside this repo, find its repo root (nearest ancestor with `.git`) and record `<prefix>: <that repo's rev-parse HEAD>` under `source-commits:`. Omit the key entirely when every source is in-repo. **This is not optional bookkeeping where it applies:** `generated-at` measures only this repo, so without it [verify](verify.md)'s staleness check cannot see a sibling repo change and the area reports fresh forever — a guard that is green by construction. If a sibling's HEAD cannot be read (repo absent, not a git checkout), write no entry for it rather than a guess, and say so in the confirmation — `verify` reports a missing entry as *unknown baseline*, which is honest, whereas a wrong sha reads as a measurement.
+5c. **Stamp each external source repo** — for every source glob that resolves outside this repo, find its repo root (nearest ancestor with `.git`) and record `<prefix>: <that repo's HEAD as step 2 recorded it>` under `source-commits:`. Omit the key entirely when every source is in-repo. **This is not optional bookkeeping where it applies:** `generated-at` measures only this repo, so without it [verify](verify.md)'s staleness check cannot see a sibling repo change and the area reports fresh forever — a guard that is green by construction. If a sibling's HEAD cannot be read (repo absent, not a git checkout), write no entry for it rather than a guess, and say so in the confirmation — `verify` reports a missing entry as *unknown baseline*, which is honest, whereas a wrong sha reads as a measurement.
 
-5d. **Write + stamp** (accepted areas only): write `docs/specs/<area>.md` with frontmatter — `generated-at:` current `git rev-parse HEAD` (or omit sha in a non-git project and rely on `generated-on:`), `generated-on:` today, `sources:` the resolved file list, `shaped-by:` per step 5a, `shaped-by-derived:` per step 5b and `shaped-by-unresolved:` per step 5b (absent when derivation did not run), and **`source-commits:` per step 5c** (absent when every source is in-repo).
+5d. **Write + stamp** (accepted areas only): write `docs/specs/<area>.md` with frontmatter — `generated-at:` the HEAD step 2 recorded for this area (or omit sha in a non-git project and rely on `generated-on:`), `generated-on:` today, `sources:` the resolved file list, `shaped-by:` per step 5a, `shaped-by-derived:` per step 5b and `shaped-by-unresolved:` per step 5b (absent when derivation did not run), and **`source-commits:` per step 5c** (absent when every source is in-repo).
 
    **Keep the file's line endings.** A spec that exists is rewritten with the endings it already has: CRLF when its
    first line ends in `\r\n`, LF otherwise. A new spec takes the endings the repo declares for its path
@@ -206,8 +218,9 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
    **The scan set is every file git tracks** — in this repo, and in each external repo under the roots below
    (`git -C <root> ls-files`), as [SKILL.md](../SKILL.md)'s *What the scan covers* rule and the dot-prefixed-path
-   rule after it define it — the second is where `.gitignore`, `.gitattributes` and `.editorconfig` leave the check. [verify](verify.md)
-   step 3 runs this same check and points here.
+   rule after it define it — the second is where `.gitignore`, `.gitattributes` and `.editorconfig` leave the check. [verify](verify.md)'s
+   *Steps* step 3 runs this same check and points here. **Without git there is no scan set:** report
+   `unmapped: not checked — no git`, never a count, zero included.
 
    **Glob the trees the map's own globs reach — not just the project root.** Derive the search roots from
    the `sources:` entries themselves: each external source's root is its repo root, the nearest ancestor with `.git`
@@ -236,12 +249,12 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    fix's evidence and the unintended-change detector; over an unmapped file it is neither, and it fails
    without saying so.
 
-   Report the count in step 7 even when it is zero — a check whose output is invisible when it passes is
+   Report the count in step 7 even when it is zero (without git, *not checked*, above) — a check whose output is invisible when it passes is
    indistinguishable from one that never ran.
 
 7. **Confirm:** per area — regenerated / restamped, no requirement changed / rejected / already current (step 3's skip) / not written (step 4's unattended accept) / map stale (sources resolve to zero files) / too large (split suggested), the last two from *Edge cases*; findings raised, each with its outcome (step 4); each task whose state contradicts a `pr:` that landed (step 5a); under `--story`/`--feature`, the `unresolved for` and `no mapped area` lines; each task counted unresolved because its PR
    could not be read, and why (step 5a); each external repo whose HEAD could not be read (step 5c); a dirty working tree
-   (*Edge cases*); unmapped count; and the two provenance numbers from step 5b (`shaped-by-derived`, `shaped-by-unresolved`) plus how many tasks the state gate rejected while a commit led its subject with their id — that last count is a trail contradiction someone should fix at the source, and it is invisible unless this step prints it. Suggest committing the spec changes with the related work (don't auto-commit).
+   (*Edge cases*); unmapped count, or *not checked* without git; and the two provenance numbers from step 5b (`shaped-by-derived`, `shaped-by-unresolved`) plus how many tasks the state gate rejected while a commit led its subject with their id — that last count is a trail contradiction someone should fix at the source, and it is invisible unless this step prints it. Suggest committing the spec changes with the related work (don't auto-commit).
 
 ## Edge cases
 

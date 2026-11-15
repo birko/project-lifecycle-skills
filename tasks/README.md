@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-15 20:29. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-15 20:51. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 1                  | —                   |
-| todo         | —                  | —                  | 7                   |
+| todo         | —                  | —                  | 8                   |
 | in-progress  | 2                  | 2                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 9                  | 27                 | 375                 |
+| done         | 9                  | 27                 | 376                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 5× P2 · 2× P3.
+`todo` by priority: 6× P2 · 2× P3.
 
 ## In progress now
 
@@ -95,7 +95,7 @@ _None_
     - [x] TASK-281 Three specs omit behaviour their sources state
   - STORY-009 Multi-repo adoption — one layer over many repositories — planned (0/1 done)
     - [ ] TASK-059 Reconcile the already-adopted repos against the grown layer
-- EPIC-011 Skills review 2026-11 — in-progress (13/18 tasks done)
+- EPIC-011 Skills review 2026-11 — in-progress (14/20 tasks done)
   - STORY-029 Regressions and stale siblings left by the 2026-11-15 changes — done (8/8 done)
     - [x] TASK-386 `/specs regen --all` skips an area whose sources have uncommitted edits
     - [x] TASK-387 TASK-385's meaning of "with an upstream" never reached `pick` step 8, the tasks router, or the unlanded-record checks
@@ -105,7 +105,7 @@ _None_
     - [x] TASK-399 Lint check 10 reports "every spec file is well formed" when its own awk pipeline fails
     - [x] TASK-391 Three small defects: a section pointer in `domain`, check 10's line numbers after a fence, and the watcher's grep under pipefail
     - [x] TASK-397 `/tasks move` puts a task under a story that waits, and the task does not inherit the wait
-  - STORY-030 Ambiguities a cold read found in text that predates 2026-11-15 — in-progress (5/10 done)
+  - STORY-030 Ambiguities a cold read found in text that predates 2026-11-15 — in-progress (6/12 done)
     - [x] TASK-392 `change-review` and `skill-authoring-rules` are stale: TASK-385 and TASK-384 changed their sources unrestamped
     - [x] TASK-393 `specs` `regen`: thirteen places a cold reader had to guess or found two sentences disagreeing
     - [x] TASK-394 `tasks` `close`: about two dozen places a cold reader had to guess or found two sentences disagreeing
@@ -114,7 +114,9 @@ _None_
     - [x] TASK-400 `tasks` `close`: six older points the second cold read found once TASK-394's were fixed
     - [ ] TASK-401 `tasks` `close`: eleven older points the third cold read found once TASK-400's were fixed
     - [x] TASK-402 `specs` `regen`: seventeen older points the second and third cold reads found once TASK-393's were fixed
-    - [ ] TASK-403 `specs` `regen`: eight older points the fourth and fifth cold reads found once TASK-402's were fixed
+    - [x] TASK-403 `specs` `regen`: eight older points the fourth and fifth cold reads found once TASK-402's were fixed
+    - [ ] TASK-404 `specs` `regen`: seven older points the sixth cold read and TASK-403's review found once TASK-403's were fixed
+    - [ ] TASK-405 `specs` `regen` puts unattended outcomes on "nobody to ask" but declares no flag saying nobody is there
     - [ ] TASK-398 `LAYER.md`'s "not a delegation" kinds miss rows that name a verb for an offer, and `adopt-project` calls the Owner column "the list"
 
 ## Loose tasks
