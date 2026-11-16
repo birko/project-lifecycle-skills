@@ -59,7 +59,8 @@ blocks itself (its § *A run that ends without a fix*). Report the files left un
      after the `status:` line **and every indented `#` line continuing its comment** — never between them, which
      splits one comment in two. Then **leave `status:` as it is**, so the task keeps
      the state its work is in — blocked is a flag beside the state, never a state of its own.
-   - If `--on` given, merge the IDs into `depends-on: [...]` (validate each exists; warn on a missing/cancelled target).
+   - If `--on` given, merge the IDs into `depends-on: [...]` (validate each exists; warn on a missing target). A `cancelled` target puts Edge cases' question first, before
+     anything is written, and writes the dependency only on its *anyway* answer.
 5. **Record the reason** — write a body note: `> Blocked {{today}} — <reason>` (runtime date, and step 3b's fallback
    note in its place when 3b fell back), the reason step 3b settled, never in its YAML quotes — quoting belongs to the frontmatter value alone. **Where:** directly under the
    task's `# Heading` line, above any earlier `>` note there, with a blank line on each side. That keeps it outside
@@ -76,7 +77,7 @@ blocks itself (its § *A run that ends without a fix*). Report the files left un
    from the newest comment starting with it. A failed remote call is reported by name and does not undo the
    local block, because the file is the record and the tracker mirrors it.
 6. **Regenerate dashboard** ([triage](triage.md)) — blocked tasks render `⚠ blocked` and drop out of "Next up".
-7. **Confirm** — print `blocked: <reason> added — status stays <state>` (or step 3b's fallback form in its place), any `depends-on` added, the remote outcome when step 5b ran, and `uncommitted: <files>`.
+7. **Confirm** — print `blocked: <reason> added — status stays <state>` (or step 3b's fallback form in its place), any `depends-on` added (and `--on TASK-MMM dropped: it is cancelled` when Edge cases dropped one), the remote outcome when step 5b ran, and `uncommitted: <files>`.
 
 ## unblock — `/tasks unblock <ID>`
 
@@ -104,6 +105,13 @@ blocks itself (its § *A run that ends without a fix*). Report the files left un
 - **Block with no `--on`** — fine; not every block is a task dependency (waiting on a stakeholder,
   an external service, a decision). The reason note carries the why; `depends-on` stays empty.
 - **Blocking on a cancelled task** — warn: the blocker will never complete, so this is really a
-  cancel or a re-scope, not a block. Confirm intent.
+  cancel or a re-scope, not a block. Put this question:
+  > **TASK-MMM is cancelled, so TASK-NNN would wait on it forever. Block TASK-NNN on it anyway, block it without the
+  > dependency, or stop?**
+
+  **Anyway** → write it as asked. **Without** → the next sentence's outcome. **Stop** → write nothing.
+  **No answer, or nobody to ask:** block it **without** the dependency (the `blocked:`
+  reason still names TASK-MMM), and report `--on TASK-MMM dropped: it is cancelled`. A dependency that can never clear
+  is a decision nobody made; the reason keeps the information.
 - **A whole STORY/EPIC is stuck** — there's no `blocked` status for containers; block the
   individual tasks, or note it in the EPIC body. Don't invent a container-level blocked state.

@@ -43,8 +43,8 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      | 5b (whether the diff is trivial enough to skip the axes) | the closer applies 5b's test | **never skip.** Run every pass that applies: 5c's merge rests on verdicts, and a skip nobody judged leaves it resting on none |
      | 5c | ask "merge as part of this close?" | **merge.** See the note in 5c for why, and what was rejected |
      | 5d | work bullet → offer `spawn` | **spawn** it; *decided not to do* is unavailable |
-     | 5d (the spawn's own questions) | [spawn.md](spawn.md) step 4 asks to confirm its defaults; [new.md](new.md) asks for any field spawn did not set, and whether to reopen a `cancelled` parent | **each question's own answer-less path**: spawn's defaults stand unmarked, the inferred fields are marked in the new file (new.md § *Unanswered questions*), a cancelled parent is not reopened, and every line those paths print goes in step 12. Spawn's three exits that would leave no id (its capability lane, its *cannot state acceptance* exit, and step 6's `/feature new` offer) take the paths [spawn.md](spawn.md) gives them from a close, each of which still files a task |
-     | 6 (an unmet criterion → [spawn.md](spawn.md) § *Scope escalation*'s ask) | close on delivered scope, fold the residue in, or close and pick the residue next | **refuse and report**, as step 6 says: the residue is filed and the criterion annotated first (spawn's steps 1–4, each question on its answer-less path), and which option applies is a person's call |
+     | 5d (the spawn's own questions) | [spawn.md](spawn.md) step 4 asks to confirm its defaults; [new.md](new.md) asks for any field spawn did not set, and whether to reopen a `cancelled` parent | **each question's own answer-less path**: spawn's defaults stand unmarked, the inferred fields are marked in the new file (new.md § *Unanswered questions*), a cancelled parent is not reopened, and every line those paths print goes in step 12. Every spawn lane or exit that would leave no id, or block this task, takes the path [spawn.md](spawn.md) § *From a close* gives it, each of which still files a task and none of which blocks the closing task |
+     | 6 (an unmet criterion → [spawn.md](spawn.md) § *Scope escalation*'s ask) | close on delivered scope, fold the residue in, or close and pick the residue next | **refuse and report**, as step 6 says: the residue is filed and the criterion annotated first (spawn's steps 2–4, each question on its answer-less path), and which option applies is a person's call |
      | 7 (dirty tree) | ask commit / reference / skip | **commit**, with step 7's explicit staging — never blanket `git add -A`. The change set is step 7's unattended definition; a dirty path it cannot attribute refuses the close |
      | 7 (clean tree) | optionally ask for an existing PR / SHA; no answer → skip, `pr:` as-is | **skip it**; leave `pr:` as-is |
      | 11 spec regen | offer `/specs regen --story`, whose own question covers missing references | **do not run it**; report the offer and any `unresolved for STORY-NNN` line. Guessing an area writes a spec diff nobody asked for |
@@ -237,7 +237,10 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      test of whatever shipped before. Then:
      - **A reset manual step is asked below**, like any step not run, and its answer-less path (*not run* →
        `verify`) is the safe outcome. **A reset step an automated check proved is re-run by this close, not
-       asked**: run the check, and tick it only when it passes again.
+       asked**: run the check, and tick it only when it passes again. A step was proved by a check when its latest `Passed`
+       line names an automated check (a test, a script, a lint: the bullet further down says to write it), never a
+       drill, whose record names a runner rather than a check and which a closer cannot re-run cold. A ticked step whose
+       record names no check is asked, like a manual one. A re-run pass names the check again, so the next reopen finds it.
      - **A pass on a reset step appends `**Passed YYYY-MM-DD:** <what was seen>`** beside the tick, so its last
        line is the current state rather than the reset.
      - **A resumed re-close keeps today's fresh passes.** A ticked step whose last two lines are a `Reopened`
@@ -293,7 +296,8 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      whether copy reads naturally, UX polish) or **physical hardware**. Both are legitimate; "I didn't
      get round to automating it" is not.
      - Wrote the check, ran it green, and **proved it can fail** ([[populate-tests]] § *Prove the guard
-       can fail*) → tick the box; it counts toward `done`.
+       can fail*) → tick the box and append `**Passed YYYY-MM-DD:** <the check, by name or command> green`; it counts
+       toward `done`, and a reopen re-runs that check rather than asking.
      - Genuine human-judgement / hardware step still unrun → the task closes to `verify`, below.
    - **Read each step's state as passed, failed or not run**, by [[tasks]] § *Lifecycle*'s table: `[x]` is
      passed; `[ ]` whose last nested line starts `**Failed YYYY-MM-DD:**` is failed; any other `[ ]` is not
@@ -493,7 +497,7 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      accurate either way.
    - **Deferring is a `blocked` task, not a `done` one.** On *no*, the work is finished but held — shown as
      blocked under "In progress", and not closable until it is unblocked — exactly what `blocked` means. Capture the reason
-     and, for a stacked PR, the task it waits on; step 6 leaves `status: in-progress` and adds the `blocked:`
+     and, for a stacked PR, the task it waits on; step 6 writes `status: in-progress` and adds the `blocked:`
      field instead of writing `done` (FEATURE-003 D3).
 
 5d. **Out-of-scope sweep — classify every bullet as a boundary or as work** (tasks only, before the
@@ -538,13 +542,15 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
 6. **Edit frontmatter FIRST — the state you commit must be the truth** (tasks only):
    - **Merging now (or no merge step applies)** → `status: ... → status: done`, and tick each acceptance
      criterion the diff meets, judged as 5b's intent pass judged it — never one it does not (below).
-   - **Merge deferred at 5c** → run [`/tasks block`](block.md) instead of flipping to `done`. **A reopened task** (step 4
-     read `done` or `cancelled`) first gets `status: in-progress` written here, in the same edit, since `block` refuses
-     a closed task; written any earlier, a Pause or a refusal would leave it uncommitted for the next close to misread:
-     `status:` stays `in-progress`, and the task gains `blocked: 'merge deferred: <reason>; code complete on
+   - **Merge deferred at 5c** → run [`/tasks block`](block.md) instead of flipping to `done`. Whatever the task read before
+     (`in-progress`; `verify` on a re-close; `done` or `cancelled` after step 4's reopen; `todo` when `HEAD` had no copy),
+     write `status: in-progress` here, in the same edit, since a deferred task is work in progress and `block` refuses a
+     closed one; written any earlier, a Pause or a refusal would leave it uncommitted for the next close to misread:
+     `status:` reads `in-progress`, and the task gains `blocked: 'merge deferred: <reason>; code complete on
      task/TASK-NNN'` — quoted, because the value contains `: ` ([SKILL.md](../SKILL.md) § *Writing a
      `blocked:` value*) — plus the reason note `block` writes from it (`> Blocked {{today}} — merge deferred: <reason>; code complete on task/TASK-NNN`) and `--on <TASK-NNN>` when it's waiting on another task's
-     merge. Check the acceptance boxes that are genuinely met — the work *is* done; only the
+     merge (never a `cancelled` task, which can never clear: name it in the reason instead, so `block`'s question about
+     one is never reached from here). Check the acceptance boxes that are genuinely met — the work *is* done; only the
      integration isn't. Blocking from `in-progress` is why 5c runs before this step: `block`
      refuses to act on a task already flipped to `done`.
      Then continue through steps 7 → 8 → 10 → 11 → 12, reading each one's *deferred* cell; step 9's skips the
@@ -557,8 +563,9 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      `- [ ] <criterion> — ⚠ NOT MET — split to TASK-NNN`
      Getting there is [spawn.md](spawn.md) § *Scope escalation*: measure it, record the numbers, file
      the residue as its own task, then close on the scope this task genuinely delivered — or don't
-     close it. An unmet criterion nobody has escalated yet gets that section's steps 1–4 here, each question in them
-     (spawn's step 4, `new`'s) on its own answer-less path, then its question. **No answer, nobody to ask, or `--unattended`:** refuse —
+     close it. An unmet criterion nobody has escalated yet gets that section's steps 2–4 here (step 1, finishing more work,
+     is not available once the gate has run: spawn's *From a close* table), each question in them (spawn's step 4,
+     `new`'s) on its own answer-less path, then its question. **No answer, nobody to ask, or `--unattended`:** refuse —
      `not closed: TASK-NNN — criterion not met: <criterion>; residue filed as <TASK-NNN>; scope question pending` —
      committing no status, and run step 12. Which option applies is a person's call. (Rescoping a criterion *before* the work, when the target itself was wrong, is a
      different and legitimate act — correct it and say so; it's rewriting it *afterwards* to fit the
@@ -593,8 +600,8 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
      step to commit them.
    - **If there are uncommitted changes, ask the user** (AskUserQuestion) what to do —
      *"Commit TASK-NNN's work now, reference an existing commit or PR, or skip?"*, with **Reference** and **Skip**
-     only where they are offered (*Reference* below, *Skip* in the table). **No answer, or nobody to ask:** commit the progress now, as `--unattended` does; a *Reference*
-     answer that names no number does the same:
+     only where they are offered (*Reference* below, *Skip* in the table). **No answer, or nobody to ask** (no reply arrives at all): commit the progress now, as `--unattended` does; a
+     *Reference* answer that names no number does the same. A reply sent empty is an answer, read under **Skip** below:
      - **Commit the progress now** → stage the work plus the updated task file (already flipped in step 6 — to `done`, or left `in-progress` with the `blocked:` field when the merge was deferred at 5c) and create one commit.
        - Message: `{{ID}}: {{task title}}`, mirroring the repo's existing style if there is one (e.g. a `@ <area>:` prefix — check `git log --oneline -5`). **Keep the id in the *subject*, ahead of any other task id it mentions** — a prefix before it is fine. [[specs]] provenance attributes a commit to the task whose id leads its subject and treats an id in the body as a cross-reference, so a subject that buries the id makes this task's work invisible to `shaped-by`. Show the message and the file list before committing.
        - **No `Co-Authored-By:` trailer** (skill convention — see SKILL.md › Conventions).
@@ -612,7 +619,8 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
        writes `pr:`, and an earlier one would be overwritten) → prompt for a PR number or commit SHA, write it to
        `pr:`, then commit exactly as *Commit the progress now* does (the message, the staging, the file list): this
        is the one case where `pr:` is staged here, because the reference already exists.
-     - **Skip** → leave `pr:` null and commit nothing. Accept empty input as skip. **Offered only where the table
+     - **Skip** → leave `pr:` null and commit nothing. An empty reply is **Skip** where the table offers it; where it is
+       not offered, an empty reply is no answer, and the progress is committed. **Offered only where the table
        says so**: on a task branch step 8 merges the close commit, and a close that commits nothing leaves it nothing
        to merge but a branch without the status.
 
@@ -882,7 +890,8 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
       areas were not regenerated` for any task the offer named, in `regen`'s words. The regen's diff review is the "was this behavioral change intended?" check (the [[specs]] skill); an unexpected spec diff at story close is a finding, not churn.
     - **Changelog nudge** (don't auto-run; avoid double-nudging) — only for **task-only work that `/feature review` won't cover**: if the closed item has **no `feature:` link** (a `_loose` task or a feature-less EPIC/STORY) and represents a user-facing change, and the project has a `CHANGELOG.md`, print one line — *"consider `/roll-changelog` to record this for users."* Skip when the task has a `feature:` link (the feature's `/feature review` carries the nudge) or there's no `CHANGELOG.md`. The changelog is human-curated, so suggest, never auto-run.
 
-12. **Confirm** — print (include the step 5d outcome: `out-of-scope: N boundary, M spawned, K decided not to do`,
+12. **Confirm** — print (include the step 5d outcome: `out-of-scope: N boundary, M spawned, K decided not to do`, or
+   `out-of-scope: not swept — unmerged-close resume; swept by the close that committed done` when step 4's resume skipped 5d,
    naming each spawned id — under `--unattended` the report is the only place anyone will see them,
    so the sweep is visibly accounted for rather than assumed — a gate whose output is invisible when it
    passes is indistinguishable from one that never ran):

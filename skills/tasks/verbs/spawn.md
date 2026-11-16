@@ -57,11 +57,17 @@ happened. Spawn instead of widening.
    | A whole new user-visible **capability** | **feature first** — chain `/feature new`, then `decide` → `decompose`. Do **not** mint a bare task that quietly implements unapproved scope |
    | Evidence a `deferred`/`removed` decision was wrong | back to `/feature decide` — reopen the decision, then decompose |
 
-   **From a close's 5d sweep with nobody to grill it** (no answer, or `close --unattended`), the capability lane
-   cannot chain `/feature new`, an interview. File the task anyway, `todo`, and block it through
-   [`block`](block.md) (`--reason "decision pending: a new capability — /feature new before any work"`), so the bullet has an id and
-   nothing implements it: step 6's rule for a row no decision covers is the precedent. A close never leaves the
-   bullet without an id ([close.md](close.md) step 5d).
+   **From a close** ([close.md](close.md) step 5d's sweep, or step 6's scope escalation), every lane and exit ends with
+   an id, and none blocks the closing task:
+
+   | Lane or exit | From a close |
+   |---|---|
+   | step 1's *in scope* or *incidental* (just do it) | not available: the gate has run, so nothing more is done in the closing task. In scope means an unmet criterion, which is close step 6's; anything else is filed as a task |
+   | a prerequisite (*must land before the origin*), and step 5's block of the origin | file the task; **do not block the origin**. Close step 6 judges the origin's own criteria: if one is unmet, its scope path runs; if all are met, the item was not a prerequisite |
+   | a new capability, with nobody to grill it | file the task `todo` and block it through [`block`](block.md) (`--reason "decision pending: a new capability — /feature new before any work"`), so nothing implements it: step 6's rule for a row no decision covers is the precedent |
+   | evidence a `deferred`/`removed` decision was wrong, with nobody to reopen it | the same, with `--reason "decision pending: reopen D<n> through /feature decide"` |
+   | step 4's *cannot state acceptance* | step 4's own exception: the task is filed with one criterion, to write its criteria or cancel it |
+   | step 6's `/feature new` offer, with nobody to answer | not run; the task stands as filed, and step 8's print says so |
 
 4. **Create the task** — chain [verbs/new.md](new.md) (`/tasks new task`) with these defaults
    pre-filled so the user only confirms or corrects:
@@ -201,8 +207,8 @@ defect.
   skip step 5's wiring; place it under the best-matching story/epic, `done` ones included (step 4), else `_loose` — subject to the same check as step 4: a **finding** (a defect, raised by a review pass or not) must not come to rest in `_loose` without an id, because nothing ranks it there.
 - **Several items at once** — batch them: one task each, one shared History line per decision row.
   Don't merge unrelated discoveries into one task to save typing.
-- **Discovered during `/tasks close`** — spawn first, *then* re-ask whether the origin can close.
-  The origin closes only if its own acceptance criteria are genuinely met; the spawn doesn't excuse
+- **Discovered during `/tasks close`** — spawn first (step 3's *From a close*), then return to the close, which goes on
+  without a question: its step 6 judges whether the origin's own criteria are met. The origin closes only if they are; the spawn doesn't excuse
   an unmet one, and an unmet one doesn't justify holding the spawn hostage.
 - **It duplicates an existing open task** — link, don't create (the [audit](audit.md) duplicate
   rule). Add the new context to the existing task and reference it from the origin.
