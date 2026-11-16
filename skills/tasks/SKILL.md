@@ -44,7 +44,7 @@ their files. A flag a verb silently swallows is worse than one it never had, bec
 promise, not the scope; and a `show` invocation carrying the flag is both plausible and, given the measured
 id collisions, ambiguous by construction (which repo's `TASK-012`?).
 
-**The rule lives here, once, rather than as a declaration in each of the eleven files.** That is
+**The rule lives here, once, rather than as a declaration in each refusing verb's file.** That is
 deliberate: a twelfth verb added tomorrow is covered by a blanket rule and would be missed by a list.
 `pick` and `triage` are stated separately because they refuse it for *reasons of their own* — a write
 crossing a repo boundary — which a blanket sentence cannot carry.
@@ -438,7 +438,8 @@ every run. When the project has an **upstream** (the default branch tracks a rem
 skill means that, and under `single-branch` it never holds), nothing is
 committed on the local default branch, a task is marked taken by its **pushed task branch**, and `close`
 merges through the remote ([verbs/pick.md](verbs/pick.md) step 6b). **No verb regenerates `tasks/README.md` on a task branch (in place) or inside a task's
-worktree**; `close` regenerates it on the default branch ([verbs/triage.md](verbs/triage.md)). Detail:
+worktree**; `close` regenerates it on the default branch, and with an upstream writes nothing there
+([verbs/triage.md](verbs/triage.md); [verbs/close.md](verbs/close.md) step 10). Detail:
 [verbs/pick.md](verbs/pick.md) step 6b owns creating, entering and proving a worktree;
 [verbs/close.md](verbs/close.md) steps 4b and 8 own merging from one and removing it.
 

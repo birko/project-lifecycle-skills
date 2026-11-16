@@ -1,6 +1,6 @@
 ---
 area: project-baseline
-generated-at: c87cf946267d65b4b44a9acec329e55808964c8c
+generated-at: a664d4de8f971715fda03e203b9c766e4a67a790
 generated-on: 2026-11-15
 sources:
   - skills/adopt-project/INFER.md

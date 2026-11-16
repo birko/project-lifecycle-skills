@@ -57,6 +57,12 @@ happened. Spawn instead of widening.
    | A whole new user-visible **capability** | **feature first** — chain `/feature new`, then `decide` → `decompose`. Do **not** mint a bare task that quietly implements unapproved scope |
    | Evidence a `deferred`/`removed` decision was wrong | back to `/feature decide` — reopen the decision, then decompose |
 
+   **From a close's 5d sweep with nobody to grill it** (no answer, or `close --unattended`), the capability lane
+   cannot chain `/feature new`, an interview. File the task anyway, `todo`, and block it through
+   [`block`](block.md) (`--reason "decision pending: a new capability — /feature new before any work"`), so the bullet has an id and
+   nothing implements it: step 6's rule for a row no decision covers is the precedent. A close never leaves the
+   bullet without an id ([close.md](close.md) step 5d).
+
 4. **Create the task** — chain [verbs/new.md](new.md) (`/tasks new task`) with these defaults
    pre-filled so the user only confirms or corrects:
    - **parent** — the origin's STORY; else the origin's EPIC; else `_loose`. A `done` STORY or EPIC is
@@ -88,7 +94,9 @@ happened. Spawn instead of widening.
      context the next picker needs.
    - **Acceptance criteria** — write the discovered item's own criteria. If you can't state them,
      the item isn't understood well enough to be a task yet — capture it as a `## Context` note on
-     the origin instead and say so.
+     the origin instead and say so. **Except from a close's 5d sweep:** the origin is closing, and a note on it is read
+     by nobody, which is the unowned bullet 5d forbids. There, file the task with the one criterion
+     `- [ ] Acceptance criteria written, or the task cancelled — not understood well enough at TASK-origin's close`.
    - Pass `--no-plan` by default (the plan gets drafted when it's picked); drop it if the user
      wants the plan now.
 
@@ -131,7 +139,8 @@ happened. Spawn instead of widening.
      person.
    - **No `feature:` link, but the item is stakeholder-visible** (new behaviour a PM or user would
      notice) → offer `/feature new` per step 3's routing table, rather than burying it as a loose
-     task.
+     task. **No answer, or nobody to ask:** do not run it. The task stands as filed, and step 8's print says
+     `/feature new not run for TASK-NNN — nobody to ask`.
 
 7. **Regenerate dashboard** — chain [verbs/triage.md](triage.md).
 

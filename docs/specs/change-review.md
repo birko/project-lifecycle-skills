@@ -1,6 +1,6 @@
 ---
 area: change-review
-generated-at: af414a9a70cb9380d72f821741303b21eee10c39
+generated-at: a664d4de8f971715fda03e203b9c766e4a67a790
 generated-on: 2026-11-15
 sources:
   - skills-pi/code-review/SKILL.md
@@ -25,7 +25,7 @@ Before a change is accepted, it is judged along several independent axes, each a
 
 ### Requirement: The gate runs at every non-trivial task close
 
-The system SHALL, when `/tasks close` reaches its review step for a non-trivial task (docs, renames and one-liners skip it), run the rules axis, the intent axis against the task's acceptance criteria, and the correctness axis every time; the security axis when the diff touches a security surface; the comment axis when the diff carries a comment; and a PR-altitude review when a PR exists. A pass whose skill does not resolve SHALL be done inline rather than skipped, and a conditional pass that did not run SHALL be reported as not applicable with a one-line reason. Blockers inside the task's scope hold the close; findings outside it are spawned as their own tasks and never folded in.
+The system SHALL, when `/tasks close` reaches its review step for a task whose diff is not trivial (only a pure rename, formatting, or a typo that changes no meaning skips it; prose a reader follows as instructions is never trivial, and `--unattended` never skips), run the rules axis, the intent axis against the task's acceptance criteria, and the correctness axis every time; the security axis when the diff touches a security surface; the comment axis when the diff carries a comment; and a PR-altitude review when a PR exists. A pass whose skill does not resolve SHALL be done inline rather than skipped, and a conditional pass that did not run SHALL be reported as not applicable with a one-line reason. Blockers inside the task's scope hold the close; findings outside it are spawned as their own tasks and never folded in.
 
 #### Scenario: A reviewer skill is not installed
 
