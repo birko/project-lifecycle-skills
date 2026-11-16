@@ -184,6 +184,13 @@ In the third case, before you ask:
    ([close.md](close.md) step 6).
 5. **Then ask**, offering three concrete options and recommending one: close on delivered scope · fold
    the residue back in now · close and pick the residue next.
+   > **TASK-NNN's criterion "<criterion>" is not met: <the measurement>. The residue is filed as TASK-MMM. Close on
+   > what was delivered, fold the residue back in now, or close and pick TASK-MMM next? I recommend <x>, because
+   > <reason>.**
+
+   **No answer, or nobody to ask:** decide nothing. The residue task and the unticked criterion are already the record,
+   and the task stays open: a `close` refuses it ([close.md](close.md) step 6), and a [[fix-next]] `--loop`
+   halts on the pending question. Closing on delivered scope with nobody's say is the shortcut this section forbids.
 
 While the ask is pending, don't start new scope — including, in a [[fix-next]] `--loop` run, the next
 defect.

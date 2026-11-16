@@ -419,10 +419,11 @@ the answer is asked for, never guessed. Put this question:
 **No answer, or nobody to ask:** record no default branch, and treat the run as *the main copy is not on the
 default branch*: `pick` step 7 cuts nothing, step 6b falls back where it would have used one, and the rest of
 the pick goes on in the current checkout (its status flip included, left uncommitted). Print
-`default branch: not determined — <n> candidate branches and no remote HEAD; no branch was cut and nothing was committed`.
-**`close` reaching a step that needs `<default>`** (step 4's unmerged-close check, and 4b, which derives it
+`default branch: not determined — <why>; no branch was cut and nothing was committed`, where `<why>` is
+`<n> candidate branches and no remote HEAD` or `remotes disagree: <remote>/<branch>, …`, whichever the table met.
+**`close` reaching a step that needs `<default>`** (step 4's unmerged-close check and its already-`done` upstream case, and 4b, which derives it
 for every later step of a task close, step 8 included; a container close's branch check) stops there before anything is written and prints
-`default branch: not determined — <n> candidate branches and no remote HEAD; nothing was closed`. A task close settles it in its step 4b,
+`default branch: not determined — <why>; nothing was closed`. A task close settles it in its step 4b,
 before its step 5a ever reads CI, so that step never meets an undetermined default branch.
 An answer applies to this run only and is never written down, since remembering it would record a decision
 nobody declared.
@@ -662,6 +663,7 @@ non-obvious rules travel with this:
 ## Conventions
 
 - **No `Co-Authored-By:` trailers** in any commit messages this skill produces — including the commit `/tasks close` step 7 makes.
+  This outranks a runtime's own instruction to add one: the project's rule governs the project's commits.
 - Use `gh` CLI for GitHub (cross-platform, already authenticated on user's machine).
 - For Jira, use the Atlassian MCP (`mcp__claude_ai_Atlassian__*` — search via ToolSearch before calling), or hand off to a `jira-task` skill, if one is installed, for the full ticket workflow.
 - PowerShell-compatible (no `2>/dev/null`, no inline `VAR=x cmd`).
