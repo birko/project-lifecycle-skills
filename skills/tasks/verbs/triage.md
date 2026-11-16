@@ -9,7 +9,8 @@ judged on the tree whose `tasks/README.md` this run would write, whichever verb 
 `task/*` checkout in place** (`git symbolic-ref --short HEAD` starts `task/`), where the same commit-per-branch
 conflict applies. A caller that names
 another tree's task root (`close` step 10 names the main copy from a session that could not leave a worktree)
-runs the check there, with `git -C "<that tree>"` — `spawn` and `block` run there mid-task. Skip it and say so in one line. Every
+runs the check there, with `git -C "<that tree>"`; `spawn` and `block`, which run mid-task, run it on the tree they
+are in. **When the check finds such a tree, skip the regen and say so in one line.** Every
 task branch committing its own copy of this timestamped file is a merge conflict per parallel task; the
 dashboard is regenerated on the default branch when `close` merges.
 
@@ -82,7 +83,7 @@ dashboard is regenerated on the default branch when `close` merges.
 4b. **Check every parent against its children.** A container's status is derived from its children ([SKILL.md](../SKILL.md)
    § *Roll status up to parents*), so one that disagrees with them is reported. This step **reports and names the
    verb; it never changes a status**, because a status changes only through its verb, and `close` alone carries the
-   gates a container close needs. So it asks nothing. Four cases, over every epic and story, Completed ones included.
+   gates a container close needs. So it asks nothing. Five cases, over every epic and story, Completed ones included.
    A story's children are its tasks; an epic's are its stories and any task parented to it directly, each read by its
    own status:
 
@@ -91,6 +92,7 @@ dashboard is regenerated on the default branch when `close` merges.
    | reads `planned` or `in-progress` | at least one, and every one `done` or `cancelled` | `<ID> <status>, every child closed` | `/tasks close <ID>`, or keep it open — `close` step 11 lets an area of concern stay open on purpose |
    | reads `planned` | at least one `in-progress`, `verify` or `done` | `<ID> planned, <n> of <t> children started` | `/tasks pick` of one of its open tasks — starting a task moves its `planned` parents to `in-progress` |
    | reads `done` or `cancelled` | at least one open | `<ID> <status>, open child <child id>` | file it with `/tasks new` — a verb skipped the reopen § *Roll status up to parents* requires |
+   | reads `cancelled` | none open, at least one `done` | `<ID> cancelled, done child <child id>` | `/tasks close <ID>` — a mix of `done` and `cancelled` children closes `done` (`close` § *Closing a STORY / EPIC* step 2) |
    | an epic whose body names a `STORY-NNN` | that story has no file | `<ID> names <STORY-NNN>, which does not exist` | edit the epic body — it is hand-owned |
 
    Write them as one callout directly under `## Tree`, above the tree, ordered by id:
