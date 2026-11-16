@@ -661,7 +661,7 @@ non-obvious rules travel with this:
 
 ## Conventions
 
-- **No `Co-Authored-By:` trailers** in any commit messages this skill produces — including the optional progress commit offered by `/tasks close` step 7.
+- **No `Co-Authored-By:` trailers** in any commit messages this skill produces — including the commit `/tasks close` step 7 makes.
 - Use `gh` CLI for GitHub (cross-platform, already authenticated on user's machine).
 - For Jira, use the Atlassian MCP (`mcp__claude_ai_Atlassian__*` — search via ToolSearch before calling), or hand off to a `jira-task` skill, if one is installed, for the full ticket workflow.
 - PowerShell-compatible (no `2>/dev/null`, no inline `VAR=x cmd`).

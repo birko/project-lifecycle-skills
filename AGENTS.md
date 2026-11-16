@@ -351,7 +351,8 @@ The skills *are* the product, so their prose is the user interface. This subsect
   `pick` and `close` may commit on it, and it is recomputed every run. The upstream **determines** the one fact
   the behaviour turns on: a local commit on a tracked default branch diverges from the remote the moment a PR
   merges there. It does not have to determine the merge policy. Whether a remote has pull requests at all is
-  settled by attempting, never by inference, and an unclear case stops. Detail: `skills/tasks/verbs/pick.md`
+  settled by attempting, never by inference, and an unclear case stops a merge (a park or deferral that cannot open
+  its PR pushes the branch and reports it instead, since nothing is merged). Detail: `skills/tasks/verbs/pick.md`
   step 6b and `close.md` step 8. Record: FEATURE-001 D23, D25–D29.
 - **Never force, prune or delete what this run did not create.** Worktree and branch removal in `pick`, `close`
   and drill cleanup uses `git worktree remove` and `git branch -d`, never `--force` or `-D`, and never
