@@ -37,13 +37,15 @@ those shapes here is how the two versions drift.
 A **scoped run is supported**: a pre-flight before touching anything, a re-survey to see whether a blocker has
 cleared, a read-only audit of a repo you will not write to. Take one when the request says so (*"survey only"*,
 *"read-only"*, *"just tell me what's missing"*); any other request is a full run, as before. A scoped run executes
-step 1 and step 4, writes nothing, and owes four things a full run does not:
+step 1, step 2's reading ([INFER.md](INFER.md)'s coverage judgement and proposals) without putting its round, and
+step 4, writes nothing, and owes four things a full run does not:
 
-- **A present row whose owner verb would answer currency is `present, owner not asked`** ([LAYER.md](../new-project/LAYER.md)
-  § *Detect what the repo has*): step 3's delegation is what answers, and it did not run. Never `present`, which claims
+- **A present row whose cell *delegates* to a verb is `present, owner not asked`** when this run did not invoke it
+  ([LAYER.md](../new-project/LAYER.md) § *Delegation follows the row, not the artifact's appearance*, and its
+  § *Detect what the repo has*); a regenerated index counts, since only the re-render shows whether it is stale: step 3's delegation is what answers, and it did not run. Never `present`, which claims
   currency nobody checked, and never `unknown`, which means an owner ran and gave no answer.
-- **One line per step that did not run**, in step 4's report: `step <n> not run — scoped run`, one each for steps
-  2, 3, 3b and 3c. That line is the step's
+- **One line per step that did not run**, in step 4's report: `step 2's round not put — scoped run`, then
+  `step <n> not run — scoped run` for each of steps 3, 3b and 3c. That line is the step's
   output. Where this page says a step's result must also appear in step 4 (step 2's stated skip of the inference
   round, the glossary candidates the `not applicable yet` bucket mentions), the line is what appears, so a scoped
   report is not defective by this page's own rules.
@@ -51,9 +53,16 @@ step 1 and step 4, writes nothing, and owes four things a full run does not:
   outstanding declaration's question, any inference proposal step 2 would make, and step 2's fill item with its
   lettered changes (the `.gitignore` lines among them), under `asked by a full run, not this one:`, each in the words step 2 would use.
   A scoped run that drops them reports a repo as settled where a full run would have stopped to ask.
-- **"Nothing missing", never "complete"**, while any row reads `present, owner not asked`. With rows still missing
-  or `unknown`, say `not complete: <n> missing, <n> unknown, <n> owner not asked`. A full run on the same repo
-  then asks those owners and settles them, and the two reports agree on every other row.
+- **"Nothing missing", never "complete"**, while any row reads `present, owner not asked`. With any other count
+  step 1's verdict line names (missing, unknown, outdated, undeclared, uncommitted) above zero, say `not complete: …`
+  with the same counts. A full run on the same repo then asks those owners and settles them, and the two reports
+  agree on every other row.
+
+**A run that stops after the round is not a scoped run, and is reported its own way.** Where step 2's round was put
+but step 3 does not run (the git-root question unanswered, or its option (c)), print `step 3 not run — <reason>`,
+`step 3b not run — <reason>` and `step 3c not run — <reason>`, and give the verdict as a scoped run does. Report the
+round's other answers under their items, marked `answered — not applied, step 3 did not run`. *Scoped run* stays the
+word for a run that never puts the round.
 
 
 ### 1. Survey — read before writing anything
@@ -156,8 +165,11 @@ kept a `tasks/.config.yml` with no `integration:` field through a full pass that
 complete.)
 
 **Every run ends its report with one verdict line**: `complete`; `nothing missing` (a scoped run with owners not
-asked); or `not complete: <n> missing, <n> unknown, <n> owner not asked`, listing only the counts that are not
-zero. **It counts the rows as this run leaves them**, after step 3's fills, never the survey's states: a row filled
+asked); or `not complete: <n> missing, <n> unknown, <n> outdated, <n> undeclared, <n> uncommitted, <n> owner not
+asked`, listing only the counts that are not zero. It counts rows, and for *uncommitted* the paths offered for
+landing and not landed. *Outdated* is a row left `present, outdated`; *undeclared* is a named declaration still
+outstanding after the round (a dated declination counts as settled, and so does a `workspace:` not asked under
+`single-branch`). A row both outdated and uncommitted counts in each. **It counts the rows as this run leaves them**, after step 3's fills, never the survey's states: a row filled
 this run is no longer missing, and the verdict says whether the layer is complete now. A `missing, not offered` row
 counts under *missing*: the artifact is still absent, whatever the reason. A full run uses the same line as a scoped one, so two reports on one repo can be compared.
 
@@ -208,13 +220,13 @@ here**: for a choice about an artifact the survey found missing, the missing row
 for one that lives *inside* a present artifact — today `integration:` and `workspace:`, and their row
 in [LAYER.md](../new-project/LAYER.md) is what names them — the declaration probe is.
 
-Ask the choice an artifact the survey found **missing** needs (which guide file, which licence), never
+Ask the choice an artifact the survey found **missing** needs (which guide file), never
 whether to create it, or about **a declaration step 1 reported
 outstanding** — a repo that already has a guide is not asked which guide it wants, but a repo whose
 `tasks/.config.yml` predates the `integration:` field *is* asked for it, because nothing in the repo
 answers and the alternative is guessing from `git log`. **Step 1 is what establishes which of the two
 that repo is**, so this step never asks blindly and never re-asks a declaration the file already
-carries or records as declined ([LAYER.md](../new-project/LAYER.md) § *A named declaration is not a version*). An answer of "no opinion" passes `integration=declined`. Pass the answers to the owning verb (`/tasks init` takes `mode=`, `integration=`, `workspace=` and `worktree-root=`) so
+carries or records as declined ([LAYER.md](../new-project/LAYER.md) § *A named declaration is not a version*). An answer of "no opinion" passes `integration=declined`. Pass the answers to the owning verb (`/tasks init` takes `mode=`, `integration=`, `workspace=`, `worktree-root=`, `repo=` and `project=`) so
 nobody is asked twice — and pass them **from here**, so the question stays in this round instead of
 surfacing inside step 3's delegation, which is the one-round rule below breaking by another route.
 
@@ -227,14 +239,14 @@ a file the repo already owns, and each offer a row's cell makes about a file thi
 - a guide section to append;
 - the README pointer;
 - `.gitignore` lines;
-- the `## Amendments` heading;
+- the brief's `## Origin` stamp or `## Amendments` heading;
 - the paths of a `present, uncommitted` row to land;
 - any other offer a [LAYER.md](../new-project/LAYER.md) row's cell makes, such as the CI workflow or a
   changelog backfill.
 
 Put them as a single itemised question:
 
-> **Shall I make any of these changes? Answer with the letters you want, or none.**
+> **Shall I make any of these changes?**
 > a) <the change, and the file it changes>
 > b) …
 
@@ -242,8 +254,12 @@ It counts as **one** question toward [[grill-me]]'s limit of five, so the fills 
 or a declaration out of the round. **No answer, or nobody to ask:** make none of them, and report each
 under *left alone* as `offered, unanswered`. A change to someone's own file is never made by default.
 
+**When the open items exceed the round's five, there is still one round.** Ask first the items the most others wait
+on ([[grill-me]]'s order), and report the rest `not asked — over the round's five; asked next run`. Never open a
+second round for them.
+
 **The setup questions do not count toward the five.** These are the declarations listed above (task mode,
-integration model, task workspace, guide file, licence posture). Each is fixed-choice, and each has a stated no-answer outcome that
+integration model, task workspace, guide file, licence posture), plus the git root question below. Each is fixed-choice, and each has a stated no-answer outcome that
 records nobody chose it, so they go in as one short block that [[grill-me]]'s limit does not cover. The licence question is one
 of them even when it reaches the round through the `LICENSE` row's `unknown`. The limit
 protects attention for open questions: inference proposals, `unknown` rows and the fill item, which share the
@@ -251,8 +267,18 @@ five. A first adoption of a bare repo needs every declaration at once, so counti
 or split the setup over two rounds, the interrogation this round exists to prevent.
 
 Their words, so no run composes its own:
-- **Task mode:** [[tasks]] `new`'s mode-detection question, verbatim, with its suggestion. No answer: `/tasks init`
+- **Task mode**, only when `tasks/.config.yml` is absent: [[tasks]] `new`'s mode-detection question, verbatim, with its suggestion. No answer: `/tasks init`
   writes `mode: local` marked as defaulted. Pass `mode=` only when it was answered, so `init` does not ask again.
+  Its follow-up goes in the same block, put conditionally, verbatim from [[tasks]] `new` § *Mode detection flow*:
+
+  > **If you chose hybrid (github):** **Which GitHub repository should issues sync to?** (`owner/name` — `<parsed default>`)
+
+  No answer: take the parsed default when there is one; with no remote and no answer, `mode=local`, reported with
+  the reason. Pass the result as `repo=`.
+
+  > **If you chose hybrid (jira):** **Which Jira project key should issues be created under?** (e.g. `SUP`)
+
+  No answer: `mode=local`, no `project=`, and the key reported unresolved. Pass the answer as `project=`.
 - **Integration and workspace:** [[tasks]] `init`'s questions, verbatim, with workspace conditional (below).
 - **Guide file**, only when the guide is missing:
 
@@ -266,9 +292,51 @@ Their words, so no run composes its own:
 
   No answer: write nothing, and the row stays `unknown`. A licence is a legal statement, never a default.
 
-**A question that depends on another answer in the same round is put conditionally.** Today that is the workspace
-question when integration is asked too, because [[tasks]] `init` skips workspace under `single-branch`. Prefix it
-`If you chose pr-per-task:`. Use its answer only when integration ends up `pr-per-task`, answered now or already
+  An answer adds letters to the fill item, put conditionally: `If you answered the licence question:` → `append to
+  README.md: ## License — <MIT | Apache-2.0 | Proprietary — all rights reserved | No licence granted>`; and for MIT
+  or Apache-2.0 a second letter → `write LICENSE: the <MIT | Apache-2.0> text, copyright <year> <holder>`, the holder
+  taken from the manifest's author field, else `git config user.name`, and shown in the letter so the user sees what
+  would be written. A letter left unanswered writes nothing, reported `licence: <answer> — stated this run, not
+  recorded; asked again next run`; a proprietary or none answer whose README letter goes unanswered leaves the row
+  `unknown` this run. Once the README line is written, the next survey reads the posture off it (the row's first
+  evidence) and does not ask. Outcomes: proprietary or none recorded → `not applicable`; MIT or Apache-2.0 with
+  `LICENSE` written → `present (created)`; with the `LICENSE` letter declined → `missing`, reported.
+
+  **A `missing` row asks nothing**: the survey found an open posture and no file, so it goes straight to the fill
+  item's `LICENSE` letter. That letter supplies only the MIT and Apache-2.0 texts. Any other open licence gets the README line's
+  letter only, where the README does not already state it, and the row stays `missing`, reported `LICENSE: <licence> — text not supplied by adoption; add it by hand`.
+- **Git root**, only when step 1 found the directory untracked or captured by an ancestor repo. Only the user knows
+  whether an ancestor is intended, so surface the resolved root rather than assuming. Captured by an ancestor —
+  [[new-project]] step 6's question with its options (a) and (b); (c) is adoption's own option, replacing
+  new-project's *leave as-is*, because adoption cannot write into a repo whose root is somewhere else:
+
+  > **git already tracks this via `<ancestor>` — is that the intended repo root?** · **(a)** give the project its own
+  > repo (`git init <project-dir>` — becomes nested inside the ancestor) · **(b)** the ancestor is an accidental repo
+  > over a folder of sibling checkouts → offer to verify it's empty (`rev-list --all --count` = 0, no `remote -v`, no
+  > `ls-files`) and remove its stray `.git` so each project tracks itself · **(c)** stop here; run `/adopt-project`
+  > from `<ancestor>`
+
+  (a) is carried out before step 3; (b) too, but only after its own confirmation, as [[new-project]] words it.
+  (c) → nothing is written, and the report prints the survey and `stopped — adopt from <ancestor>`.
+
+  Untracked, no ancestor:
+
+  > **Track this project with git?** · **Yes** · **No**
+
+  **Yes** → `git init` before step 3. **No** → the run goes on without git: no landing commit and no adoption commit
+  offer, while `/tasks init` and the other fills work on a non-git project as they are; reported `git: declined — not
+  tracked`.
+
+  **No answer to either question, or nobody to ask:** step 3 does not run and nothing is written, reported
+  `step 3 not run — <git init offered, unanswered | ancestor repo <ancestor> unconfirmed>` (§ *Scoped runs*, *a run
+  that stops after the round*).
+
+**A question or letter that depends on another answer in the same round is put conditionally** (`If you answered Yes
+to <n>:`). That covers the workspace question, the licence letters, a `Dockerfile` or `.env.example` letter whose
+`unknown` row the round may settle Yes, and the `!.env.example` negation with it. A settled Yes offers the artifact,
+never creates it unasked; an `.env.example` holds the variable names the code reads, with blank values. The workspace
+question is needed when integration is asked too, because [[tasks]] `init` skips workspace under `single-branch`:
+prefix it `If you chose pr-per-task:`. Use its answer only when integration ends up `pr-per-task`, answered now or already
 declared. Otherwise write nothing for it, and report `workspace undeclared — tasks work in place (not asked:
 single-branch)`, or `(integration unanswered)`. **That is the one line for the fact**: it is [[tasks]] `init`'s own
 wording, so the report prints it once, never beside a second wording of the same skip.
@@ -286,10 +354,11 @@ wording, so the report prints it once, never beside a second wording of the same
 
   No answer, or nobody to ask: commit nothing, and end the report with `adoption commit: offered,
   unanswered — nothing committed`.
-- **A question a delegated verb puts itself is asked at that delegation**, after this round. Today these
-  are [[specs]] `init`'s blessing and [[populate-tests]] `adopt`'s § Testing question. They cannot exist
-  before the verb has run, and each carries its own no-answer outcome (the map written `unverified`;
-  nothing added to the guide), which the run takes when nobody answers. This is the one exception to
+- **A question a delegated verb puts itself is asked at that delegation**, after this round. That is
+  every question the delegated verb's own file puts, in its wording, taking its own no-answer outcome when
+  nobody answers (for example [[specs]] `init`'s blessing, whose outcome is the map written `unverified`).
+  Such a question cannot exist before the verb has run. A question this round put and got no answer to is
+  not put again at the delegation; the verb takes its own no-answer path. This is the one exception to
   the round, and it is narrow: a **declaration** an owner needs is still passed from here (above), never
   left for its verb to ask. An offer that turns up only inside a delegation is not asked late either. Report it
   under *left alone* as `offered, not asked — found after the round`. **Foresee what you can:** when step 1 knows the
@@ -307,7 +376,8 @@ its **"already present?"** column in the same file.
 
 The rules that bind the whole step:
 
-- **Never overwrite a file the repo already owns.** Report the conflict; let the user resolve it.
+- **Never overwrite a file the repo already owns.** Report it under *left alone* as `conflict — <file> exists; not
+  written`; resolving it is the user's, outside this run. No question is put.
 - **Hand `/specs init` the paths this run created**, all of them untracked (a tracked file this run changed is
   already in its scan), so its scan covers the repo the adoption
   commit will make. [LAYER.md](../new-project/LAYER.md) § *Ordering* puts it after the other fills so the list is complete.
@@ -324,7 +394,7 @@ The rules that bind the whole step:
   you added** for `{{`, never the rest of the guide, whose own `{{` is the repo's content: a hit is a
   defect, fixed before the report. An adopted repo already has code, so a token
   left raw here had a real source and nobody read it.
-- **Never reconstruct `docs/BRIEF.md`** from an existing README. Stamp the adoption instead (see [LAYER.md](../new-project/LAYER.md) § The adopted-repo brief).
+- **Never reconstruct `docs/BRIEF.md`** from an existing README. Stamp the adoption instead (created, or offered when the brief exists; see [LAYER.md](../new-project/LAYER.md) § The adopted-repo brief).
 - **An `unknown` row is not filled — ask instead**, the fill its row in [LAYER.md](../new-project/LAYER.md)'s state
   table suppresses. The survey never established that artifact was
   absent, so writing it is a guess aimed at the user's own files: the false-missing defect with one
@@ -347,7 +417,10 @@ The rules that bind the whole step:
     absurd, and the honest output is "present, and `<verb>` could not tell me whether it is
     current".
 - **A `present, uncommitted` row is landed, not rewritten.** What is missing is the commit, not the
-  content. Offer it in the adoption commit and report it. Rewriting it discards an earlier pass's work
+  content. The offer is its letter in step 2's fill item, and a yes consents to committing exactly the paths that
+  letter names. Land them as their own commit, on the checked-out branch (the one the adoption commit goes to), at the start of this step, before any fill, delegation or 3c re-run,
+  with the message `adopt-project: land <n> paths an earlier pass left uncommitted`. Unanswered → land nothing, and
+  report the paths `offered, unanswered`. Landed paths are tracked, so `/specs init`'s scan sees them. Rewriting it discards an earlier pass's work
   to produce, at best, the same bytes.
   - **One itemised offer — the paths listed, a subset acceptable — and say you cannot tell whose work it is.** The probe
     answers *is all of this in history?* and nothing more — an earlier pass's leftovers, the user's work
@@ -377,12 +450,15 @@ tasks, or they evaporate* governs these, and it governs them **whatever the user
 fixing**.
 
 **Filing is not the same decision as fixing.** Offer the fix; the user decides that. The task is not
-theirs to decline.
+theirs to decline. Put this question:
+
+> **<defect, path>. Shall I fix it now? The task is filed either way.** · **fix it now** · **not now**
 
 | The user says | What the run produces |
 |---|---|
 | *fix it now* | the fix **and** the task — the task recording what was wrong, what changed, and how the fix was verified |
 | *not now* / *never* | the task, and that is the whole outcome; a defect nobody plans to fix still costs the next reader a rediscovery |
+| *no answer* / *nobody to ask* | the task only, reported `fix offered, unanswered` |
 
 There is no third outcome. **"Fixed, mentioned in the report, untracked" is the failure this section
 exists to stop** — measured: an adoption run found two real defects in a consumer repo, fixed both,
@@ -471,7 +547,13 @@ disk, and branch:
 |---|---|
 | a pure no-op, including a re-render that differs from the file on disk **only in its `_Generated …_` timestamp line** (this governs 3c's own re-runs; an owner verb chained in step 3 regenerates by its own rules, as `/tasks init` rewrites its dashboard every run, and that write is reported under *regenerated* as the verb's) | **write nothing, and say nothing.** A re-run that finds nothing to do writes nothing of its own — that invariant outranks the tidiness of mentioning it. A landing or an amendment whose re-run turns out to be a no-op is this row too |
 | only added or updated **derivable** rows | regenerate, and report it under `regenerated` |
-| content the verb **cannot reproduce** would be removed | **stop.** Report what would be lost and where it belongs; offer, never assume |
+| content the verb **cannot reproduce** would be removed | **stop.** Report what would be lost and where it belongs; offer, never assume, with the question below |
+
+> **Re-running `<verb>` would remove from `<file>` content it cannot reproduce: <lines>. It belongs in <place>. Move
+> it there, then regenerate?** · **move, then regenerate** · **leave `<file>` as it is**
+
+**No answer, or nobody to ask:** write nothing to either file, and report under *regenerated*: `<file> — not
+regenerated: would lose <n> lines <verb> cannot reproduce; offered, unanswered`.
 
 That last row is not a new rule — it is step 3's *"never overwrite a file the repo already owns"* applied
 to a file whose shape a verb happens to own. **The repo still owns the content**, and a consumer's
@@ -540,7 +622,7 @@ Then the next step: `/feature new` for stakeholder-facing work, `/tasks new` for
 --all` when this run wrote a spec map (its first harvest, which `/specs init` hands back rather than asking). **When `tasks/` does
 not exist when the run ends**, there is nothing for either to write into, so name the adoption instead:
 `/adopt-project` to fill the layer, beginning with `tasks/`. That happens when a scoped run found it missing, or
-when the user declined its fill. A run that found `tasks/` present prints the line above, scoped or not.
+when step 3 did not run. A run that found `tasks/` present prints the line above, scoped or not.
 
 The report is the deliverable as much as the files are. An adoption whose output is "done!" leaves
 the user unable to tell what was touched in their own repo.
@@ -549,7 +631,7 @@ the user unable to tell what was touched in their own repo.
 
 - **No `Co-Authored-By:` trailers** in any commit it might create.
 - PowerShell-compatible commands.
-- Offer the adoption commit; never commit unasked.
+- Offer the adoption commit; never commit unasked, except the landing commit step 2's letter consented to.
 - **Git policy is read, not inferred.** Whether to cut a branch, and whether to merge, comes from
   `tasks/.config.yml`'s `integration:` field. Absent with no declination marker → **ask, and backfill it** as part of the
   adoption; an absent declaration is the thing this skill reconciles. Never infer the policy from
@@ -557,8 +639,6 @@ the user unable to tell what was touched in their own repo.
   is why [[tasks]] forbids the inference outright. And **never delete a branch on inference**:
   cleanup is its own ask, however tidy the log looks. (Adoption-side only — `new-project` has no
   history to misread.)
-- Ask before `git init` on an untracked repo, and surface the resolved root when an **ancestor**
-  repo already tracks the directory — only the user knows whether that ancestor is intended.
 
 ## Related skills
 

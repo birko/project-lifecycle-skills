@@ -3,11 +3,12 @@ id: TASK-395
 parent: STORY-030
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
 assignee: agent
+picked-by: fix-next
 created: 2026-11-15
 depends-on: []
 blocks: []
@@ -106,20 +107,108 @@ An unanswered round on a guide with no `## Conventions` therefore ends in either
 
 ## Acceptance criteria
 
-- [ ] Each point in the report is either fixed in the file that owns it, or recorded here as not a defect with the
-      reason (a point is not a defect when the text already settles it and the reader missed it)
-- [ ] Points that need an owner's decision are listed under an *Open decision* heading, not guessed
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] Each point in the report is either fixed in the file that owns it, or recorded here as not a defect with the
+      reason (a point is not a defect when the text already settles it and the reader missed it) — all sixteen in-scope
+      points fixed (points 2 and 3 were TASK-389/390's)
+- [x] Points that need an owner's decision are listed under an *Open decision* heading, not guessed — four were put to
+      the user and answered (D1–D4 under the plan)
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
 - Findings filed under other tasks of EPIC-011
+- Deferred to TASK-415 — `specs init`'s adopt-hand-written-specs question has no wording, found by this plan's point 4
 
 ## Human test plan
 
-- [ ] Re-run the same cold read (`%LOCALAPPDATA%/Temp/drev/adopt/brief.txt`, `skills/` at the fix). Expected: none of the
+- [x] Re-run the same cold read (`%LOCALAPPDATA%/Temp/drev/adopt/brief.txt`, `skills/` at the fix). Expected: none of the
       fixed points in its report
+      **Passed 2026-11-16**, under the two-reader rule. Runners: `cd %LOCALAPPDATA%/Temp/drev/<adopt-a | adopt-b> &&
+      claude -p --disable-slash-commands --allowedTools "Read" "Grep" "Glob" < brief.txt`, each folder a fresh copy of
+      `skills/` and the same brief; coldness check: both said no skills were loaded and no Skill tool. Neither raised any
+      of the sixteen. Nine points were raised by both, nearly all in text this task's first edit wrote (the follow-up
+      round, the git answers, the stopped-run report, the test convention's order, the brief's re-run case, the licence
+      states, conditional letters, "declined its fill"); with the close review's warnings they were fixed in a second
+      edit. **That second edit was not re-read.** One-reader points stay in the reports (`report-2r-a.md`,
+      `report-2r-b.md` under `drev/adopt`), unfiled.
 
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-395` — leave empty until then._
+Drafted by the Plan subagent, 2026-11-16 (`/tasks plan --no-grill`, from `/fix-next` step 3b). Every in-scope point
+holds at HEAD (the report postdates TASK-379; only TASK-390's LAYER § Delegation change followed it, which is points 2–3).
+Files: S = `skills/adopt-project/SKILL.md`, I = `skills/adopt-project/INFER.md`, L = `skills/new-project/LAYER.md`.
+
+- **1** — the landing offer is a letter in step 2's fill item; landing per **D1**. Sibling: S Conventions' "never commit unasked".
+- **4** — step 2's delegated-question bullet points at each verb's own questions instead of listing two; the task-mode item
+  carries hybrid's repo / project-key follow-up and passes `repo=` / `project=`; a round question left unanswered is not
+  re-asked by the delegation. Sibling to spawn: specs `init`'s adopt-hand-written-specs question has no wording.
+- **5, 8** — L's token table gains the guide's preamble and Conventions tokens, each with an adopter source and a
+  no-source outcome (an empty subsection keeps its heading); "remove its section" becomes "write the row's no-source
+  outcome"; I § *When nothing can be inferred* points at it.
+- **6, 14** — per **D2**.
+- **7** — L's guide row: absent → created whole from the seed in the file step 2 chose.
+- **9** — a scoped run does step 2's reading without its round.
+- **10** — `present, owner not asked` = a row whose cell **delegates** to a verb this run did not invoke.
+- **11** — the verdict counts outdated, undeclared and uncommitted rows too (**D4**).
+- **12** — the task-mode question only when `tasks/.config.yml` is absent; a named member absent ⇒ the row is `missing`.
+- **13** — a present brief with neither stamp nor verbatim ask: `## Origin` (and `## Amendments`) offered as letters.
+- **15, 16a** — git root questions per **D3**, reusing new-project's wording; the same no-answer clause in new-project.
+- **16c, 16d, 17, 18** — each question gets its wording and answer-less outcome (the unclear section match; the
+  `.env.example` / `Dockerfile` unknowns; 3b's fix offer; 3c's content-loss stop; INFER's thin-subsection offer); step 3's
+  never-overwrite conflict becomes report-only.
+
+### Decisions (put to the user and answered, 2026-11-16)
+
+- **D1** — a separate landing commit at the start of step 3, consented to by step 2's fill letter.
+- **D2** — a licence answer is recorded as a README `## License` line through a fill letter, **and** for MIT or
+  Apache-2.0 adoption also offers to write the `LICENSE` file (a letter of its own, naming the holder and year it would
+  write); unanswered → neither is written.
+- **D3** — no answer to `git init` or to an ancestor root → write nothing and finish as a scoped run; an intended
+  ancestor is adopted from there. new-project's identical questions get the same no-answer clause.
+- **D4** — outdated, undeclared and uncommitted rows make the verdict `not complete`.
+
+### Open decision (as first drafted)
+
+- **D1** — can an adoption make a separate landing commit at the start of step 3 (recommended), or only stage, or defer?
+- **D2** — where a licence answer is recorded: a README `## License` line through a fill letter (recommended), the guide,
+  a manifest, or nowhere; and whether adoption may write `LICENSE` (recommended: no, still out of scope).
+- **D3** — the answer-less path for `git init` and an ancestor repo: write nothing and finish as a scoped run, pointing
+  at adopting the ancestor when it is intended (recommended), or a `root=` arg through `/tasks init` and `/specs init`.
+- **D4** — outdated, undeclared and uncommitted rows make the verdict `not complete` (recommended: yes).
+
+## Outcome
+
+`adopt-project` settles sixteen older points, four of them by the user's decision. An earlier pass's uncommitted files
+are landed as their own commit at the start of filling, on a yes in the round (D1). A licence answer is recorded as a
+README line, and for MIT or Apache-2.0 the `LICENSE` file is offered too, so the question is not asked every run (D2).
+An unanswered `git init` or ancestor question writes nothing; every git answer now has an outcome (D3). The verdict
+counts outdated, undeclared and uncommitted rows (D4). A missing agent guide is created whole, every token of the seed
+has an adopter source and a no-source outcome, and an empty Conventions subsection keeps its heading. The round stays
+one round of at most five, reporting the overflow for next run; a delegated verb puts its own questions; hybrid's
+repo or project key is asked and passed. Every remaining question (an unclear section match, the env and Docker
+unknowns, 3b's fix offer, 3c's content-loss stop) has its words and an answer-less path; a never-overwrite conflict is
+report-only. The brief has a case for each state, and `present, owner not asked` means a delegating cell.
+
+- **Step-6 split:** 0/0 — no automated test reads prose, so the lint is a contract pin, not evidence. The evidence is
+  the two-reader cold read: neither reader raised any of the sixteen.
+- **Judgement calls:** the four decisions were the user's. The thin-subsection offer was dropped rather than kept as
+  a second question, because it opened a second round; its proposals join the one round. A No to tracking with git
+  continues as a non-git project rather than stopping, as new-project does. Implemented by a general-purpose agent
+  from the Plan subagent's plan, in two edits, and reviewed here.
+- **Siblings fixed:** new-project's identical git questions get the same no-answer clause (layer parity).
+- **Close review:** no blocker. Its warnings (the licence letter restated in LAYER, the test convention rendered before
+  the runner, the scoped-run verdict, the stopped-run report, the one-round conflict, other open licences, the brief's
+  stamped case, INFER's overstatement) were fixed in the second edit, with the readers' shared points.
+- **Flagged, not fixed:** TASK-415 (`specs init`'s unworded question). The second edit was not re-read.
+
+## Progress log
+
+- step 2 — picked by the user's direction (move on from the `close` and `regen` chains: "continue" after TASK-404's report named TASK-395 next); by the keys TASK-413 and TASK-414 rank higher (key 2: `close` and `regen` run more often than `adopt-project`, which runs once per repo and on upgrades). Above TASK-396 by id (key 8; keys 1–7 tie: same skill family, same theme, P2). TASK-405 is out of the pool (a decision); TASK-124 is verification debt, blocked by its owner
+- step 3 — verified: held. All sixteen in-scope points hold at HEAD (checked by the Plan subagent against the current text; none overtaken by TASK-379/382/383/390)
+- step 3b — planned: /tasks plan --no-grill (three files and a sibling, sixteen points); four decisions put to the user (D1–D4)
+- step 3b — decisions answered by the user: D1 own landing commit first; D2 README line plus a LICENSE offer for MIT/Apache; D3 write nothing, scoped run; D4 count them
+- step 4 — layer: local (this repo's own skill prose)
+- step 5 — fix in skills/adopt-project/SKILL.md (scoped runs, the verdict, step 2's setup items, fill list, delegated questions and args, step 3's landing, conflict and brief bullets, 3b, 3c, Conventions), skills/adopt-project/INFER.md (the thin-subsection offer; empty Conventions), skills/new-project/LAYER.md (the guide row, the LICENSE, .env.example and Dockerfile rows, the state table and owner-not-asked, the companion table, section matching, the token table, the brief, § Rule), skills/new-project/SKILL.md (the git questions' no-answer clause, layer parity); implemented by a general-purpose agent from the plan and reviewed here; no automated test reads prose, so the check is the two-reader cold read; lint OK (20 skills)
+- step 7 — respecced project-baseline (the landing commit; the brief's third case; git-root no-answer and the landing exception to never-commit-unasked; the task-mode trigger, hybrid follow-ups, repo=/project= and no re-ask; the licence record; the verdict's six counts)
+- step 6 — reverted fix: 0/0 failed (no automated test reads prose); fix-dependent = none; contract pins = skills-lint (passes with and without the fix). Evidence instead: the two-reader cold read raised none of the sixteen (record under Human test plan); its shared points, all in this task's new text, were fixed in a second edit with the close review's warnings
+- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log

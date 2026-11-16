@@ -128,18 +128,19 @@ subsection, not the round.**
   evidence that covered them and any dropped subsection with its reason, and write nothing. A guide denser than the layer asks for is a *finished* guide.
 - **Some covered → run a round scoped to the rest.** One uncovered subsection is a one-subsection round, whether it is one of five or one of four —
   and it is worth more than a five-subsection one, because the user actually reads it.
-- **Covered means *answered*, not exhausted — and a thinly answered subsection is offered, not run.**
+- **Covered means *answered*, not exhausted — and a thinly answered subsection gets proposals in the one round.**
   Thin is a judgement, not a count: a subsection is thin when the code shows conventions in it that the
-  guide's answer does not reach. Name those conventions as the evidence every time, and **offer** that
-  single-subsection round rather than launching it. **When unsure whether it is thin or covered, offer**:
-  the offer is the stated default for the borderline case, so two runs that disagree on the word still put
-  the same question. **Deliberately not a rule count**: a count rewards padding and penalises one rule that
+  guide's answer does not reach. Name those conventions as the evidence every time, and put a proposal for each
+  straight into [SKILL.md](SKILL.md) step 2's one round, as an ordinary proposal with its evidence and your
+  recommended answer — never as an offer that opens a second round. **When unsure whether it is thin or covered,
+  propose**: that is the stated default for the borderline case, so two runs that disagree on the word still put
+  the same items. **Deliberately not a rule count**: a count rewards padding and penalises one rule that
   settles a subsection, and three vague rules can still be thin. (Measured, borderline: Birko.Framework's
   `### Naming` carries three real rules — the `*All` suffix, the `Birko.{Project}` scheme, the GUID format —
-  and two 2026-09-01 drills split on calling it covered; under the default it is offered. Measured on WorkoutTracker:
+  and two 2026-09-01 drills split on calling it covered; under the default it gets proposals. Measured on WorkoutTracker:
   testing, structure, framework and UI are answered by a dozen rules each; naming is answered by one
-  file-naming rule, `one <Entity>Endpoints.cs per resource`. Skipping silently hides a real gap;
-  proposing unasked contradicts *propose, never assert*.)
+  file-naming rule, `one <Entity>Endpoints.cs per resource`. Skipping silently hides a real gap; each proposal is
+  still confirmed before it is written, per *propose, never assert*.)
 - **Never propose a rule beside an existing rule to strengthen it.** That is how a rulebook acquires
   two answers to one question, and the next task gets to pick.
 
@@ -168,5 +169,6 @@ then either migrated into the fill or was guessed from `git log` after the pass.
 A repo too small, too new, or too inconsistent to read rules from is a legitimate outcome. Say so,
 leave the subsections empty, and record that they are empty **pending a real decision**, in step 4's report on the
 inference round's line, never in the guide: writing it there would amend the guide unasked — do not
-invent rules the project never agreed to. An empty subsection is honest; a fabricated one is a
+invent rules the project never agreed to. An added `## Conventions` keeps its headings; only each token's own bullet is deleted
+([LAYER.md](../new-project/LAYER.md) § *Filling a seed section's tokens*). An empty subsection is honest; a fabricated one is a
 trap that `verify-conventions` will enforce against every future change.
