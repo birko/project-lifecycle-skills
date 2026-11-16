@@ -134,8 +134,10 @@ only what the code contradicts. The diff must mean "behavior changed", not
 
 ## Shape detection — where `docs/specs/` lives
 
-Identical to the [[tasks]] skill's project-root walk (`tasks/.config.yml` marker → solution
-file → `.git`). Polyrepo note: when a repo family has an aggregator (see the [[tasks]]
+The [[tasks]] skill's project-root walk (`tasks/.config.yml` marker → solution
+file → `.git`), **the walk only**: never its ambiguous branch's question, and never a `tasks/.config.yml` write — this
+skill owns `docs/specs/`, not `tasks/`. When nothing is found, use the current directory, and report the root as
+inferred. Polyrepo note: when a repo family has an aggregator (see the [[tasks]]
 skill's shape-detection override), each sub-repo carries its **own** `docs/specs/` next
 to its CLAUDE.md; cross-cutting specs (contracts spanning projects) live at the
 aggregator. A cross-cutting story regens per affected project (driven by its epic's
@@ -191,7 +193,7 @@ primitive.
 
 ## Related skills
 
-- [[tasks]] — `close` on a STORY offers a scoped `/specs regen <areas> --story STORY-NNN`; the bare-`/tasks` snapshot shows the `specs: N stale` slice via [[roadmap]].
+- [[tasks]] — `close` on a STORY offers a scoped `/specs regen --story STORY-NNN`; the bare-`/tasks` snapshot shows the `specs: N stale` slice via [[roadmap]].
 - [[feature]] — record of intent; `review` Gate A checks each approved decision landed in a spec (`shaped-by:`). A decision with no spec landing = incomplete feature — **but only once `shaped-by-derived:` is true**; against a never-derived spec the gate has no answer, not a negative one.
 - [[roadmap]] — owns spec-drift divergence rules (DV7/DV8) in its Cross-tree pass; calls this skill's `verify` staleness logic. One engine, many renderers.
 - [[new-project]] — seeds `docs/specs/.map.yml` at project birth (stack scaffolding skills that chain through it inherit the seed).

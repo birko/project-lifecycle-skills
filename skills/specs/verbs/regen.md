@@ -6,6 +6,11 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
 - `<area> [<area> ...]` — regen the named area(s) from `.map.yml`.
 - `--all` — every area in the map (fan out; see step 3).
+- **Named areas together with `--story` (or `--feature`)** — regenerate the named areas only. The story still resolves
+  its tasks, for step 5a's `shaped-by` and for the report, but adds no area and asks no question: a task whose files
+  reach no named area is reported `outside the named areas: <task ids>`, and one with no resolvable reference is
+  reported `unresolved for <STORY-NNN | FEATURE-NNN>: <task ids> — no resolvable commit or PR`. Naming areas is the narrower request, so it
+  wins. (`close` step 11 offers `--story` alone.)
 - `--story STORY-NNN` — resolve areas from the story's merged work (the [[tasks]] `close` hook passes this): read the story's tasks and resolve each one's changed files exactly as step 5a does, its state gate and reachability check included, so a `todo` or `cancelled` task leading a commit subject is a missing reference — its `pr:` when it holds a reference, otherwise the reachable commits whose subject leads with its id (on a `single-branch` project that is every task) — then match them against `.map.yml` globs. A task whose files match no area's globs regenerates nothing: report `no mapped area: <task id> — <its files>`. **Missing references** (a task neither path resolves, or one that resolves to no files) → regenerate the areas the other tasks did resolve, and ask about the rest:
   > **<STORY-NNN | FEATURE-NNN>'s tasks <TASK-NNN, …> name no commit or PR I can resolve, so I can't tell which spec areas they changed. Which areas should I regenerate for them? Mapped areas: <area, …>. Answer with area names, or "none".**
 
@@ -26,11 +31,17 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      HEAD at write time, which under `--all` can come after other areas' reviews.
    - Read the **existing spec first** (if any), then the sources.
    - Rewrite the spec per [templates/spec.md](../templates/spec.md): Purpose → `### Requirement:` blocks ("The system SHALL …") → `#### Scenario:` Given/When/Then blocks. Ground every requirement in the code as it **is** — including behavior that looks like a bug (spec it as-is, flag it in step 4).
-   - **Stable-wording rule:** change only what the code contradicts; keep untouched requirements verbatim so the diff means "behavior changed", not "rephrased". First-ever harvest of an area has nothing to pair, so step 4's review is the whole new spec: every requirement is **added**, so the long-requirement flag measures each one; none is classified or asked
+   - **Stable-wording rule:** change only what the code contradicts; keep untouched requirements verbatim so the diff means "behavior changed", not "rephrased". **Purpose too**: keep its wording unless the code contradicts it, or an area reworded every run is never *unchanged* (step 4). First-ever harvest of an area has nothing to pair (an existing spec whose frontmatter does not parse, [verify](verify.md)'s *never generated*, counts as one: there is nothing trustworthy to pair it with; step 5a's existing `shaped-by` list is read from what of it
+   still parses, and step 7 reports `shaped-by not recovered: <area>` when none does), so step 4's review is the whole new spec: every requirement is **added**, so the long-requirement flag measures each one; none is classified or asked
    about, since there was no earlier behaviour for it to change; suspected bugs are raised as step 4 says; and the spec is written only once accepted, as any other area is.
 
 3. **`--all` fan-out:** harvest areas in parallel via the Workflow tool (one agent per area, each returning the new spec body, its resolved file list and recorded HEADs, and its suspected
-   bugs — or *too large* / *map stale* (*Edge cases*) in place of a body) where the runtime lets this run use it, by the runtime's own rule; otherwise harvest them one after another in this session, which changes the speed and nothing else. Then run the diff reviews **serially** — review is a human conversation, not a fan-out.
+   bugs — or *too large* / *map stale* (*Edge cases*) in place of a body) where the runtime lets this run use it, by the runtime's own rule; otherwise harvest them one after another in this session, which changes the speed and nothing else.
+   **Whether this counts as the opt-in a runtime asks for is the runtime's call**, never this file's: Claude Code's
+   Workflow tool counts a skill the user invoked whose instructions say to fan out, so a user's `/specs regen --all`
+   qualifies there. A caller that chains `regen` itself (`close`, [[fix-next]]) is not the user invoking it: harvest those
+   areas serially unless the user asked for the fan-out. Where the runtime caps agents per fan-out, run the areas in batches
+   within the cap. Then run the diff reviews **serially** — review is a human conversation, not a fan-out.
    - **Write each area as soon as its review is accepted.** Carry an accepted area through steps 5a–5d (derive,
      stamp, write) before the next review starts, so an interrupted run keeps every area already accepted; a run that wrote
      nothing until the last review loses them all (FEATURE-004 D5, after OpenSpec v1.14.1).
@@ -89,7 +100,8 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      **removed** entry does (on a first-ever harvest nothing is classified, step 2): a line the code does not contradict was restored verbatim by step 2's stable-wording rule
      before review, never shown and exempted. A rename whose statement and scenarios are otherwise unchanged changes
      none: it is listed, and not classified.
-     - **Matches an approved decision** — when `--story`/`--feature` context resolves to features, check the diff against their `decisions.md` `approved`/`changed` rows. Match → clean.
+     - **Matches an approved decision** — when `--story`/`--feature` context resolves to features, check the diff against their `docs/features/FEATURE-NNN/decisions.md` `approved`/`changed` rows (the [[feature]]
+     skill's ledger). Match → clean.
      - **Intended anyway** — user confirms it's expected (e.g. covered by task acceptance criteria). Ask, once per change:
        > **This spec change has no approved decision behind it: <the change, one line>. Was it intended? Answer yes (and why, for example the task whose criteria cover it) or no.**
 
@@ -169,7 +181,12 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
    **Do not narrow the inferred-evidence gate to `done` alone.** Measured on a real project, `done`-only drops **27 of 96** attributions that are subject-authored and already in the tree — tasks parked at `review` (merged, manual sign-off open) and `blocked` (merge deferred) — while removing no false positive that the subject rule below had not already removed. Measured the other way: **10** attributions come from `todo`/`cancelled` tasks that nonetheless lead a commit subject. That is a self-contradicting trail, not evidence — count it unresolved and say so in step 7, rather than silently believing one side over the other.
 
-   Then resolve its changed files in this order:
+   Then resolve its changed files in this order. **Which form `pr:` holds:** a value of seven or more hex characters that
+   `git rev-parse --verify --quiet <value>^{commit}` resolves is a commit SHA (`close` writes SHAs with
+   `git rev-parse --short=7`, never fewer than seven characters); any other all-digit value is a PR number. (A PR number
+   of seven or more digits that also resolves as a commit prefix is read as a commit; that needs a million PRs, and is
+   accepted.) A value that is
+   neither is a missing reference.
    - **`pr:` holds a PR number** (hybrid GitHub projects — `close` writes either form) → `gh pr diff <n> --name-only`. Never hand a PR number to `git show`: it resolves to nothing and the task silently contributes no evidence. This step owns the resolution; `--story` at the top of this file uses it.
    - **`pr:` holds a commit SHA** → `git show -m --first-parent --name-only --format= <sha>`. **The `-m --first-parent` is required, not cosmetic:** under the PR-per-task default a task lands as a `--no-ff` merge, and plain `git show --name-only` on a merge commit prints **zero** files (verified on a real merge: `0` vs `7` files). Without it, exactly the tasks that followed the documented merge flow contribute nothing.
    - **`pr:` is null** → fall back to commit messages, but read **only the subject line**: `git log --format='%H%x1f%s' --grep '\bTASK-NNN\b'` — the `--grep` is a cheap prefilter over the whole message, and the `\b` boundaries stay, because without them `TASK-11` also matches `TASK-110`…`TASK-119` (measured: 22 false-positive commits vs 0 bounded). Then keep a commit **only when the first task id in its subject is this task's**, and run the same `git show` form on what survives.
@@ -252,7 +269,7 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    Report the count in step 7 even when it is zero (without git, *not checked*, above) — a check whose output is invisible when it passes is
    indistinguishable from one that never ran.
 
-7. **Confirm:** per area — regenerated / restamped, no requirement changed / rejected / already current (step 3's skip) / not written (step 4's unattended accept) / map stale (sources resolve to zero files) / too large (split suggested), the last two from *Edge cases*; findings raised, each with its outcome (step 4); each task whose state contradicts a `pr:` that landed (step 5a); under `--story`/`--feature`, the `unresolved for` and `no mapped area` lines; each task counted unresolved because its PR
+7. **Confirm:** per area — regenerated / restamped, no requirement changed / rejected / already current (step 3's skip) / not written (step 4's unattended accept) / map stale (sources resolve to zero files) / too large (with the files and lines measured, split suggested), the last two from *Edge cases*; findings raised, each with its outcome (step 4); each task whose state contradicts a `pr:` that landed (step 5a); under `--story`/`--feature`, the `unresolved for`, `no mapped area` and `outside the named areas` lines; each task counted unresolved because its PR
    could not be read, and why (step 5a); each external repo whose HEAD could not be read (step 5c); a dirty working tree
    (*Edge cases*); unmapped count, or *not checked* without git; and the two provenance numbers from step 5b (`shaped-by-derived`, `shaped-by-unresolved`) plus how many tasks the state gate rejected while a commit led its subject with their id — that last count is a trail contradiction someone should fix at the source, and it is invisible unless this step prints it. Suggest committing the spec changes with the related work (don't auto-commit).
 
@@ -260,4 +277,6 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
 - **Area's sources resolve to zero files** — the map is stale (code moved/renamed); report it and suggest the map fix instead of writing an empty spec.
 - **Dirty working tree** — harvest reads the tree as it is, so `generated-at` names HEAD while the spec was written from content that HEAD does not contain. Note it in the confirmation. This is the normal case, not an unusual one: you regen after editing, and step 7 has you commit the spec with that work. **The staleness math does not fix itself once the work is committed** — [verify](verify.md) compensates by anchoring on the later of `generated-at` and the spec's own last commit. That is where the ordering hazard is handled; do not "fix" it by re-stamping here (step 5d's note says why).
-- **Huge area** (sources this run cannot read whole in one pass, so a harvest would have to summarise them; the test is the run's own, as the Workflow tool's is in step 3, not a number) — that's a map-granularity smell; suggest splitting the area rather than spec-ing a summary of a summary. Write no spec for it, report it as step 7's *too large*, and carry on with the other areas.
+- **Huge area** (sources this run cannot read whole in one pass, so a harvest would have to summarise them; the test is the run's own, as the Workflow tool's is in step 3, not a number: runtimes differ in what one pass holds, so
+  two runs can rightly disagree, and the report says what was measured — `too large: <area> — <files> files, <lines> lines`)
+  — that's a map-granularity smell; suggest splitting the area rather than spec-ing a summary of a summary. Write no spec for it, report it as step 7's *too large*, and carry on with the other areas.

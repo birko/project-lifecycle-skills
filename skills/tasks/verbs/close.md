@@ -616,7 +616,7 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
          - **Rejected: a follow-up commit that records the SHA.** It terminates, and it was how this was worked around by hand. Rejected on two costs: it doubles the commit count on every close, and — worse — the follow-up names the task in its own subject, so `regen` attributes it too and `shaped-by`'s file list gains the task file for a commit containing nothing but one frontmatter line.
        - Commit to the current branch, which step 4b has settled is the one this table's row names. The **merge** itself is a separate hard step (step 8, executing the 5c decision) — don't fold it into the commit. A non-git or local-only project skips step 8 and just records the reference.
      - **Reference an existing commit / PR instead** (the *single-branch* shape only — on a task branch step 8
-       writes `pr:`, and an earlier one would be overwritten) → prompt for a PR number or commit SHA, write it to
+       writes `pr:`, and an earlier one would be overwritten) → prompt for a PR number or commit SHA (at least seven characters, so it is never read as a PR number), write it to
        `pr:`, then commit exactly as *Commit the progress now* does (the message, the staging, the file list): this
        is the one case where `pr:` is staged here, because the reference already exists.
      - **Skip** → leave `pr:` null and commit nothing. An empty reply is **Skip** where the table offers it; where it is
@@ -653,7 +653,7 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
 
    **Local merge.** Check out the default branch, then `git merge --no-ff --no-commit task/TASK-NNN` (`--no-ff`
    keeps the branch identity in history; a project whose log shows another strategy uses that). While the merge is
-   pending, write the work commit's short SHA into the task file's `pr:` — `git rev-parse --short task/TASK-NNN`, the
+   pending, write the work commit's short SHA into the task file's `pr:` — `git rev-parse --short=7 task/TASK-NNN`, the
    branch's tip, since nothing is committed on the branch after step 7 on this shape, so a resume in a new session
    reads the same commit — stage it, and `git commit --no-edit`, so
    the backfill rides in the merge commit. **When the branch has an open PR** (a park or a deferral opened it through
@@ -754,7 +754,7 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
         here comes after step 7 committed `done` on the task branch, so print the **merge-failed** line,
         not the failed-close one, and name the commit left there.
      3. **Merge, in the main copy**: `git merge --no-ff --no-commit task/TASK-NNN`. While that merge is
-        pending, write the `pr:` backfill (step 7's work commit, `git rev-parse --short task/TASK-NNN`: the branch's tip, as in
+        pending, write the `pr:` backfill (step 7's work commit, `git rev-parse --short=7 task/TASK-NNN`: the branch's tip, as in
         **local merge**, so a resume reads it too) into the main copy's task
         file, stage it, and `git commit --no-edit`, so the backfill still rides in the merge commit.
         The in-place trick of carrying a staged edit from the task branch cannot work here, because that
@@ -879,7 +879,8 @@ Flip a TASK to `done` — or to `verify` when its Human test plan hasn't been ru
       either kind of open child is refused by its own close (§ *Closing a STORY / EPIC* step 1), so never suggest it.
     - But default behaviour for STORY/EPIC is to stay open — areas of concern keep gaining work.
     - **Feature rollup** — any task with `feature: FEATURE-NNN` that changed status here (`done`, parked at `verify`, *or* blocked on a deferred merge) → chain `/feature status FEATURE-NNN` (single-feature mode) so `status.md` and the index row reflect the new task state; the rollup must never lag a close. If it was the last open task for that feature, also suggest `/feature review FEATURE-NNN`.
-    - **Spec regen offer** (STORY close only; when the project has real code but no `docs/specs/.map.yml` **or the map's `areas:` list is empty** — the [[new-project]] scaffold seeds exactly such an empty anchor — print one line — *"no usable spec map — run `/specs init` to bootstrap the spec layer"* — instead of skipping silently): map the story's merged work to spec areas — resolve each task's changed files as [[specs]] `regen --story` does: its `pr:` (`git show -m --first-parent --name-only --format= <sha>` / `gh pr diff <n> --name-only`; on a `--no-ff` merge the bare `git show --name-only` prints no files), or, with a null `pr:`, the reachable commits whose subject leads with its id, which on a `single-branch` project is every task — and match them against the `.map.yml` globs, to name the areas in the offer. **Ask nothing here about a task with
+    - **Spec regen offer** (STORY close only; when the project has real code but no `docs/specs/.map.yml` **or the map's `areas:` list is empty** — the [[new-project]] scaffold seeds exactly such an empty anchor — print one line — *"no usable spec map — run `/specs init` to bootstrap the spec layer"* — instead of skipping silently): map the story's merged work to spec areas — resolve each task's changed files as [[specs]] `regen --story` does: its `pr:`, told apart as a SHA or a PR number by
+      `regen` step 5a's rule (`git show -m --first-parent --name-only --format= <sha>` / `gh pr diff <n> --name-only`; on a `--no-ff` merge the bare `git show --name-only` prints no files), or, with a null `pr:`, the reachable commits whose subject leads with its id, which on a `single-branch` project is every task — and match them against the `.map.yml` globs, to name the areas in the offer. **Ask nothing here about a task with
       no resolvable reference**: `regen --story` resolves the same tasks and puts that question itself, with its own
       answer-less path (it regenerates the areas the other tasks resolved and reports the rest, decided by the user,
       2026-11-15, TASK-402), so asking here would ask it twice. Name those tasks in the offer. With no task resolved and

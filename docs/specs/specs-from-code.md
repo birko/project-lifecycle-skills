@@ -1,6 +1,6 @@
 ---
 area: specs-from-code
-generated-at: a942350a450cba30041b3860d58b7cc8e407db05
+generated-at: 1e1054530f12f135421c7572541bca9c55444bfa
 generated-on: 2026-11-15
 sources:
   - skills/specs/SKILL.md
@@ -138,7 +138,7 @@ The system SHALL treat dot-prefixed paths as ordinary scan members, skipping onl
 
 ### Requirement: Init discovers a capability map
 
-The system SHALL, on `init`, find the project root by the same walk the task tracker uses, read the project's agent guide and readme first and prefer their vocabulary, survey the source structure (fanning out one explorer per top-level source folder for a large codebase), and propose areas with source globs plus an `ignore` list of build output, tests, generated code and vendored dependencies.
+The system SHALL, on `init`, find the project root by the same walk the task tracker uses — the walk only, never its question or a write to the tracker's configuration, falling back to the current directory reported as inferred — read the project's agent guide and readme first and prefer their vocabulary, survey the source structure (fanning out one explorer per top-level source folder for a large codebase), and propose areas with source globs plus an `ignore` list of build output, tests, generated code and vendored dependencies.
 
 #### Scenario: Polyrepo meta-root
 
@@ -296,7 +296,7 @@ The system SHALL accept named areas, `--all`, `--story STORY-NNN` (areas resolve
 
 ### Requirement: Harvest grounds the spec in the code as it is
 
-The system SHALL resolve an area's globs to a concrete file list over the working tree — tracked files on disk plus untracked files git does not ignore — record the HEAD it reads, read any existing spec before the sources, and write a Purpose paragraph followed by requirement blocks stated as "The system SHALL …", each with at least one Given/When/Then scenario, describing behaviour as the code actually has it including behaviour that looks like a bug. An area whose sources exceed one read pass SHALL get no spec: the run reports it as too large with a suggested split and goes on to the other areas.
+The system SHALL resolve an area's globs to a concrete file list over the working tree — tracked files on disk plus untracked files git does not ignore — record the HEAD it reads, read any existing spec before the sources, and write a Purpose paragraph followed by requirement blocks stated as "The system SHALL …", each with at least one Given/When/Then scenario, describing behaviour as the code actually has it including behaviour that looks like a bug. An area whose sources exceed one read pass SHALL get no spec: the run reports it as too large, with the files and lines it measured and a suggested split, and goes on to the other areas. A Purpose paragraph SHALL keep its wording unless the code contradicts it, as requirements do. Named areas given together with a story or feature SHALL regenerate the named areas only, the story contributing provenance and a report of its tasks outside them. A `pr:` value of seven or more hex characters that resolves to a commit SHALL be read as a commit, any other all-digit value as a PR number.
 
 #### Scenario: Apparent bug in the source
 
