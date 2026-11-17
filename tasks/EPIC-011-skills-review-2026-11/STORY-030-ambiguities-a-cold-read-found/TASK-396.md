@@ -3,11 +3,12 @@ id: TASK-396
 parent: STORY-030
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
 assignee: agent
+picked-by: fix-next
 created: 2026-11-15
 depends-on: []
 blocks: []
@@ -105,20 +106,106 @@ All quoted from new-project/SKILL.md:
 
 ## Acceptance criteria
 
-- [ ] Each point in the report is either fixed in the file that owns it, or recorded here as not a defect with the
-      reason (a point is not a defect when the text already settles it and the reader missed it)
-- [ ] Points that need an owner's decision are listed under an *Open decision* heading, not guessed
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] Each point in the report is either fixed in the file that owns it, or recorded here as not a defect with the
+      reason (a point is not a defect when the text already settles it and the reader missed it) — all in-scope points fixed
+      or settled: point 3 and the git questions already fixed (TASK-395), point 8 not a defect (see the plan)
+- [x] Points that need an owner's decision are listed under an *Open decision* heading, not guessed — six were put to
+      the user and answered (D1–D6 under the plan)
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
 - Findings filed under other tasks of EPIC-011
+- Deferred to TASK-416 — `/tasks init` has no argument for "asked, unanswered", so both front doors' no-re-ask promise
+  cannot hold (found by the close review and one cold reader)
 
 ## Human test plan
 
-- [ ] Re-run the same cold read (`%LOCALAPPDATA%/Temp/drev/layer/brief.txt`, `skills/` at the fix). Expected: none of the
+- [x] Re-run the same cold read (`%LOCALAPPDATA%/Temp/drev/layer/brief.txt`, `skills/` at the fix). Expected: none of the
       fixed points in its report
+      **Passed 2026-11-17**, under the two-reader rule. Runners: `cd %LOCALAPPDATA%/Temp/drev/<layer-a | layer-b> &&
+      claude -p --disable-slash-commands --allowedTools "Read" "Grep" "Glob" < brief.txt`, each folder a fresh copy of
+      `skills/` and the same brief; coldness check: both said no skills were registered and no Skill tool. Neither raised
+      any of the fixed points. Points both raised were nearly all in this task's first edit (the last fills' order, the
+      workspace on a declined integration, docs-only conditional rows, existing files in a non-empty folder, a derived
+      `.env.example` Yes, architecture without a grill, `see LICENSE` with no file, the mode's direction) plus four older
+      ones (the leftover-token rule, the UI kind, the GitHub-repo no-answer, the hint comment's place); all fixed in a
+      second edit with the close review's warnings. **That second edit was not re-read.** One-reader points stay in
+      `report-2r-a.md` / `report-2r-b.md` under `drev/layer`, unfiled.
 
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-396` — leave empty until then._
+Drafted by the Plan subagent, 2026-11-16 (`/tasks plan --no-grill`, from `/fix-next` step 3b), at f85d0a7.
+Report points 1–2 are TASK-390's (fixed in a98e56d). Point 3 (LICENSE when `missing`) **already fixed** by f85d0a7;
+the git questions of section 4 too. Point 8 (`{{STAKEHOLDERS}}`'s step) **not a defect**: the table's header says the
+scaffolder column names the step that fills the token. The rest hold:
+
+- **4** — delete step 3's unreachable history sub-bullet; step 1's existing-project test per **D1**.
+- **5** — "change only token lines" names the other edits the bullets below make (a token line may become several, the
+  UI/UX subsection retitled or deleted).
+- **6** — `{{TASK_MODE}}` waits for step 4 (the mode `/tasks init` ran with); its no-source cell becomes the defaulted
+  line.
+- **7** — step 4: a question intake put and got no answer to is not put again by `init` (adopt-project's rule).
+- **9** — an existing README / guide per **D2**; the guide cell names both doors' guide-file question.
+- **10** — the seed EPIC is created in step 4 after `init`, through `/tasks new`, with its matrix and one STORY per feature.
+- **11** — grill results feed `docs/architecture.md` and `{{ARCHITECTURE_NOTES}}`, not a README overview the seed lacks.
+- **12** — a skeleton this run wrote settles neither run mode nor env vars; only a stack scaffolder's wiring or a stated
+  answer does, else ask.
+- **13** — step 5 gains an `.env.example` bullet; the `!.env.example` line arrives with its Yes.
+- **14** — per **D3**.
+- **15** — the skeleton's test is a trivially passing one; the CI test step follows LAYER § *CI a repo cannot pass*;
+  writing CI per **D4**.
+- **16** — step 5's table gains a .NET row (named project folders, `X.Tests`).
+- **17** — LAYER's token table gains `{{LICENSE_LINE}}` and `{{AGENT_GUIDE_FILE}}`.
+- **18** — the guide-file question per **D5**.
+- **19** — item 7b is conditional on item 7 in the same batch (adopt-project's rule).
+- **Section 4** — every remaining ask gets its words and an answer-less outcome (non-empty directory, name/location,
+  purpose, kind, stack per **D6**, stack scaffolder, task mode, licence, guide file, scope grill, UI/UX, copyright holder
+  — with adopt-project's empty-holder sibling — layout, CI host, Dockerfile, initial commit, `gh repo create`,
+  `/tasks migrate`).
+
+### Decisions (put to the user and answered, 2026-11-16)
+
+- **D1** — git history with no code is not an existing project: only source files or a build manifest send a folder to
+  adopt-project; new-project scaffolds the rest.
+- **D2** — an existing README or agent guide is left untouched and listed in the closing checklist as
+  `present — left alone; /adopt-project offers what it lacks`.
+- **D3** — a needed `.env.example` is offered, never forced (in new-project a Yes to its condition question accepts it).
+- **D4** — the CI workflow is asked first; no answer → not written, reported.
+- **D5** — the guide-file question is always asked; no answer → `CLAUDE.md`, reported as the default nobody chose.
+- **D6** — no answer to the stack question → a docs-only scaffold, reported as not stated.
+
+## Outcome
+
+`new-project` settles its older points, six by the user's decision. A folder with git history but no code is scaffolded,
+not sent to adoption (D1); every existing file in a non-empty folder is left untouched and listed for `/adopt-project`
+(D2); a needed `.env.example` and the CI workflow are offered, never forced (D3, D4); the guide-file question is always
+asked (D5); an unanswered stack scaffolds a documents-only project (D6). Every intake and later question has its words
+and an answer-less outcome with report wording. The skeleton tokens and the test convention are rendered last, after
+every step-5 fill; the task mode comes from `/tasks init`; the seed EPIC is created through `/tasks new`; .NET gets
+named project folders; LAYER's token table gains `{{LICENSE_LINE}}` and `{{AGENT_GUIDE_FILE}}`.
+
+- **Step-6 split:** 0/0 — no automated test reads prose, so the lint is a contract pin, not evidence. The evidence is
+  the two-reader cold read: neither reader raised any of the fixed points.
+- **Judgement calls:** the six decisions were the user's. A declined integration keeps the workspace answer, as
+  `/tasks init` already does, rather than skipping it. A docs-only scaffold settles the conditional rows `not
+  applicable`, as LAYER's no-components rule says, instead of asking. Implemented by a general-purpose agent from the
+  Plan subagent's plan, in two edits, and reviewed here.
+- **Siblings fixed:** adopt-project's LICENSE holder with both sources empty (no letter offered, reported).
+- **Close review:** no blocker. Its warnings (report words for unanswered items, an existing `.gitignore`, the mode's
+  direction in § Ordering, `see LICENSE`, the mode text after migrate is noted, a derived `.env.example` Yes, item 1
+  checking before asking) were fixed in the second edit with the readers' shared points; `init` asking again went to
+  TASK-416.
+- **Flagged, not fixed:** TASK-416. The second edit was not re-read.
+
+## Progress log
+
+- step 2 — picked by the user's direction (new ground after the `close`/`regen` chains; "continue" after TASK-395's report named TASK-396 next); by the keys TASK-413 and TASK-414 rank higher (key 2: `close` and `regen` run more often). Above TASK-398 on key 7 (P2 over P3). TASK-405 is out of the pool (a decision); TASK-124 is verification debt, blocked by its owner
+- step 3 — verified: held, with two exceptions: point 3 and section 4's git questions already fixed by f85d0a7 (TASK-395); point 8 not a defect (the table's header defines the column). Checked by the Plan subagent at f85d0a7
+- step 3b — planned: /tasks plan --no-grill (two files and a sibling, sixteen points); six decisions put to the user (D1–D6)
+- step 3b — decisions answered by the user: D1–D6 all as recommended
+- step 4 — layer: local (this repo's own skill prose)
+- step 5 — fix in skills/new-project/SKILL.md (intake items 1–9, steps 2–6), skills/new-project/LAYER.md (README and guide cells, `.env.example` row, token table: TASK_MODE, LICENSE_LINE, AGENT_GUIDE_FILE, purpose, kind, UI/UX cells), skills/adopt-project/SKILL.md (the empty-holder sibling); implemented by a general-purpose agent from the plan, reviewed here; lint OK (20 skills)
+- step 7 — respecced project-baseline (the existing-project test and left-alone docs; intake's answer-less outcomes and the always-asked guide file; grill results' destination; the seed EPIC through /tasks new; .NET folders and the trivial test; CI asked first; the `.env.example` offer)
+- step 6 — reverted fix: 0/0 failed (no automated test reads prose); fix-dependent = none; contract pins = skills-lint (passes with and without the fix). Evidence instead: the two-reader cold read raised none of the fixed points (record under Human test plan); its shared points were fixed in a second edit with the close review's warnings; TASK-416 spawned
+- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log

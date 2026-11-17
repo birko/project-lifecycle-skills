@@ -296,7 +296,8 @@ Their words, so no run composes its own:
   README.md: ## License — <MIT | Apache-2.0 | Proprietary — all rights reserved | No licence granted>`; and for MIT
   or Apache-2.0 a second letter → `write LICENSE: the <MIT | Apache-2.0> text, copyright <year> <holder>`, the holder
   taken from the manifest's author field, else `git config user.name`, and shown in the letter so the user sees what
-  would be written. A letter left unanswered writes nothing, reported `licence: <answer> — stated this run, not
+  would be written. When both are empty, no `LICENSE` letter is offered, reported `LICENSE not written — no copyright
+  holder`. A letter left unanswered writes nothing, reported `licence: <answer> — stated this run, not
   recorded; asked again next run`; a proprietary or none answer whose README letter goes unanswered leaves the row
   `unknown` this run. Once the README line is written, the next survey reads the posture off it (the row's first
   evidence) and does not ask. Outcomes: proprietary or none recorded → `not applicable`; MIT or Apache-2.0 with

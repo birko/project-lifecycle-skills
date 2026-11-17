@@ -1,6 +1,6 @@
 ---
 area: project-baseline
-generated-at: 798f5860db1a59edc3b4455b26b190ff14b2af48
+generated-at: f85d0a7af0741a86522b340cffc31783cd80f317
 generated-on: 2026-11-15
 sources:
   - skills/adopt-project/INFER.md
@@ -41,7 +41,7 @@ The system SHALL define the layer's artifacts, each artifact's owning skill, and
 
 ### Requirement: The scaffolder hands an existing project to the adopter
 
-The system SHALL, when the scaffolder's target directory is non-empty, confirm before writing and merge per the inventory's "already present?" column, and SHALL stop and redirect to the adopter when the directory already holds a project (source files or git history).
+The system SHALL, when the scaffolder's target directory is non-empty, confirm before writing and merge per the inventory's "already present?" column, and SHALL stop and redirect to the adopter when the directory already holds a project (source files or a build manifest; git history alone is not one); an existing README or agent guide in a folder it scaffolds SHALL be left untouched and listed in the closing checklist for the adopter.
 
 #### Scenario: Target already holds a codebase
 
@@ -57,7 +57,7 @@ The system SHALL, when the scaffolder's target directory is non-empty, confirm b
 
 ### Requirement: Scaffold intake gathers facts and never invents them
 
-The system SHALL gather, in one or two question batches, the project name and absolute location, a one-line purpose, the kind (library / service-or-API / web app / CLI / worker / other), the tech stack, whether to chain a matching installed stack scaffolder, the task tracking mode, the integration model, the task workspace, the license, and — only when the repo is plausibly multi-tool — the agent config file choice; it SHALL never invent a purpose, writing instead that none was stated and pointing at `docs/BRIEF.md`.
+The system SHALL gather, in one or two question batches, the project name and absolute location, a one-line purpose, the kind (library / service-or-API / web app / CLI / worker / other), the tech stack, whether to chain a matching installed stack scaffolder, the task tracking mode, the integration model, the task workspace, the license, and the agent config file choice (always asked, `CLAUDE.md` reported as the default when unanswered), each question stated with its answer-less outcome — no stack answered scaffolding a documents-only project, reported as not stated; it SHALL never invent a purpose, writing instead that none was stated and pointing at `docs/BRIEF.md`.
 
 #### Scenario: User has no purpose for a scratch repo
 
@@ -89,7 +89,7 @@ The system SHALL ask the integration model (`pr-per-task` / `single-branch`) and
 
 ### Requirement: Optional scope grill for substantial projects
 
-The system SHALL offer, never force, a scope grill for non-trivial projects, fold the grill's resolved decisions into the README overview and the agent guide's constraints/architecture notes when accepted, never fold a still-open line, and name each open one in the closing checklist as an open scope question, and skip the offer silently for a throwaway library or a docs-only repo.
+The system SHALL offer, never force, a scope grill for non-trivial projects, feed the grill's resolved decisions to `docs/architecture.md` and the agent guide's architecture notes when accepted, never fold a still-open line, and name each open one in the closing checklist as an open scope question, and skip the offer silently for a throwaway library or a docs-only repo.
 
 #### Scenario: Service project
 
@@ -213,7 +213,7 @@ The system SHALL scaffold a stack-appropriate `.gitignore` that always includes 
 
 ### Requirement: A multi-feature brief is persisted as a traceable roadmap
 
-The system SHALL, when the brief lists several capabilities, write a requirement → feature matrix in the seed EPIC with no hand-typed status column, give every stated requirement a tracked home (an unmapped one being a planning bug), seed every planned requirement as a `status: idea` feature folder with planned STORY stubs, and give soft/qualitative requirements their own tracked feature.
+The system SHALL, when the brief lists several capabilities, create the seed EPIC through `/tasks new` after the task tree exists and write a requirement → feature matrix in it with no hand-typed status column, give every stated requirement a tracked home (an unmapped one being a planning bug), seed every planned requirement as a `status: idea` feature folder with planned STORY stubs, and give soft/qualitative requirements their own tracked feature.
 
 #### Scenario: Brief with a soft requirement
 
@@ -233,7 +233,7 @@ The system SHALL create `tasks/` by chaining `/tasks init` with the resolved mod
 
 ### Requirement: Stack wiring, source root, test harness and CI stub
 
-The system SHALL invoke a confirmed stack scaffolder and let its layout win (no generic `src/`), otherwise create a minimal stack-idiomatic skeleton with source and test roots (none for docs-only, none for .NET); SHALL chain `/populate-tests adopt` for any stack with a source root; and SHALL decide whether to offer a CI stub by the inventory's CI row and its isolation check, run after the stack scaffolder as a manifest read, writing a one-job install → build → test workflow only when the check allows it.
+The system SHALL invoke a confirmed stack scaffolder and let its layout win (no generic `src/`), otherwise create a minimal stack-idiomatic skeleton with source and test roots (none for docs-only; named project folders with a sibling `X.Tests` for .NET) and one trivially passing test; SHALL chain `/populate-tests adopt` for any stack with code; and SHALL decide whether to offer a CI stub by the inventory's CI row and its isolation check, run after the stack scaffolder as a manifest read, offering a one-job install → build → test workflow only when the check allows it, asked first and not written when unanswered, its test step left out when no test is collected.
 
 #### Scenario: Scaffolder imports a sibling tree
 
@@ -249,7 +249,7 @@ The system SHALL invoke a confirmed stack scaffolder and let its layout win (no 
 
 ### Requirement: Greenfield conditional rows are settled after the scaffolder, and asked when unsettled
 
-The system SHALL settle the `.env.example` and `Dockerfile` rows after the stack scaffolder has run, using the inventory row's question about the repo (not a kind list) with the declared kind as evidence only; where evidence does not settle it, SHALL ask the row's verbatim question with Yes / No / Not sure yet; SHALL record whether the answer was `declared` or `derived`; and on no answer or "Not sure yet" SHALL write nothing, never an empty `.env.example`, and report the row `unknown` in the closing checklist naming the missing evidence.
+The system SHALL settle the `.env.example` and `Dockerfile` rows after the stack scaffolder has run, using the inventory row's question about the repo (not a kind list) with the declared kind as evidence only; where evidence does not settle it, SHALL ask the row's verbatim question with Yes / No / Not sure yet; SHALL record whether the answer was `declared` or `derived`; a skeleton this run wrote SHALL settle neither row, a Yes for `.env.example` SHALL be an accepted offer that writes it with `!.env.example`, and on no answer or "Not sure yet" SHALL write nothing, never an empty `.env.example`, and report the row `unknown` in the closing checklist naming the missing evidence.
 
 #### Scenario: User not sure about env vars
 
