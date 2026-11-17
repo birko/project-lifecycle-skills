@@ -1,7 +1,7 @@
 ---
 area: feature-lifecycle
-generated-at: cff9b94bdecbfea5112b20c4269616cb4cfb880c
-generated-on: 2026-11-15
+generated-at: 2b42fb2deca87c3d460ae7cb2b9340d9148f5097
+generated-on: 2026-11-17
 sources:
   - skills/feature/SKILL.md
   - skills/feature/questions.md
@@ -207,7 +207,7 @@ The system SHALL, on `/feature prototype`, ask which form to build unless the us
 
 ### Requirement: Prototype records reactions and its own outcome
 
-The system SHALL record each stakeholder reaction as a History line in the ledger naming the row it bears on, quoting the reaction and naming the form that produced it; SHALL flag new or newly-wrong branches as `proposed` rows with a History note; SHALL rewrite the idea file's Prototype line to `Built` with a link; and SHALL refresh the feature's index row through `/feature status`, which shows the prototype link and the phase it computes, never a phase set by hand; and SHALL commit exactly the files it wrote as `chore: prototype FEATURE-NNN`, on a pushed `record/FEATURE-NNN` branch when the default branch has an upstream (the branch decide and review use, so the three never race), committing nothing with no git and naming each uncommitted file.
+The system SHALL record each stakeholder reaction as a History line in the ledger naming the row it bears on, quoting the reaction and naming the form that produced it; SHALL flag new or newly-wrong branches as `proposed` rows with a History note; SHALL rewrite the idea file's Prototype line to `Built` with a link; and SHALL refresh the feature's index row through `/feature status`, which shows the prototype link and the phase it computes, never a phase set by hand; and SHALL commit exactly the files it wrote as `chore: prototype FEATURE-NNN`, on a pushed `record/FEATURE-NNN` branch when the default branch has an upstream (the branch decide and review use, so the three never race), committing nothing with no git and naming each uncommitted file. An upstream here means a remote and `integration: pr-per-task`; a `single-branch` project commits on its default branch.
 
 #### Scenario: Reaction lands in the ledger
 
@@ -763,7 +763,7 @@ The system SHALL regenerate the feature's rollup and index row after any review 
 
 ### Requirement: Review commits its own record
 
-The system SHALL, at the end of `/feature review` and whichever way the gates went, commit exactly the files that run wrote — the History lines, the coarse status change, task files parked at `verify` and the containers they reopened, the task dashboard regenerated after a park, and the rollup and index — as one commit with the subject `chore: review FEATURE-NNN` in a git repository whose default branch has no upstream. With an upstream it SHALL commit the same files under the same subject on a pushed `record/FEATURE-NNN` branch, by the record-branch rule a container close follows, and with no git it SHALL commit nothing. It SHALL never commit files another verb wrote, such as a spec regeneration, and its confirmation SHALL name that commit, the pushed branch, or every file left uncommitted, by path.
+The system SHALL, at the end of `/feature review` and whichever way the gates went, commit exactly the files that run wrote — the History lines, the coarse status change, task files parked at `verify` and the containers they reopened, the task dashboard regenerated after a park, and the rollup and index — as one commit with the subject `chore: review FEATURE-NNN` in a git repository whose default branch has no upstream. With an upstream it SHALL commit the same files under the same subject on a pushed `record/FEATURE-NNN` branch, by the record-branch rule a container close follows, and with no git it SHALL commit nothing. It SHALL never commit files another verb wrote, such as a spec regeneration, and its confirmation SHALL name that commit, the pushed branch, or every file left uncommitted, by path. An upstream here means a remote and `integration: pr-per-task`; a `single-branch` project commits on its default branch.
 
 #### Scenario: A park refreshes the task dashboard
 
@@ -801,10 +801,10 @@ The system SHALL treat the set of feature folders as the project's feature list,
 
 ### Requirement: Stakeholder-facing files avoid technical jargon
 
-The system SHALL write the idea file, the decision ledger and the rollup in plain language a non-technical stakeholder can read, with no code identifiers in prose; task ids may be cited in the rollup but each task SHALL be described in human terms.
+The system SHALL write the idea file, the decision ledger and the rollup in plain language a non-technical stakeholder can read, with no code identifiers in prose; task ids may be cited in the rollup, each task listed with its title verbatim from the task file and never reworded, so a title that reads badly to a stakeholder is fixed in the task file.
 
 #### Scenario: Rollup task list
 
 - **Given** a task with a code-heavy title
 - **When** it appears in the rollup
-- **Then** it is listed with its id and a plain-language description
+- **Then** it is listed with its id and its title verbatim from the task file, not reworded

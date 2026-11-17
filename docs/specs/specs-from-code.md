@@ -1,7 +1,7 @@
 ---
 area: specs-from-code
-generated-at: 84026fb62ab55a7cee449d2b64bd56625793032f
-generated-on: 2026-11-15
+generated-at: 2b42fb2deca87c3d460ae7cb2b9340d9148f5097
+generated-on: 2026-11-17
 sources:
   - skills/specs/SKILL.md
   - skills/specs/templates/map.yml
@@ -13,7 +13,7 @@ sources:
   - skills/specs/verbs/verify.md
 shaped-by: [FEATURE-003, FEATURE-004]
 shaped-by-derived: true
-shaped-by-unresolved: 7
+shaped-by-unresolved: 5
 ---
 
 # Specifications generated from the code itself, so they cannot silently go stale
@@ -492,7 +492,7 @@ The system SHALL never drop a feature already recorded in `shaped-by` during a r
 
 ### Requirement: Derivation and its completeness are stamped
 
-The system SHALL write `shaped-by-derived: true` when the evidence pass ran and `false` when it could not (no task tree or no history), treat a missing key as `false`, and write `shaped-by-unresolved` as the number of feature-linked tasks that contributed no evidence under the evidence rules — a count of tasks, so the same number on every area one run writes — omitting it only when derivation did not run; both values, and the number of tasks rejected by the state gate while leading a commit subject, SHALL be reported in regen's confirmation.
+The system SHALL write `shaped-by-derived: true` when the evidence pass ran and `false` when it could not (no task tree or no history), treat a missing key as `false`, and write `shaped-by-unresolved` as the number of feature-linked tasks that contributed no evidence under the evidence rules — a count of tasks, so the same number on every area one run writes except an area harvested at a later HEAD, which stamps its own count — omitting it only when derivation did not run; both values, and the number of tasks rejected by the state gate while leading a commit subject, SHALL be reported in regen's confirmation.
 
 #### Scenario: Thin trail
 

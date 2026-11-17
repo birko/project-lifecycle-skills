@@ -1,12 +1,12 @@
 ---
 area: defect-draining
-generated-at: 84026fb62ab55a7cee449d2b64bd56625793032f
-generated-on: 2026-11-15
+generated-at: 2b42fb2deca87c3d460ae7cb2b9340d9148f5097
+generated-on: 2026-11-17
 sources:
   - skills/fix-next/SKILL.md
 shaped-by: [FEATURE-001, FEATURE-003]
 shaped-by-derived: true
-shaped-by-unresolved: 12
+shaped-by-unresolved: 5
 ---
 
 # Working down defects filed from any review pass or found in use, one per run, without supervision
@@ -19,7 +19,7 @@ Defect draining is the second half of a find → file → drain pipeline: once a
 
 ### Requirement: Resume an interrupted run before picking new work
 
-The system SHALL, before selecting any new work, look for in-flight runs in three independent places — task files reading `in-progress` in the task tree; task files whose working copy reads `done` or `verify`, carries `picked-by: fix-next`, and differs in status from `HEAD`'s copy, which are closes interrupted before their commit and resume at the close step; and, when the project declares worktree workspaces, the task file on each local task branch — and SHALL resume a run only when its task carries `picked-by: fix-next` and a progress log, counts a branch copy only when it reads `in-progress` and is not blocked, and otherwise leaves in-progress work alone without counting or reporting it.
+The system SHALL, before selecting any new work, look for in-flight runs in three independent places — task files reading `in-progress` in the task tree; task files whose working copy reads `done` or `verify`, carries `picked-by: fix-next`, and differs in status from `HEAD`'s copy, which are closes interrupted before their commit and resume at the close step; and, on any project whose pick cuts task branches (every integration policy but single-branch), the task file on each local task branch — and SHALL resume a run only when its task carries `picked-by: fix-next` and a progress log, counts a branch copy only when it reads `in-progress` and is not blocked, and otherwise leaves in-progress work alone without counting or reporting it.
 
 #### Scenario: A run of this skill was interrupted
 
@@ -281,7 +281,7 @@ The system SHALL walk down the ranking to the first unblocked task, writing `ski
 
 ### Requirement: The pick is written to disk before any code is read
 
-The system SHALL, immediately on choosing, add `picked-by: fix-next` to the task's frontmatter, append a progress log whose first line is `- step 2 — picked; ranked above <runner-up> because <reason>` — ending, after any tie note, `; inferred, not chosen: <fields>` when the task file carries the task tracker's inferred-values line — and move the task from `todo` to `in-progress`, moving a `planned` parent story and its epic to `in-progress` with it as the task tracker's rollup rule requires, cutting the task branch on a pull-request-per-task project; under worktree workspaces it SHALL always take the pick verb's blank-answer branch for the root question and SHALL write the two lines where they ride in the pick commit — the main copy with no upstream, the worktree with an upstream — and, in place with no worktree, SHALL write them with the pick's status flip, after its branch cut, where they stay uncommitted until the close carries them.
+The system SHALL, immediately on choosing, add `picked-by: fix-next` to the task's frontmatter, append a progress log whose first line is `- step 2 — picked; ranked above <runner-up> because <reason>` — ending, after any tie note, `; inferred, not chosen: <fields>` when the task file carries the task tracker's inferred-values line — and move the task from `todo` to `in-progress`, moving a `planned` parent story and its epic to `in-progress` with it as the task tracker's rollup rule requires, cutting the task branch on a pull-request-per-task project; under worktree workspaces it SHALL always take the pick verb's blank-answer branch for the root question and SHALL write the two lines where they ride in the pick commit — the main copy with no upstream, the worktree with an upstream — SHALL write them in the checkout on the pick's no-worktree fallback with an upstream, where no pick commit is made and they stay uncommitted until the close carries them, and, in place with no worktree, SHALL write them with the pick's status flip, after its branch cut, where they stay uncommitted until the close carries them.
 
 #### Scenario: Worktree pick with no upstream
 

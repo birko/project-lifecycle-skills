@@ -1,7 +1,7 @@
 ---
 area: work-tracking
-generated-at: 5732d9843789d29d04582b8785e8e3d738509b48
-generated-on: 2026-11-15
+generated-at: 2b42fb2deca87c3d460ae7cb2b9340d9148f5097
+generated-on: 2026-11-17
 sources:
   - skills/tasks/SKILL.md
   - skills/tasks/slicing.md
@@ -28,7 +28,7 @@ sources:
   - skills/tasks/verbs/triage.md
 shaped-by: [FEATURE-001, FEATURE-002, FEATURE-003]
 shaped-by-derived: true
-shaped-by-unresolved: 12
+shaped-by-unresolved: 5
 ---
 
 # The developer-facing backlog — epics, stories and tasks, from picking one up to closing it
@@ -577,7 +577,7 @@ The system SHALL, when work outside the current task's acceptance criteria surfa
 
 ### Requirement: Scope escalation of the task in hand
 
-The system SHALL, when a task's own subject measures larger than filed, sweep without asking when it is a wider population or a higher altitude of the same fix, and stop and ask when it is a different problem — after finishing every covered part, recording the measurement as numbers in the task, filing the residue as its own task, and leaving the unmet criterion unticked as `⚠ NOT MET — split to TASK-NNN`. With no answer to that question it SHALL decide nothing: the task stays open, and a close refuses it.
+The system SHALL, when a task's own subject measures larger than filed, sweep without asking when it is a wider population or a higher altitude of the same fix, and stop and ask when it is a different problem — after finishing every covered part, recording the measurement as numbers in the task, filing the residue as its own task, and leaving the unmet criterion unticked as `⚠ NOT MET — split to TASK-NNN`. With no answer to that question it SHALL decide nothing: the task stays open, and a close refuses it. At a close, closing on delivered scope SHALL write `done` with the criterion left `⚠ NOT MET`; folding the residue back in SHALL stop the close with nothing committed; closing and picking the residue next SHALL close as on delivered scope and name `/tasks pick <TASK-NNN>` in the report.
 
 #### Scenario: Different problem underneath
 
@@ -707,7 +707,7 @@ The system SHALL, for every task close whose diff is not trivial (only a pure re
 
 ### Requirement: Merge decided before the status is written
 
-The system SHALL, on a `pr-per-task` close on a task branch, ask whether to merge as part of the close — stating every pass's verdict and the `ci:` line in the question, default yes — before writing frontmatter. On yes the status SHALL be written `done`; on no the task SHALL stay `in-progress` and gain `blocked: 'merge deferred: <reason>; code complete on task/TASK-NNN'` (plus a dependency when waiting on another task's merge), the branch pushed and the PR opened or updated, and the task resumes later through `unblock` and a re-close. The decision is skipped for `--no-pr`, non-git, `single-branch`, or a close not on a task branch.
+The system SHALL, on a `pr-per-task` close on a task branch, ask whether to merge as part of the close — stating every pass's verdict and the `ci:` line in the question, default yes — before writing frontmatter. On yes the status SHALL be written `done`; on no the task SHALL stay `in-progress` and gain `blocked: 'merge deferred: <reason>; code complete on task/TASK-NNN'` (plus a dependency when waiting on another task's merge), the branch pushed and the PR opened or updated, and the task resumes later through `unblock` and a re-close. The decision is skipped for `--no-pr`, non-git, `single-branch`, a close not on a task branch, a resumed unmerged close (whose merge was already decided), or a park at `verify`.
 
 #### Scenario: Stacked PR
 
@@ -761,7 +761,7 @@ The system SHALL ask, when closing a task blocked in either form, whether to unb
 
 ### Requirement: Out-of-scope sweep at close
 
-The system SHALL, before the status flip and also before parking at `verify`, classify every out-of-scope bullet as a boundary (left as prose), work (offered to `spawn`, grouping related small bullets into one task, and spawned when nobody answers) or a decision not to do (rewritten to say so and why). A close SHALL NOT finish with an unowned work bullet. The confirmation SHALL report the counts and name every spawned id.
+The system SHALL, before the status flip and also before parking at `verify`, classify every out-of-scope bullet as a boundary (left as prose), work (offered to `spawn` in a stated question, grouping related small bullets into one task, spawned when nobody answers, and rewritten as decided not to do with the user's reason, or a dated no-reason line, when the offer is declined) or a decision not to do (rewritten to say so and why). A close SHALL NOT finish with an unowned work bullet. The confirmation SHALL report the counts and name every spawned id, or report the sweep as not run when the close resumed an unmerged close or stopped before reaching it.
 
 #### Scenario: Unowned work bullet
 

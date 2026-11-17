@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-17 14:45. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-17 14:56. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 1                  | —                   |
-| todo         | —                  | —                  | 2                   |
+| todo         | —                  | —                  | 3                   |
 | in-progress  | 1                  | 1                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
 | done         | 10                 | 28                 | 394                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 1× P2 · 1× P3.
+`todo` by priority: 2× P2 · 1× P3.
 
 ## In progress now
 
@@ -145,6 +145,7 @@ _None_
 - [x] TASK-261 Run the deletion test on the three `help` verb files, and keep or fold each one (P3, agent)
 - [x] TASK-359 Regenerate the `test-authoring` spec, two commits behind its sources (P3, agent)
 - [x] TASK-372 Respec four spec areas whose sources changed without a respec (P3, agent)
+- [ ] TASK-418 `feature` skill prose: a broken sentence, a bold label, a second task collection — and a spec's misplaced scenario (P2, agent)
 - [ ] TASK-374 Retire FEATURE-003's state-model playground once TASK-124's test no longer needs it (P3, human)
 
 <details>

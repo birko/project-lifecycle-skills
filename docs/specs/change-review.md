@@ -1,7 +1,7 @@
 ---
 area: change-review
-generated-at: 5732d9843789d29d04582b8785e8e3d738509b48
-generated-on: 2026-11-15
+generated-at: 2b42fb2deca87c3d460ae7cb2b9340d9148f5097
+generated-on: 2026-11-17
 sources:
   - skills-pi/code-review/SKILL.md
   - skills-pi/review/SKILL.md
@@ -9,10 +9,11 @@ sources:
   - skills/review-comments/SKILL.md
   - skills/tasks/verbs/close.md
   - skills/verify-conventions/SKILL.md
+  - skills/verify-conventions/ux-baseline.md
   - skills/verify-intent/SKILL.md
-shaped-by: [FEATURE-002, FEATURE-005]
+shaped-by: [FEATURE-001, FEATURE-002, FEATURE-003, FEATURE-005]
 shaped-by-derived: true
-shaped-by-unresolved: 7
+shaped-by-unresolved: 5
 ---
 
 # The checks a change must pass before its task closes — your own rules, the task's criteria, correctness, security, and comments
