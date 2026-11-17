@@ -4,10 +4,11 @@ Three checks before a feature is called done: it's **complete** (every decision 
 
 ## Steps
 
-1. **Locate the feature**; read `decisions.md` and collect its tasks (Grep `tasks/` for `feature: FEATURE-NNN`).
+1. **Locate the feature**; read `decisions.md` and collect its tasks from the [[roadmap]] skill's Cross-tree pass, as
+   `status` step 1 does — never a second grep of `tasks/`, which can count a task taken on a branch differently.
 
 2. **Gate A — Completeness** (code correctness was already reviewed per task at each `/tasks close` merge gate — don't re-review wholesale):
-   - **Every `approved`/`changed` decision is decomposed**, and **every linked task is merged** — Grep `tasks/` for `feature: FEATURE-NNN`; any still-open task means the feature isn't done (list them and stop).
+   - **Every `approved`/`changed` decision is decomposed**, and **every linked task is merged** — among step 1's tasks, any still-open task means the feature isn't done (list them and stop).
      - **Merged means `done`, or awaiting verification with its work on the default branch.** Read each
        status by [[tasks]] § *Lifecycle* → *Reading a task's status*. A `verify` task (or `review`, the older
        form) is built and is waiting only for its Human test plan, which is Gate B's question, not this one.

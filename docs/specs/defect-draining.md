@@ -1,6 +1,6 @@
 ---
 area: defect-draining
-generated-at: 2b42fb2deca87c3d460ae7cb2b9340d9148f5097
+generated-at: 9de4916e93ae4c4776d175302b11b20515815b57
 generated-on: 2026-11-17
 sources:
   - skills/fix-next/SKILL.md
@@ -73,9 +73,9 @@ The system SHALL NOT resume a skill-owned in-progress task that has since been b
 
 #### Scenario: Someone blocked the skill's own run
 
-- **Given** TASK-905 carries `picked-by: fix-next`, reads `in-progress`, and has been blocked with reason "waiting on vendor"
+- **Given** TASK-906 carries `picked-by: fix-next`, reads `in-progress`, and has been blocked with reason "waiting on vendor"
 - **When** the skill is invoked
-- **Then** it reports `not resumed: TASK-905 (this skill's run) is blocked: waiting on vendor` and proceeds to build the pool without touching TASK-905
+- **Then** it reports `not resumed: TASK-906 (this skill's run) is blocked: waiting on vendor` and proceeds to build the pool without touching TASK-906
 
 ### Requirement: The pool is explicit, never inferred
 
@@ -109,15 +109,9 @@ The system SHALL admit a task to the pool only when it is `todo` (or an old-form
 
 The system SHALL keep a blocked task in the pool — whether `todo` with a `blocked:` field or old-form `status: blocked` — so its rank stays visible, SHALL never start or unblock one, and SHALL treat a pool in which every task is blocked as empty, reporting the blocked tasks and stopping.
 
-#### Scenario: A drained backlog
-
-- **Given** EPIC-963 is stamped review-intake and every one of its tasks is `done` or `cancelled`
-- **When** the pool is built
-- **Then** the run reports the review backlog as drained and stops, offering no review pass, intake or adoption
-
 #### Scenario: Every pool task is blocked
 
-- **Given** the pool holds TASK-920 and TASK-921, both blocked
+- **Given** the pool holds TASK-922 and TASK-921, both blocked
 - **When** the ranking is walked
 - **Then** the run reports both blocked tasks with their reasons and stops without starting either
 
@@ -145,9 +139,9 @@ The system SHALL exclude from the pool any task with an unmet `depends-on` — a
 
 #### Scenario: A decide-X task
 
-- **Given** TASK-932's acceptance is "decide whether retries are capped"
+- **Given** TASK-933's acceptance is "decide whether retries are capped"
 - **When** the pool is built
-- **Then** TASK-932 is excluded and named in the closing report
+- **Then** TASK-933 is excluded and named in the closing report
 
 ### Requirement: Filed-but-unscheduled findings are reported, not worked
 
@@ -333,13 +327,13 @@ The system SHALL, after re-verifying the finding and before fixing it, decide th
 
 #### Scenario: A multi-file finding gets a plan
 
-- **Given** TASK-980, re-verified as holding, whose fix touches three files and which has no plan
+- **Given** TASK-982, re-verified as holding, whose fix touches three files and which has no plan
 - **When** step 3b runs
-- **Then** `/tasks plan TASK-980 --no-grill` drafts the plan, and the log reads `- step 3b — planned: /tasks plan --no-grill (more than one file)`
+- **Then** `/tasks plan TASK-982 --no-grill` drafts the plan, and the log reads `- step 3b — planned: /tasks plan --no-grill (more than one file)`
 
 #### Scenario: A one-line finding goes unplanned
 
-- **Given** TASK-981, a one-file wording fix with two acceptance criteria, no feature link and no unknowns
+- **Given** TASK-983, a one-file wording fix with two acceptance criteria, no feature link and no unknowns
 - **When** step 3b runs
 - **Then** no plan is drafted, and the log names each trigger that did not fire
 

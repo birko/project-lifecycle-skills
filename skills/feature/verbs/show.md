@@ -6,7 +6,8 @@ Print a feature's current state without modifying anything.
 
 1. **Locate** `docs/features/FEATURE-NNN-slug/` (accept `FEATURE-012` or just `012` if unambiguous).
 2. **Read** `idea.md`, `decisions.md`, and `status.md` (if present); note which prototype artifact exists.
-3. **Cross-reference tasks** — Grep `tasks/` for `feature: FEATURE-NNN`; list them with status.
+3. **Cross-reference tasks** — take the feature's tasks from the [[roadmap]] skill's Cross-tree pass, as `status` step 1
+   does, and list them with status — never a second grep of `tasks/`, which can count a task taken on a branch differently.
 4. **Render to stdout:**
    - Title + phase + owner.
    - Decision table (ID · Decision · State · → Tasks).

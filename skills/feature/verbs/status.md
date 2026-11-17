@@ -125,9 +125,10 @@ Rebuild `status.md` for a feature (or all features) so a PM or other non-technic
    | markdown wireframe | `[md]` |
    | state-model playground | `[playground]` |
    | code spike | `[spike]` |
- `{{TIMESTAMP}}` takes [[tasks]] `triage`'s form: local time, no zone. `{{PROJECT_NAME}}` is the name of the directory containing `docs/`, the project root this verb
+
+   `{{TIMESTAMP}}` takes [[tasks]] `triage`'s form: local time, no zone. `{{PROJECT_NAME}}` is the name of the directory containing `docs/`, the project root this verb
    resolved: a path any run derives the same way, where a README heading can be missing or say something else.
-   the verification-debt note (lead with every debt feature, as SKILL.md § *Verification debt surfaces
+   Fill the two notes from the same pass: the verification-debt note (lead with every debt feature, as SKILL.md § *Verification debt surfaces
    first* defines it, with its task count), and the drift note (reuse
    [[roadmap]]'s divergence check — don't re-derive it; each finding reads `<target> DV<x> <short reason>`, the reason
    verbatim from [[roadmap]]'s rule table). **The drift note carries open findings only**, as

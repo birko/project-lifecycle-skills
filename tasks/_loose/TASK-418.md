@@ -3,11 +3,12 @@ id: TASK-418
 parent: null
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
 assignee: agent
+picked-by: fix-next
 created: 2026-11-17
 # depends-on: task or story ids this task waits for — see the tasks skill's slicing.md § Where the edges live
 depends-on: []
@@ -44,23 +45,54 @@ the fourth is spec text the same regen produced.
 
 ## Acceptance criteria
 
-- [ ] `status.md`'s note-fill sentence reads whole, saying what fills each note
-- [ ] `prototype.md`'s deleted-form example follows the no-emphasis rule it states
-- [ ] `pick` and `review` read a feature's tasks through `status`'s collection (or say why they differ), so the three
+- [x] `status.md`'s note-fill sentence reads whole, saying what fills each note
+- [x] `prototype.md`'s deleted-form example follows the no-emphasis rule it states
+- [x] `pick` and `review` read a feature's tasks through `status`'s collection (or say why they differ), so the three
       verbs cannot count one feature's tasks differently
-- [ ] The defect-draining spec's misplaced scenario and reused ids are corrected through a regen of that area, not by
+- [x] The defect-draining spec's misplaced scenario and reused ids are corrected through a regen of that area, not by
       hand
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
 - Other `feature` skill behaviour
+- `status.md` step 1 buckets tasks as `review`, not `verify` (raised by the regen): not a defect — it is the shared
+  collection's bucket name, in which `verify` is counted (`tasks` § *Collection pass*, step 4)
 
 ## Human test plan
 
-- [ ] N/A — wording and one collection pointer; the evidence is the text read against each rule it cites, and a regen
+- [x] N/A — wording and one collection pointer; the evidence is the text read against each rule it cites, and a regen
       diff of `feature-lifecycle` and `defect-draining` showing only these changes
 
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-418` — leave empty until then._
+Drafted inline 2026-11-17: repair status.md's note-fill sentence; drop the bold from prototype.md's deleted-form example;
+point `pick` and `review` (and sibling `show`) at the roadmap Cross-tree pass `status` step 1 uses; regen `feature-lifecycle`
+and `defect-draining`, the latter correcting its misplaced scenario and reused ids.
+
+## Outcome
+
+The `feature` skill's prose settles three harvest findings: `status`'s note-fill sentence reads whole again; `prototype`'s
+deleted-form example drops the bold its own rule forbids; and `pick`, `review` and `show` take a feature's tasks from the
+same Cross-tree pass `status` uses, so a task taken on a branch counts the same in all four. The `defect-draining` spec's
+duplicate drained scenario is dropped and its reused scenario ids renumbered, through a regen.
+
+- **Step-6 split:** 0/0 — prose; the lint is a contract pin. Evidence: each text read against the rule it cites, and the
+  two regen diffs showing only these changes (the test plan's N/A reason).
+- **Judgement calls:** the drained scenario was dropped rather than moved, its target requirement already holding the
+  same case.
+- **Siblings fixed:** `show.md`'s identical direct grep; the repaired sentence's indent.
+- **Close review:** inline (a few lines of prose and two regens): conventions — one owner for the collection, no
+  restated list; intent — all five criteria met; correctness — regen diffs reviewed; security and comments not applicable.
+- **Flagged, not fixed:** none (the `review`/`verify` bucket name recorded as not a defect under Out of scope).
+
+## Progress log
+
+- step 2 — picked; the only task in the pool (keys not needed). TASK-124 is verification debt, blocked by its owner
+- step 3 — verified: held: all four hold at HEAD (status.md:128–130, prototype.md:111, pick.md:28–29 and review.md:7,10, the defect-draining spec)
+- step 3b — planned inline (wording fixes and two regens)
+- step 4 — layer: local
+- step 5 — fix in skills/feature/verbs/status.md, prototype.md, pick.md, review.md; sibling show.md; lint OK (20 skills)
+- step 6 — 0/0 (prose); evidence the regen diffs
+- step 7 — respecced feature-lifecycle (pick, show, review take tasks from the cross-tree pass) and defect-draining (scenario dropped, ids renumbered), by /specs regen --unattended, intent classified from this task's criteria
+- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log

@@ -25,8 +25,9 @@ lifecycle stall.
 
 2. **Read the feature** — `idea.md` (coarse `status`, and its open-questions table per
    [questions.md](../questions.md), or the note that the section predates it), `decisions.md` (every row + state +
-   `→ Tasks`), `status.md` if present (its `**Phase:**` line, for step 6), and which prototype artifact exists. Grep `tasks/` for
-   `feature: FEATURE-NNN` and bucket the back-links by status.
+   `→ Tasks`), `status.md` if present (its `**Phase:**` line, for step 6), and which prototype artifact exists. Take the feature's tasks
+   from the [[roadmap]] skill's Cross-tree pass, as `status` step 1 does, and bucket them by status — never a second
+   grep of `tasks/`, which can count a task taken on a branch differently from `status`.
 
 3. **Readiness check — walk the gates in lifecycle order and stop at the first one that fails.**
    Each gate names the verb that clears it; **offer it, and on `y` chain straight into it**, then
