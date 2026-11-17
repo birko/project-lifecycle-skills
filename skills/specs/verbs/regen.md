@@ -14,17 +14,24 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 - `--story STORY-NNN` — resolve areas from the story's merged work (the [[tasks]] `close` hook passes this): read the story's tasks and resolve each one's changed files exactly as step 5a does, its state gate and reachability check included, so a `todo` or `cancelled` task leading a commit subject is a missing reference — its `pr:` when it holds a reference, otherwise the reachable commits whose subject leads with its id (on a `single-branch` project that is every task) — then match them against `.map.yml` globs. A task whose files match no area's globs regenerates nothing: report `no mapped area: <task id> — <its files>`. **Missing references** (a task neither path resolves, or one that resolves to no files) → regenerate the areas the other tasks did resolve, and ask about the rest:
   > **<STORY-NNN | FEATURE-NNN>'s tasks <TASK-NNN, …> name no commit or PR I can resolve, so I can't tell which spec areas they changed. Which areas should I regenerate for them? Mapped areas: <area, …>. Answer with area names, or "none".**
 
-  **No answer, or nobody to ask:** regenerate no area for those tasks. Report `unresolved for <STORY-NNN | FEATURE-NNN>: <task ids> — no resolvable commit or PR; their areas were not regenerated`, so the caller can rerun `regen <area>` by name. Never pick areas by guessing from a title or a path a task mentions: a guessed area is a respec nobody asked for, and a missed one looks like an area with no changes. Also resolves the story's tasks' `feature:` links for step 5a's `shaped-by`.
+  **Area names** → regenerate those for these tasks; a name that is not a mapped area is ignored and reported `not a
+  mapped area: <name>`, the rest still used. **`none`** → regenerate no area for them, and report the same `unresolved
+  for` line as for no answer, ending `; none named`. **No answer, or nobody to ask:** regenerate no area for those tasks. Report `unresolved for <STORY-NNN | FEATURE-NNN>: <task ids> — no resolvable commit or PR; their areas were not regenerated`, so the caller can rerun `regen <area>` by name. Never pick areas by guessing from a title or a path a task mentions: a guessed area is a respec nobody asked for, and a missed one looks like an area with no changes. Also resolves the story's tasks' `feature:` links for step 5a's `shaped-by`.
 - `--feature FEATURE-NNN` — resolve areas from all of the feature's tasks (same mechanics, the feature's id in the question and the report); used by [[feature]] `review` Gate A.
+- **`--story` and `--feature` together** — the union of the two resolutions; a task in both is resolved once. The
+  missing-reference question and every report line name the source each task came from (`<STORY-NNN | FEATURE-NNN>`,
+  one line per source).
 
 ## Steps
 
-1. **Find project root + load `.map.yml`.** Unknown area name → list valid areas and stop. **No area and no flag** (a
+1. **Find project root + load `.map.yml`**, and record `git rev-parse HEAD` as the run's starting HEAD (step 5a's
+   task map is checked against it; without git there is none). Unknown area name → list valid areas and stop. **No area and no flag** (a
    bare `/specs regen`) → list the valid areas, print `nothing regenerated — name areas, or pass --all, --story or
    --feature`, and stop: a regen of every area is a choice the caller makes with `--all`, never a default. **`--all`
    with named areas** → every area, and the named ones are always harvested (step 3's re-run skip spares only areas
    nobody named); **`--all` with `--story` or `--feature`** → every area, the story or feature adding its provenance and
-   reports, and the areas it resolves always harvested, as named ones are.
+   reports, and the areas it resolves always harvested, as named ones are; its missing-reference question is not put,
+   since every area is regenerated anyway, and the `unresolved for` line still reports those tasks.
 
 2. **Per area — harvest:**
    - Resolve the area's `sources` globs to a concrete file list over the tree as harvest reads it (*Edge cases*):
@@ -49,7 +56,8 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    qualifies there. A caller that chains `regen` itself (`close`, [[fix-next]]) is not the user invoking it: harvest those
    areas serially unless the user asked for the fan-out. Where the runtime enforces a hard cap on agents per fan-out, run the areas in batches within the cap; a size guideline,
    or a concurrency limit the runtime queues by itself, is not a cap. Then run the diff reviews **serially** — review is a human conversation, not a fan-out.
-   - **Write each area as soon as its review is accepted.** Carry an accepted area through steps 5a–5d (derive,
+   - **Write each area as soon as its review is accepted** — in every run that covers more than one area, with or
+     without `--all` (named areas, or a story or feature resolving several). Carry an accepted area through steps 5a–5d (derive,
      stamp, write) before the next review starts, so an interrupted run keeps every area already accepted; a run that wrote
      nothing until the last review loses them all (FEATURE-004 D5, after OpenSpec v1.14.1).
    - **A re-run skips what an earlier run already wrote — under `--all` only.** A named area, or one `--story` or
@@ -141,7 +149,10 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      behaviours a reader cannot check one at a time, and it is the threshold OpenSpec settled on (v1.14.1); measured
      2026-10-08, 131 of this repo's 383 requirements already exceed it, which is why only new and changed ones are
      flagged (FEATURE-004 D1).
-   - **Expected-but-missing:** in `--feature` context, an approved decision whose change does NOT appear in the diff means the feature isn't done — report it back to the caller ([[feature]] review treats it as a failed completeness check).
+   - **Expected-but-missing:** in `--feature` context, an approved decision whose change appears in neither the diff nor the new spec means the feature isn't done (a decision
+     already specced by an earlier regen is in the spec, so an empty diff does not count against it) — report it in step 7
+     as `expected but missing: <decision>`, and back to a calling skill ([[feature]] review treats it as a failed
+     completeness check).
    - **A caller with a task in flight** (today [[fix-next]] step 7) files what either offer here produces through
      `/tasks spawn`, which runs `/tasks new` with that task's placement.
    - Suspected bugs found while harvesting: spec the behavior as-is and raise each one here:
@@ -176,7 +187,13 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
    This third input is the one the [[roadmap]] DV8 rule reads, and its absence was a real defect: a `--all` regen resolves no flags, so `shaped-by` stayed `[]` on every area of a project and DV8 could only ever report a miss.
 
-   **Build the task → files map ONCE per invocation, before the per-area loop** — it doesn't depend on the area, and `regen --all` would otherwise re-resolve every task once per area (measured shape: 31 areas × ~160 tasks). Then each area is a set intersection against its resolved file list; any overlap → add that task's feature.
+   **Build the task → files map ONCE per invocation, before step 2's harvests**, checking reachability against the HEAD
+   the run started at (step 1); the Args' `--story` / `--feature` resolution uses the same map. The map does not depend on
+   the area, and `regen --all` would otherwise re-resolve every task once per area (measured shape: 31 areas × ~160
+   tasks). Then each area is a set intersection against its resolved file list; any overlap → add that task's feature.
+   **An area whose harvested HEAD (step 2) differs from the starting one** (someone committed mid-run) re-checks, against
+   its own harvested HEAD, the reachability of the tasks its intersection selected — those tasks only, never the whole
+   map — before it derives `shaped-by`.
 
    For each task with a non-null `feature:`:
 
@@ -223,7 +240,9 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
 5b. **Stamp whether derivation ran, and how completely.** Two keys, because "did it run" and "how much did it see" are different questions and a consumer needs both:
    - `shaped-by-derived: true` when step 5a's evidence pass was computed, `false` when it could not be (no task tree, no git history). **An empty `shaped-by` means two very different things** — "derivation ran and found no feature" versus "nobody ever computed this" — and a consumer cannot tell them apart from the list alone. A spec written before this stamp existed has neither key; treat a missing `shaped-by-derived` as `false`.
-   - `shaped-by-unresolved: <N>` — how many feature-linked tasks contributed **no** evidence, counted as step 5a's *Attribute only on evidence* paragraph counts them — never restated here, since a second list is what drifted. It counts tasks, not areas, so every area one run writes carries the same number. Keep this count and step 5a in step — a count whose definition drifts from its producer is not reproducible from the file, which is the whole reason it is stamped. **`derived: true` on its own is not a claim of completeness**, and without this number a thin answer is indistinguishable from a thorough one — which is the same conflation `shaped-by-derived` exists to remove, one level down. Reporting it only in step 7's confirmation is not enough: that output is transient, while [[roadmap]] DV8 and [[feature]] `review` Gate A read the *file*, later, and would otherwise treat a 16%-evidence answer as authoritative. Measured shape on a real project: 133 of 159 feature-linked tasks unresolvable — a `shaped-by` derived from 16% of the trail, stamped `true`.
+   - `shaped-by-unresolved: <N>` — how many feature-linked tasks contributed **no** evidence, counted as step 5a's *Attribute only on evidence* paragraph counts them — never restated here, since a second list is what drifted. It counts tasks, not areas, so the areas one run writes usually carry the same number; an area reached through the
+     missing-reference question, or re-checked against a later HEAD (step 5a), can differ, and its own count is the one
+     stamped. Keep this count and step 5a in step — a count whose definition drifts from its producer is not reproducible from the file, which is the whole reason it is stamped. **`derived: true` on its own is not a claim of completeness**, and without this number a thin answer is indistinguishable from a thorough one — which is the same conflation `shaped-by-derived` exists to remove, one level down. Reporting it only in step 7's confirmation is not enough: that output is transient, while [[roadmap]] DV8 and [[feature]] `review` Gate A read the *file*, later, and would otherwise treat a 16%-evidence answer as authoritative. Measured shape on a real project: 133 of 159 feature-linked tasks unresolvable — a `shaped-by` derived from 16% of the trail, stamped `true`.
      - `0` means genuinely complete. Omit the key only when `shaped-by-derived` is `false` (nothing ran, so there is nothing to count).
      - **Expect this number to rise** under step 5a's subject-scoped fallback and its state gate, and record the rise rather than reworking the rules to flatten it: the increase is mention-only attributions correctly refused, not evidence lost. A stricter rule that leaves the count untouched is the suspicious result, not the clean one.
      - A high count is **not** a reason to withhold the derived list — it's a reason to say how thin it is. Consumers weigh it; they don't get to be surprised by it.
@@ -280,7 +299,7 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    Report the count in step 7 even when it is zero (without git, *not checked*, above) — a check whose output is invisible when it passes is
    indistinguishable from one that never ran.
 
-7. **Confirm:** per area — regenerated / restamped, no requirement changed / rejected / already current (step 3's skip) / not written (step 4's unattended accept) / map stale (sources resolve to zero files) / too large (with the files and lines measured, split suggested) / `shaped-by not recovered`, the last two from *Edge cases*; findings raised, each with its outcome (step 4); each task whose state contradicts a `pr:` that landed (step 5a); under `--story`/`--feature`, the `unresolved for`, `no mapped area` and `outside the named areas` lines; each task counted unresolved because its PR
+7. **Confirm:** per area — regenerated / restamped, no requirement changed / rejected / already current (step 3's skip) / not written (step 4's unattended accept) / map stale (sources resolve to zero files) / too large (with the files and lines measured, split suggested) / `shaped-by not recovered`, map stale and too large from *Edge cases*, `shaped-by not recovered` from step 2; findings raised, each with its outcome (step 4); each task whose state contradicts a `pr:` that landed (step 5a); under `--story`/`--feature`, the `unresolved for`, `no mapped area` and `outside the named areas` lines; each task counted unresolved because its PR
    could not be read, and why (step 5a); each external repo whose HEAD could not be read (step 5c); a dirty working tree
    (*Edge cases*); unmapped count, or *not checked* without git; and the two provenance numbers from step 5b (`shaped-by-derived`, `shaped-by-unresolved`) plus how many tasks the state gate rejected while a commit led its subject with their id — that last count is a trail contradiction someone should fix at the source, and it is invisible unless this step prints it. Suggest committing the spec changes with the related work (don't auto-commit).
 
