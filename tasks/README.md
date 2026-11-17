@@ -2,7 +2,7 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-17 14:43. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-17 14:45. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
@@ -10,10 +10,10 @@ _Generated 2026-11-17 14:43. Run `/tasks triage` to refresh. **Do not hand-edit*
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 1                  | —                   |
 | todo         | —                  | —                  | 2                   |
-| in-progress  | 2                  | 2                  | 0                   |
+| in-progress  | 2                  | 1                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 9                  | 27                 | 394                 |
+| done         | 9                  | 28                 | 394                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
 `todo` by priority: 1× P2 · 1× P3.
@@ -105,7 +105,7 @@ _None_
     - [x] TASK-399 Lint check 10 reports "every spec file is well formed" when its own awk pipeline fails
     - [x] TASK-391 Three small defects: a section pointer in `domain`, check 10's line numbers after a fence, and the watcher's grep under pipefail
     - [x] TASK-397 `/tasks move` puts a task under a story that waits, and the task does not inherit the wait
-  - STORY-030 Ambiguities a cold read found in text that predates 2026-11-15 — in-progress (24/24 done)
+  - STORY-030 Ambiguities a cold read found in text that predates 2026-11-15 — done (24/24 done)
     - [x] TASK-392 `change-review` and `skill-authoring-rules` are stale: TASK-385 and TASK-384 changed their sources unrestamped
     - [x] TASK-393 `specs` `regen`: thirteen places a cold reader had to guess or found two sentences disagreeing
     - [x] TASK-394 `tasks` `close`: about two dozen places a cold reader had to guess or found two sentences disagreeing
