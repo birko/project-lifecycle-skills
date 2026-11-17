@@ -24,10 +24,12 @@ generated files by their own rules (a dashboard's `_Generated …_` timestamp), 
 
 ## What it does not do
 
-It does not reimplement file shapes. Each artifact is created by the skill that owns it —
-[LAYER.md](../new-project/LAYER.md)'s **Owner** column is the list ([[tasks]] `init`, [[specs]]
-`init`, [[populate-tests]] `adopt` among them), and those skills are already delta-based and safe
-to re-run. This skill decides *what is missing and in what order*, then delegates. Hand-rolling
+It does not reimplement the shapes another verb owns. Where a row delegates, that verb creates or reconciles the
+artifact; where a row does not, this skill writes what the row's cell says, in the shape the cell names.
+[LAYER.md](../new-project/LAYER.md)'s **Owner** column names who owns each artifact ([[tasks]] `init`, [[specs]]
+`init`, [[populate-tests]] `adopt` among them). Which rows adoption actually **delegates** to that owner is read off each
+row's cell, never off this column (LAYER.md § *Delegation follows the row*), and the owners it delegates to are already
+delta-based and safe to re-run. This skill decides *what is missing and in what order*, then delegates. Hand-rolling
 those shapes here is how the two versions drift.
 
 ## Process
@@ -81,11 +83,12 @@ to an owner verb reads before that verb answers:
 
 - **From outside you cannot see a version.** An artifact another skill owns may be present in an
   older shape than the layer now expects — a config written before a field existed looks complete
-  from the outside. Where the artifact's row names a verb, step 3's delegation is what answers, so
+  from the outside. Where the artifact's row **delegates** to a verb (its cell asks adoption to run it, LAYER.md § *Delegation follows
+  the row*), step 3's delegation is what answers, so
   leave the version question to it rather than guessing here. In a full run's table such a row reads `present — <verb>
   answers in step 3`, and the report carries what it answered (on a scoped run, which reaches no step 3, the row is
-  `present, owner not asked`, per § *Scoped runs*). **Every missing row whose cell has a verb create it, wholly or in part** (`docs/specs/.map.yml` by `/specs init`,
-  and any other row whose cell names a verb that writes the artifact, a delegation that scaffolds it included) reads
+  `present, owner not asked`, per § *Scoped runs*). **Every missing row whose cell delegates to a verb that creates it, wholly or in part** (`docs/specs/.map.yml` by
+  `/specs init`, and any other delegating row whose verb writes the artifact, one that scaffolds it included) reads
   `missing — <verb> creates it in step 3` in the same table, naming the part when the verb writes only part of it
   (`missing — /feature status creates its index in step 3`, the folder being this run's own write). In the report the
   part this run writes is *created* and the part the verb renders keeps the verb's own outcome, so a new `docs/features/`
@@ -526,7 +529,7 @@ so does an **amendment**, whether the user consented to it or an owner verb reco
 landing passed through this step with an empty set and a stale dashboard behind it.
 
 Derive the set from what this run **actually touched**, not from a list here: walk
-[LAYER.md](../new-project/LAYER.md)'s rows, whose **Owner** column already names the verb for each shape,
+[LAYER.md](../new-project/LAYER.md)'s rows, whose cells name the verb (or this skill) that writes each shape,
 and ask of each artifact you touched *"is anything's output computed from this?"*. A list in this file would
 go silently wrong the day the layer gains a row. Today's real edges: creating `docs/features/` makes
 `tasks/README.md`'s feature slice and drift callout renderable, so [[tasks]] `triage` is re-run; landing an
