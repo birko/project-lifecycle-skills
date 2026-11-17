@@ -12,12 +12,18 @@ current template first (step 3), because a file that merely exists cannot be rep
 
 ## Args
 
-- `mode=<local|hybrid-github|hybrid-jira>` — skip the mode question (a caller like
-  [[new-project]] already asked at intake; **never re-ask what the caller resolved**).
+- `mode=<local|hybrid-github|hybrid-jira|unanswered>` — skip the mode question (a caller like
+  [[new-project]] already asked at intake; **never re-ask what the caller resolved**). `unanswered` means the caller put
+  the question and nobody answered: take the mode flow's own answer-less outcome without asking — write
+  `mode: local                    # defaulted — nobody was asked; change with /tasks migrate` ([new.md](new.md) § *Mode
+  detection flow* words it) — exactly as if the question had been put here; `repo=` and `project=` are then ignored. Like `declined`, it is an
+  argument value, never a field value.
 - `repo=<owner/name>` — hybrid-github only; the resolved slug.
 - `project=<KEY>` — hybrid-jira only; the Jira project key.
-- `integration=<pr-per-task|single-branch|declined>` — skip the integration question the same way `mode=`
-  skips the mode one. [[adopt-project]] asks it inside its single frontier round and passes the
+- `integration=<pr-per-task|single-branch|declined|unanswered>` — skip the integration question the same way `mode=`
+  skips the mode one. `unanswered` means the caller put it and nobody answered: write no live key and no marker, and
+  report the field unresolved — the question's own no-answer outcome (step 3), without putting it again. A live key or a
+  declination marker already in the file wins: it is the declaration, so it stays and is reported as it reads. [[adopt-project]] asks it inside its single frontier round and passes the
   answer here; **never re-ask what the caller resolved**. `declined` is an argument value, never a field
   value: it writes the **declination marker** (step 3) and no live key.
 - `workspace=<in-place|worktree>` and `worktree-root=<path>` — the answers to the **workspace question**
@@ -31,6 +37,9 @@ current template first (step 3), because a file that merely exists cannot be rep
 
 2. **Resolve the mode:**
    - `mode=` arg present → use it; an existing file that disagrees goes to the mode-conflict branch (step 3).
+     `mode=unanswered` resolves to `local`, written with the `# defaulted — nobody was asked` annotation, and never
+     conflicts with an existing file's mode: a file that has a mode keeps it, and a file with no `mode:` line gains the
+     annotated line, never the template's bare one.
    - Else `.config.yml` present → read its `mode:` and never ask. A `# defaulted — nobody was asked` annotation
      on it stays; `/tasks migrate` clears it.
    - Else → run the [mode detection flow](new.md#mode-detection-flow) (scan signals, ask the user), which runs
@@ -51,6 +60,8 @@ current template first (step 3), because a file that merely exists cannot be rep
      > · **single-branch** — commits go straight to the default branch; `close` skips its merge step.
      > · **no opinion** — leave it undeclared; the pr-per-task default applies until someone sets it, and this is not asked again.
 
+     **`integration=unanswered`** → do not put the question; take the no-answer outcome below, unless the file already
+     carries a live key or the declination marker, which stands and is reported as it reads.
      **No answer:** leave the field absent, write no marker, and **report it unresolved** — consumers have a
      documented default, and a value or a marker nobody chose looks *decided*. No branch here depends on
      whether anyone is present: no answer is the same outcome for every caller.

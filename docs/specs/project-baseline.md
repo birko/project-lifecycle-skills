@@ -1,6 +1,6 @@
 ---
 area: project-baseline
-generated-at: f85d0a7af0741a86522b340cffc31783cd80f317
+generated-at: 5f97e92460956e1943bbf9171b270e7e1cd3d264
 generated-on: 2026-11-15
 sources:
   - skills/adopt-project/INFER.md
@@ -73,7 +73,7 @@ The system SHALL gather, in one or two question batches, the project name and ab
 
 ### Requirement: The scaffold's integration model and workspace are asked, never defaulted
 
-The system SHALL ask the integration model (`pr-per-task` / `single-branch`) and SHALL NOT let it default; where the user has no opinion it SHALL say the field will be left undeclared and that the documented default applies until set, and SHALL then pass `integration=declined` to the tasks init, which records the declination, omitting `integration=` only when the question got no answer; it SHALL put the tasks skill's workspace question verbatim (and its root question only when the answer is its own worktree) and pass the answers as `workspace=` / `worktree-root=`.
+The system SHALL ask the integration model (`pr-per-task` / `single-branch`) and SHALL NOT let it default; where the user has no opinion it SHALL say the field will be left undeclared and that the documented default applies until set, and SHALL then pass `integration=declined` to the tasks init, which records the declination, passing `integration=unanswered` (and `mode=unanswered` for an unanswered mode) when the question got no answer, so the tasks init does not ask again; it SHALL put the tasks skill's workspace question verbatim (and its root question only when the answer is its own worktree) and pass the answers as `workspace=` / `worktree-root=`.
 
 #### Scenario: No opinion on integration
 

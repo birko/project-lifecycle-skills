@@ -226,7 +226,8 @@ outstanding** — a repo that already has a guide is not asked which guide it wa
 `tasks/.config.yml` predates the `integration:` field *is* asked for it, because nothing in the repo
 answers and the alternative is guessing from `git log`. **Step 1 is what establishes which of the two
 that repo is**, so this step never asks blindly and never re-asks a declaration the file already
-carries or records as declined ([LAYER.md](../new-project/LAYER.md) § *A named declaration is not a version*). An answer of "no opinion" passes `integration=declined`. Pass the answers to the owning verb (`/tasks init` takes `mode=`, `integration=`, `workspace=`, `worktree-root=`, `repo=` and `project=`) so
+carries or records as declined ([LAYER.md](../new-project/LAYER.md) § *A named declaration is not a version*). An answer of "no opinion" passes `integration=declined`; an integration question put and left unanswered passes
+`integration=unanswered`, so `init` reports it unresolved without asking. Pass the answers to the owning verb (`/tasks init` takes `mode=`, `integration=`, `workspace=`, `worktree-root=`, `repo=` and `project=`) so
 nobody is asked twice — and pass them **from here**, so the question stays in this round instead of
 surfacing inside step 3's delegation, which is the one-round rule below breaking by another route.
 
@@ -268,7 +269,7 @@ or split the setup over two rounds, the interrogation this round exists to preve
 
 Their words, so no run composes its own:
 - **Task mode**, only when `tasks/.config.yml` is absent: [[tasks]] `new`'s mode-detection question, verbatim, with its suggestion. No answer: `/tasks init`
-  writes `mode: local` marked as defaulted. Pass `mode=` only when it was answered, so `init` does not ask again.
+  writes `mode: local` marked as defaulted. Pass `mode=unanswered` when it went unanswered, so `init` does not ask again.
   Its follow-up goes in the same block, put conditionally, verbatim from [[tasks]] `new` § *Mode detection flow*:
 
   > **If you chose hybrid (github):** **Which GitHub repository should issues sync to?** (`owner/name` — `<parsed default>`)
