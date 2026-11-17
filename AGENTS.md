@@ -284,8 +284,8 @@ The skills *are* the product, so their prose is the user interface. This subsect
   project decision — its footprint is a file that did not move, so there is no artifact outside the rulebook
   for a record to explain.*
 - **A flag that declares an absent capability must define behaviour at every point that needs it.**
-  Where a skill takes a flag asserting something is *not available* — today `close`'s `--unattended`,
-  meaning no user is present to answer — the flag's definition enumerates **every** step that would
+  Where a skill takes a flag asserting something is *not available* — today `close`'s `--unattended` and
+  `/specs regen`'s, each meaning no user is present to answer — the flag's definition enumerates **every** step that would
   otherwise depend on it, and adding such a step means adding a row. A flag scoped to one step while
   three others still ask is worse than no flag: the caller reads the promise, not the scope, and the run
   blocks in whichever configuration nobody tested. Measured instance: `--unattended` shipped covering

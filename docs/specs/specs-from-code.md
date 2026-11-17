@@ -1,6 +1,6 @@
 ---
 area: specs-from-code
-generated-at: 6b45e1e3b8553cadaf2edba0a9f349903576629f
+generated-at: 84026fb62ab55a7cee449d2b64bd56625793032f
 generated-on: 2026-11-15
 sources:
   - skills/specs/SKILL.md
@@ -274,7 +274,7 @@ The system SHALL end init by suggesting a full regeneration of every area withou
 
 ### Requirement: Regen resolves which areas to harvest
 
-The system SHALL accept named areas, `--all`, `--story STORY-NNN` (areas resolved from each of the story's tasks' changed files — its recorded reference, or else the reachable commits whose subject leads with its id — matched against map globs, a task whose files match no area reported as having no mapped area, asking which areas for the tasks whose references are missing — with a fixed question listing the mapped areas — and, with no answer or nobody to ask, regenerating no area for those tasks and reporting them as unresolved rather than guessing areas from a title or a path), and `--feature FEATURE-NNN` (the same resolution over all the feature's tasks, the feature's id in the question and report), and SHALL list the valid areas and stop when a named area is unknown.
+The system SHALL accept named areas, `--all`, `--story STORY-NNN` (areas resolved from each of the story's tasks' changed files — its recorded reference, or else the reachable commits whose subject leads with its id — matched against map globs, a task whose files match no area reported as having no mapped area, asking which areas for the tasks whose references are missing — with a fixed question listing the mapped areas — and, with no answer or nobody to ask, regenerating no area for those tasks and reporting them as unresolved rather than guessing areas from a title or a path), and `--feature FEATURE-NNN` (the same resolution over all the feature's tasks, the feature's id in the question and report), and SHALL list the valid areas and stop when a named area is unknown. It SHALL accept a declared `--unattended` flag, never inferred, under which no question is put and each takes its own no-answer outcome at once; without it each question is put and waited on.
 
 #### Scenario: Unknown area name
 

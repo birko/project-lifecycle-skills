@@ -435,7 +435,8 @@ Log: `- step 6 — reverted fix: N/M failed; fix-dependent = <names>; contract p
 Hard ordering constraint: `docs/specs/` currently documents this defect **as shipped behaviour**. The
 spec for the fixed area is now wrong, and the spec diff is the fix's evidence.
 
-Find the area whose `.map.yml` globs cover the changed files and run `/specs regen <area>`, honouring
+Find the area whose `.map.yml` globs cover the changed files and run `/specs regen <area> --unattended` (nobody is
+present to answer its questions; regen's Args table says what each one does then), honouring
 the stable-wording rule — change only what the code now contradicts, including requirement *titles*
 when they assert the old behaviour. Reviewing that diff is part of the step, not a formality: anything
 in it you did not intend is a finding, and gets a [`/tasks spawn`](../tasks/verbs/spawn.md). When regen asks

@@ -6,6 +6,25 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
 - `<area> [<area> ...]` — regen the named area(s) from `.map.yml`.
 - `--all` — every area in the map (fan out; see step 3).
+- `--unattended` — **no person is present to answer anything** (decided by the user, 2026-11-17, TASK-405). Passed by
+  [[fix-next]] step 7, which runs this verb with nobody watching. It is a **declared** flag and never inferred: whether a
+  person is watching is not readable from the repo, and a run that guesses wrong either waits on a question nobody will
+  answer or takes a no-answer outcome over a person who would have answered. With it, no question below is **put to a person**: each takes its own **No answer, or nobody to ask** outcome at
+  once, except that the run itself — the agent running `regen` for a calling verb that made the change — classifies
+  *Was it intended?* from that verb's task acceptance criteria, which asks nobody; without it, each question is put and waited
+  on, and its no-answer outcome applies only when no reply comes. **This table is the contract** — a question added to
+  this verb without a row here is a defect in the table:
+
+  | Question | `--unattended` |
+  |---|---|
+  | the missing-reference question (`--story` / `--feature`, below) | regenerate no area for those tasks; the `unresolved for` line |
+  | *Was it intended?* (step 4) | the run classifies it from the calling verb's task acceptance criteria where that verb made the change (step 4 allows it; nothing is put to anyone); otherwise **Unexplained** |
+  | the Unexplained filing offer (step 4) | regen files nothing; a caller with a task in flight spawns it itself (step 4's caller bullet); reported on step 7's findings line |
+  | the suspected-bug offer (step 4) | regen files nothing; a caller with a task in flight spawns it itself, as above; otherwise `suspected bug, not filed: …` |
+  | accept or reject (step 4) | the unattended accept: written only with no Unexplained entry (and never over an unparseable spec) |
+
+  A caller with a person present ([[feature]] `review` Gate A, a person typing `/specs regen`) passes nothing. `close`
+  only offers a regen and never runs one, so it passes nothing either.
 - **Named areas together with `--story` (or `--feature`)** — regenerate the named areas only. The story still resolves
   its tasks, for step 5a's `shaped-by` and for the report, but adds no area and asks no question: a task whose files
   reach no named area is reported `outside the named areas: <task ids>`, and one with no resolvable reference is
@@ -53,7 +72,8 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    bugs — or *too large* / *map stale* (*Edge cases*) in place of a body) where the runtime lets this run use it, by the runtime's own rule; otherwise harvest them one after another in this session, which changes the speed and nothing else.
    **Whether this counts as the opt-in a runtime asks for is the runtime's call**, never this file's: Claude Code's
    Workflow tool counts a skill the user invoked whose instructions say to fan out, so a user's `/specs regen --all`
-   qualifies there. A caller that chains `regen` itself (`close`, [[fix-next]]) is not the user invoking it: harvest those
+   qualifies there. A caller that chains `regen` itself ([[fix-next]]; `close` only offers one, and a regen a person accepts from that
+   offer is the person's own) is not the user invoking it: harvest those
    areas serially unless the user asked for the fan-out. Where the runtime enforces a hard cap on agents per fan-out, run the areas in batches within the cap; a size guideline,
    or a concurrency limit the runtime queues by itself, is not a cap. Then run the diff reviews **serially** — review is a human conversation, not a fan-out.
    - **Write each area as soon as its review is accepted** — in every run that covers more than one area, with or
@@ -153,8 +173,9 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      already specced by an earlier regen is in the spec, so an empty diff does not count against it) — report it in step 7
      as `expected but missing: <decision>`, and back to a calling skill ([[feature]] review treats it as a failed
      completeness check).
-   - **A caller with a task in flight** (today [[fix-next]] step 7) files what either offer here produces through
-     `/tasks spawn`, which runs `/tasks new` with that task's placement.
+   - **A caller with a task in flight** (today [[fix-next]] step 7) files what either offer here would produce through
+     `/tasks spawn`, which runs `/tasks new` with that task's placement — under `--unattended` too, where regen itself
+     files nothing: the finding is in step 7's report, and the caller spawns it from there.
    - Suspected bugs found while harvesting: spec the behavior as-is and raise each one here:
      > **Suspected bug while harvesting <area>: <one line>. File it with `/tasks new`? Answer yes or no.**
 
@@ -240,9 +261,8 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
 5b. **Stamp whether derivation ran, and how completely.** Two keys, because "did it run" and "how much did it see" are different questions and a consumer needs both:
    - `shaped-by-derived: true` when step 5a's evidence pass was computed, `false` when it could not be (no task tree, no git history). **An empty `shaped-by` means two very different things** — "derivation ran and found no feature" versus "nobody ever computed this" — and a consumer cannot tell them apart from the list alone. A spec written before this stamp existed has neither key; treat a missing `shaped-by-derived` as `false`.
-   - `shaped-by-unresolved: <N>` — how many feature-linked tasks contributed **no** evidence, counted as step 5a's *Attribute only on evidence* paragraph counts them — never restated here, since a second list is what drifted. It counts tasks, not areas, so the areas one run writes usually carry the same number; an area reached through the
-     missing-reference question, or re-checked against a later HEAD (step 5a), can differ, and its own count is the one
-     stamped. Keep this count and step 5a in step — a count whose definition drifts from its producer is not reproducible from the file, which is the whole reason it is stamped. **`derived: true` on its own is not a claim of completeness**, and without this number a thin answer is indistinguishable from a thorough one — which is the same conflation `shaped-by-derived` exists to remove, one level down. Reporting it only in step 7's confirmation is not enough: that output is transient, while [[roadmap]] DV8 and [[feature]] `review` Gate A read the *file*, later, and would otherwise treat a 16%-evidence answer as authoritative. Measured shape on a real project: 133 of 159 feature-linked tasks unresolvable — a `shaped-by` derived from 16% of the trail, stamped `true`.
+   - `shaped-by-unresolved: <N>` — how many feature-linked tasks contributed **no** evidence, counted as step 5a's *Attribute only on evidence* paragraph counts them — never restated here, since a second list is what drifted. It counts tasks, not areas, so every area one run writes carries the same number — except an area harvested at a later
+     HEAD, whose re-check (step 5a) can resolve its own tasks differently; that area stamps its own count. Keep this count and step 5a in step — a count whose definition drifts from its producer is not reproducible from the file, which is the whole reason it is stamped. **`derived: true` on its own is not a claim of completeness**, and without this number a thin answer is indistinguishable from a thorough one — which is the same conflation `shaped-by-derived` exists to remove, one level down. Reporting it only in step 7's confirmation is not enough: that output is transient, while [[roadmap]] DV8 and [[feature]] `review` Gate A read the *file*, later, and would otherwise treat a 16%-evidence answer as authoritative. Measured shape on a real project: 133 of 159 feature-linked tasks unresolvable — a `shaped-by` derived from 16% of the trail, stamped `true`.
      - `0` means genuinely complete. Omit the key only when `shaped-by-derived` is `false` (nothing ran, so there is nothing to count).
      - **Expect this number to rise** under step 5a's subject-scoped fallback and its state gate, and record the rise rather than reworking the rules to flatten it: the increase is mention-only attributions correctly refused, not evidence lost. A stricter rule that leaves the count untouched is the suspicious result, not the clean one.
      - A high count is **not** a reason to withhold the derived list — it's a reason to say how thin it is. Consumers weigh it; they don't get to be surprised by it.
