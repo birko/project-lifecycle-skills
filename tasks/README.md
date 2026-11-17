@@ -10,10 +10,10 @@ _Generated 2026-11-17 14:45. Run `/tasks triage` to refresh. **Do not hand-edit*
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 1                  | —                   |
 | todo         | —                  | —                  | 2                   |
-| in-progress  | 2                  | 1                  | 0                   |
+| in-progress  | 1                  | 1                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 9                  | 28                 | 394                 |
+| done         | 10                 | 28                 | 394                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
 `todo` by priority: 1× P2 · 1× P3.
@@ -95,7 +95,7 @@ _None_
     - [x] TASK-281 Three specs omit behaviour their sources state
   - STORY-009 Multi-repo adoption — one layer over many repositories — planned (0/1 done)
     - [ ] TASK-059 Reconcile the already-adopted repos against the grown layer
-- EPIC-011 Skills review 2026-11 — in-progress (32/32 tasks done)
+- EPIC-011 Skills review 2026-11 — done (32/32 tasks done)
   - STORY-029 Regressions and stale siblings left by the 2026-11-15 changes — done (8/8 done)
     - [x] TASK-386 `/specs regen --all` skips an area whose sources have uncommitted edits
     - [x] TASK-387 TASK-385's meaning of "with an upstream" never reached `pick` step 8, the tasks router, or the unlanded-record checks
