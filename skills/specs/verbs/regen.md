@@ -19,20 +19,27 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
 
 ## Steps
 
-1. **Find project root + load `.map.yml`.** Unknown area name → list valid areas and stop.
+1. **Find project root + load `.map.yml`.** Unknown area name → list valid areas and stop. **No area and no flag** (a
+   bare `/specs regen`) → list the valid areas, print `nothing regenerated — name areas, or pass --all, --story or
+   --feature`, and stop: a regen of every area is a choice the caller makes with `--all`, never a default. **`--all`
+   with named areas** → every area, and the named ones are always harvested (step 3's re-run skip spares only areas
+   nobody named); **`--all` with `--story` or `--feature`** → every area, the story or feature adding its provenance and
+   reports, and the areas it resolves always harvested, as named ones are.
 
 2. **Per area — harvest:**
    - Resolve the area's `sources` globs to a concrete file list over the tree as harvest reads it (*Edge cases*):
      tracked files still on disk plus untracked ones git does not ignore (`git ls-files --cached --others
      --exclude-standard -- ':(glob)<glob>' ...`, minus what `git ls-files --deleted` lists for the same globs, for an external source run in its repo root with the glob re-rooted and its prefix restored in the paths, as
      [verify](verify.md)'s *External sources* does; a plain filesystem glob
-     without git). SKILL.md's *Untracked files are out* scopes the unmapped scan (step 6), not this list.
+     without git). SKILL.md's *What the scan covers* bullet (its sentence that untracked files are out) scopes the unmapped scan (step 6),
+     not this list.
    - Record the HEAD this harvest reads (`git rev-parse HEAD`, and each external repo's): step 5d stamps that sha, never
      HEAD at write time, which under `--all` can come after other areas' reviews.
    - Read the **existing spec first** (if any), then the sources.
    - Rewrite the spec per [templates/spec.md](../templates/spec.md): Purpose → `### Requirement:` blocks ("The system SHALL …") → `#### Scenario:` Given/When/Then blocks. Ground every requirement in the code as it **is** — including behavior that looks like a bug (spec it as-is, flag it in step 4).
-   - **Stable-wording rule:** change only what the code contradicts; keep untouched requirements verbatim so the diff means "behavior changed", not "rephrased". **Purpose too**: keep its wording unless the code contradicts it, or an area reworded every run is never *unchanged* (step 4). First-ever harvest of an area has nothing to pair (an existing spec whose frontmatter does not parse, [verify](verify.md)'s *never generated*, counts as one: there is nothing trustworthy to pair it with; step 5a's existing `shaped-by` list is read from what of it
-   still parses, and step 7 reports `shaped-by not recovered: <area>` when none does), so step 4's review is the whole new spec: every requirement is **added**, so the long-requirement flag measures each one; none is classified or asked
+   - **Stable-wording rule:** change only what the code contradicts; keep untouched requirements verbatim so the diff means "behavior changed", not "rephrased". **Purpose too**: keep its wording unless the code contradicts it, or an area reworded every run is never *unchanged* (step 4). First-ever harvest of an area has nothing to pair (an existing spec whose frontmatter does not parse, [verify](verify.md)'s *never generated*, counts as one: there is nothing trustworthy to pair it with; step 5a's existing `shaped-by` list is recovered only when its
+   `shaped-by:` line parses as YAML on its own, and step 7 reports `shaped-by not recovered: <area>` when it does not;
+   with nobody to accept, such an area is not written — step 4), so step 4's review is the whole new spec: every requirement is **added**, so the long-requirement flag measures each one; none is classified or asked
    about, since there was no earlier behaviour for it to change; suspected bugs are raised as step 4 says; and the spec is written only once accepted, as any other area is.
 
 3. **`--all` fan-out:** harvest areas in parallel via the Workflow tool (one agent per area, each returning the new spec body, its resolved file list and recorded HEADs, and its suspected
@@ -40,8 +47,8 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    **Whether this counts as the opt-in a runtime asks for is the runtime's call**, never this file's: Claude Code's
    Workflow tool counts a skill the user invoked whose instructions say to fan out, so a user's `/specs regen --all`
    qualifies there. A caller that chains `regen` itself (`close`, [[fix-next]]) is not the user invoking it: harvest those
-   areas serially unless the user asked for the fan-out. Where the runtime caps agents per fan-out, run the areas in batches
-   within the cap. Then run the diff reviews **serially** — review is a human conversation, not a fan-out.
+   areas serially unless the user asked for the fan-out. Where the runtime enforces a hard cap on agents per fan-out, run the areas in batches within the cap; a size guideline,
+   or a concurrency limit the runtime queues by itself, is not a cap. Then run the diff reviews **serially** — review is a human conversation, not a fan-out.
    - **Write each area as soon as its review is accepted.** Carry an accepted area through steps 5a–5d (derive,
      stamp, write) before the next review starts, so an interrupted run keeps every area already accepted; a run that wrote
      nothing until the last review loses them all (FEATURE-004 D5, after OpenSpec v1.14.1).
@@ -99,7 +106,9 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    - Classify each entry above that changes behaviour, one requirement at a time. Every **changed**, **added** or
      **removed** entry does (on a first-ever harvest nothing is classified, step 2): a line the code does not contradict was restored verbatim by step 2's stable-wording rule
      before review, never shown and exempted. A rename whose statement and scenarios are otherwise unchanged changes
-     none: it is listed, and not classified.
+     none: it is listed, and not classified. A rename whose scenario lines also changed is a **changed** entry for those
+     lines: they are classified and asked about like any change, and can make the area *Unexplained*; the rename itself
+     is still only listed.
      - **Matches an approved decision** — when `--story`/`--feature` context resolves to features, check the diff against their `docs/features/FEATURE-NNN/decisions.md` `approved`/`changed` rows (the [[feature]]
      skill's ledger). Match → clean.
      - **Intended anyway** — user confirms it's expected (e.g. covered by task acceptance criteria). Ask, once per change:
@@ -151,7 +160,9 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
      Reject → discard the new body, write nothing. **No answer, or nobody to ask:** the area is accepted only when no
      entry in it is **Unexplained** — every behaviour change matched an approved decision or was classified *intended
      anyway* (by the user, or by the verb that made it, above), or the diff changed no behaviour. A first-ever harvest has nothing to
-     classify, so it is accepted on that test too. An area with any Unexplained entry is not written; report it in step 7
+     classify, so it is accepted on that test too — **except one that would replace an existing spec whose frontmatter does
+     not parse**: its earlier requirements are dropped with nobody reviewing them, so it is not written, reported
+     `not written: <area> — existing spec unparseable; review the new spec by hand`. An area with any Unexplained entry is not written; report it in step 7
      as `not written — <n> unexplained changes nobody accepted`. Writing it would bury the change in a commit whose
      spec reads fresh, while an unwritten area stays stale where [verify](verify.md) keeps showing it. (Decided by the
      user, 2026-11-15, TASK-393.)
@@ -269,7 +280,7 @@ Regenerate spec(s) from code, present the spec diff as a behavioral-change revie
    Report the count in step 7 even when it is zero (without git, *not checked*, above) — a check whose output is invisible when it passes is
    indistinguishable from one that never ran.
 
-7. **Confirm:** per area — regenerated / restamped, no requirement changed / rejected / already current (step 3's skip) / not written (step 4's unattended accept) / map stale (sources resolve to zero files) / too large (with the files and lines measured, split suggested), the last two from *Edge cases*; findings raised, each with its outcome (step 4); each task whose state contradicts a `pr:` that landed (step 5a); under `--story`/`--feature`, the `unresolved for`, `no mapped area` and `outside the named areas` lines; each task counted unresolved because its PR
+7. **Confirm:** per area — regenerated / restamped, no requirement changed / rejected / already current (step 3's skip) / not written (step 4's unattended accept) / map stale (sources resolve to zero files) / too large (with the files and lines measured, split suggested) / `shaped-by not recovered`, the last two from *Edge cases*; findings raised, each with its outcome (step 4); each task whose state contradicts a `pr:` that landed (step 5a); under `--story`/`--feature`, the `unresolved for`, `no mapped area` and `outside the named areas` lines; each task counted unresolved because its PR
    could not be read, and why (step 5a); each external repo whose HEAD could not be read (step 5c); a dirty working tree
    (*Edge cases*); unmapped count, or *not checked* without git; and the two provenance numbers from step 5b (`shaped-by-derived`, `shaped-by-unresolved`) plus how many tasks the state gate rejected while a commit led its subject with their id — that last count is a trail contradiction someone should fix at the source, and it is invisible unless this step prints it. Suggest committing the spec changes with the related work (don't auto-commit).
 

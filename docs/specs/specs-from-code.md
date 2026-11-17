@@ -1,6 +1,6 @@
 ---
 area: specs-from-code
-generated-at: e83bddc89511d396d0c63411ccb5df61ed207d89
+generated-at: e86c4b2d9f794437ae6e3d88b01f01ce90ba31dd
 generated-on: 2026-11-15
 sources:
   - skills/specs/SKILL.md
@@ -296,7 +296,7 @@ The system SHALL accept named areas, `--all`, `--story STORY-NNN` (areas resolve
 
 ### Requirement: Harvest grounds the spec in the code as it is
 
-The system SHALL resolve an area's globs to a concrete file list over the working tree — tracked files on disk plus untracked files git does not ignore — record the HEAD it reads, read any existing spec before the sources, and write a Purpose paragraph followed by requirement blocks stated as "The system SHALL …", each with at least one Given/When/Then scenario, describing behaviour as the code actually has it including behaviour that looks like a bug. An area whose sources exceed one read pass SHALL get no spec: the run reports it as too large, with the files and lines it measured and a suggested split, and goes on to the other areas. A Purpose paragraph SHALL keep its wording unless the code contradicts it, as requirements do. Named areas given together with a story or feature SHALL regenerate the named areas only, the story contributing provenance and a report of its tasks outside them. A `pr:` value of seven or more hex characters that resolves to a commit SHALL be read as a commit, any other all-digit value as a PR number.
+The system SHALL resolve an area's globs to a concrete file list over the working tree — tracked files on disk plus untracked files git does not ignore — record the HEAD it reads, read any existing spec before the sources, and write a Purpose paragraph followed by requirement blocks stated as "The system SHALL …", each with at least one Given/When/Then scenario, describing behaviour as the code actually has it including behaviour that looks like a bug. An area whose sources exceed one read pass SHALL get no spec: the run reports it as too large, with the files and lines it measured and a suggested split, and goes on to the other areas. A Purpose paragraph SHALL keep its wording unless the code contradicts it, as requirements do. A bare regen with no area and no flag SHALL regenerate nothing and list the valid areas; `--all` SHALL cover any named areas given with it, those and the areas a story or feature resolves always harvested; a first harvest that would replace an existing spec whose frontmatter does not parse SHALL not be written without a person accepting it. A renamed requirement whose scenario lines also changed SHALL have those lines classified as a change. Named areas given together with a story or feature SHALL regenerate the named areas only, the story contributing provenance and a report of its tasks outside them. A `pr:` value of seven or more hex characters that resolves to a commit SHALL be read as a commit, any other all-digit value as a PR number.
 
 #### Scenario: Apparent bug in the source
 
