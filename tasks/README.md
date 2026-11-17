@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-17 15:15. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-17 18:19. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
-| planned      | 0                  | 1                  | —                   |
-| todo         | —                  | —                  | 2                   |
-| in-progress  | 1                  | 1                  | 0                   |
+| planned      | 0                  | 0                  | —                   |
+| todo         | —                  | —                  | 8                   |
+| in-progress  | 1                  | 2                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 10                 | 28                 | 395                 |
+| done         | 10                 | 28                 | 396                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 1× P2 · 1× P3.
+`todo` by priority: 4× P2 · 4× P3.
 
 ## In progress now
 
@@ -28,7 +28,7 @@ _None_
 
 ## Tree
 
-- EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (50/52 tasks done)
+- EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (51/59 tasks done)
   - STORY-001 Bootstrap the universal layer on this repo — done (1/1 done)
     - [x] TASK-002 Scaffold the universal layer onto this repo
   - STORY-002 `adopt-project` — the brownfield front door — done (15/15 done)
@@ -93,43 +93,15 @@ _None_
     - ~~TASK-113 Five capabilities a consumer would expect have no area, and one of them is writing the code~~
     - [x] TASK-103 Four capability areas are named for the product's shape rather than a consumer's need
     - [x] TASK-281 Three specs omit behaviour their sources state
-  - STORY-009 Multi-repo adoption — one layer over many repositories — planned (0/1 done)
-    - [ ] TASK-059 Reconcile the already-adopted repos against the grown layer
-- EPIC-011 Skills review 2026-11 — done (32/32 tasks done)
-  - STORY-029 Regressions and stale siblings left by the 2026-11-15 changes — done (8/8 done)
-    - [x] TASK-386 `/specs regen --all` skips an area whose sources have uncommitted edits
-    - [x] TASK-387 TASK-385's meaning of "with an upstream" never reached `pick` step 8, the tasks router, or the unlanded-record checks
-    - [x] TASK-388 TASK-001's story edges: two readers treat only `done` as satisfied, and a story's wait is promised to its first task by nothing
-    - [x] TASK-389 The prototype-line rule can pick the template's hint, and the features index is reported both *created* and *regenerated*
-    - [x] TASK-390 LAYER.md still names two delegating rows, and test files alone are both a working runner and `unknown`
-    - [x] TASK-399 Lint check 10 reports "every spec file is well formed" when its own awk pipeline fails
-    - [x] TASK-391 Three small defects: a section pointer in `domain`, check 10's line numbers after a fence, and the watcher's grep under pipefail
-    - [x] TASK-397 `/tasks move` puts a task under a story that waits, and the task does not inherit the wait
-  - STORY-030 Ambiguities a cold read found in text that predates 2026-11-15 — done (24/24 done)
-    - [x] TASK-392 `change-review` and `skill-authoring-rules` are stale: TASK-385 and TASK-384 changed their sources unrestamped
-    - [x] TASK-393 `specs` `regen`: thirteen places a cold reader had to guess or found two sentences disagreeing
-    - [x] TASK-394 `tasks` `close`: about two dozen places a cold reader had to guess or found two sentences disagreeing
-    - [x] TASK-395 `adopt-project`: places a cold reader had to guess or found two sentences disagreeing
-    - [x] TASK-396 `new-project` and `LAYER.md`: places a cold reader had to guess or found two sentences disagreeing
-    - [x] TASK-400 `tasks` `close`: six older points the second cold read found once TASK-394's were fixed
-    - [x] TASK-401 `tasks` `close`: eleven older points the third cold read found once TASK-400's were fixed
-    - [x] TASK-402 `specs` `regen`: seventeen older points the second and third cold reads found once TASK-393's were fixed
-    - [x] TASK-403 `specs` `regen`: eight older points the fourth and fifth cold reads found once TASK-402's were fixed
-    - [x] TASK-404 `specs` `regen`: seven older points the sixth cold read and TASK-403's review found once TASK-403's were fixed
-    - [x] TASK-405 `specs` `regen` puts unattended outcomes on "nobody to ask" but declares no flag saying nobody is there
-    - [x] TASK-406 `tasks` `close`: seven older points the fourth cold read found once TASK-401's restructure was in
-    - [x] TASK-407 `tasks` `close`: twelve older points the fifth cold read found once TASK-406's were fixed
-    - [x] TASK-408 `tasks` `close`: nine older points the sixth cold read found once TASK-407's were fixed
-    - [x] TASK-409 `tasks` `close`: seven older points the seventh cold read found once TASK-408's were fixed
-    - [x] TASK-410 `tasks` `close`: fourteen older points the eighth and ninth cold reads found once TASK-409's were fixed
-    - [x] TASK-411 `tasks` `close`: seven older points the tenth cold read found once TASK-410's were fixed
-    - [x] TASK-412 `tasks` `close`: eight older points the eleventh cold read found once TASK-411's were fixed
-    - [x] TASK-413 `tasks` `close`: the eight points two independent cold readers both raised
-    - [x] TASK-414 `specs` `regen`: three older points two independent cold readers both raised once TASK-404's were fixed
-    - [x] TASK-415 `specs` `init`: the adopt-hand-written-specs question has no wording and no answer-less path
-    - [x] TASK-416 `tasks` `init`: no argument says a question was asked and went unanswered, so a front door's unanswered mode or integration is asked again
-    - [x] TASK-417 `specs` `regen`: four older points two independent cold readers both raised once TASK-414's were fixed
-    - [x] TASK-398 `LAYER.md`'s "not a delegation" kinds miss rows that name a verb for an offer, and `adopt-project` calls the Owner column "the list"
+  - STORY-009 Multi-repo adoption — one layer over many repositories — in-progress (1/8 done)
+    - [x] TASK-059 Reconcile the already-adopted repos against the grown layer
+    - [ ] TASK-419 Re-check STORY-009's premise — the Framework root is git-tracked now
+    - [ ] TASK-420 adopt-project's ancestor-repo question has no answer for a monorepo whose layer lives in a subfolder
+    - [ ] TASK-422 The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere"
+    - [ ] TASK-423 /tasks new has no way to file a defect that adopt-project's "fix it now" has already fixed
+    - [ ] TASK-421 adopt-project's step 1 says "file them per step 3b" with no carve-out for a scoped run
+    - [ ] TASK-424 A tasks-skill parent check reports a polyrepo's cross-repo story references as missing
+    - [ ] TASK-425 /feature status reads an older idea.md whose prototype line is a list item as having no prototype
 
 ## Loose tasks
 
@@ -141,15 +113,15 @@ _None_
 - [x] TASK-014 The repo's own records don't reflect the day's shipped skills (architecture doc + changelog) (P2, unassigned)
 - [x] TASK-034 `tasks/README.md` holds narrative its own template cannot regenerate (P2, agent)
 - ~~TASK-121 `/tasks pick` should offer to run the task in a subagent, and say when that is the wrong choice~~ (P2, agent)
+- [x] TASK-418 `feature` skill prose: a broken sentence, a bold label, a second task collection — and a spec's misplaced scenario (P2, agent)
 - [x] TASK-191 Re-measure the § Comments table for the two lint scripts TASK-190 changed (P3, unassigned)
 - [x] TASK-261 Run the deletion test on the three `help` verb files, and keep or fold each one (P3, agent)
 - [x] TASK-359 Regenerate the `test-authoring` spec, two commits behind its sources (P3, agent)
 - [x] TASK-372 Respec four spec areas whose sources changed without a respec (P3, agent)
-- [x] TASK-418 `feature` skill prose: a broken sentence, a bold label, a second task collection — and a spec's misplaced scenario (P2, agent)
 - [ ] TASK-374 Retire FEATURE-003's state-model playground once TASK-124's test no longer needs it (P3, human)
 
 <details>
-<summary>Completed (9 epics)</summary>
+<summary>Completed (10 epics)</summary>
 
 - EPIC-002 Close-gate findings on the skill set — done (121/121 tasks done)
   - STORY-010 `verify-conventions` — what the lint skips and what it fails to say — done (2/2 done)
@@ -454,7 +426,7 @@ _None_
     - [x] TASK-350 `/feature decide`'s verdict question has no answer-less path, and nobody commits what `prototype` writes
     - [x] TASK-283 `/populate-tests verify` and `ledger` never say what they do when there is no harness
     - [x] TASK-301 `improve-architecture`'s `since <commit>` lines never say which commit they name
-  - STORY-024 Lists, labels and references that no longer match what they describe — in-progress (24/24 done)
+  - STORY-024 Lists, labels and references that no longer match what they describe — done (24/24 done)
     - [x] TASK-224 Two restated lists of verbs have drifted from the verbs
     - [x] TASK-225 Two sentences still describe the task states before FEATURE-003
     - [x] TASK-226 Three references point at things that do not exist
@@ -496,5 +468,40 @@ _None_
 - EPIC-010 Interaction-design (UX) guidance in the skill set — done (1/1 tasks done)
   - STORY-028 A UX baseline that the review and prototype skills read — done (1/1 done)
     - [x] TASK-293 A UX baseline that `/verify-conventions` and `/feature prototype` read, the way they read the smell inventory · FEATURE-005
+- EPIC-011 Skills review 2026-11 — done (32/32 tasks done)
+  - STORY-029 Regressions and stale siblings left by the 2026-11-15 changes — done (8/8 done)
+    - [x] TASK-386 `/specs regen --all` skips an area whose sources have uncommitted edits
+    - [x] TASK-387 TASK-385's meaning of "with an upstream" never reached `pick` step 8, the tasks router, or the unlanded-record checks
+    - [x] TASK-388 TASK-001's story edges: two readers treat only `done` as satisfied, and a story's wait is promised to its first task by nothing
+    - [x] TASK-389 The prototype-line rule can pick the template's hint, and the features index is reported both *created* and *regenerated*
+    - [x] TASK-390 LAYER.md still names two delegating rows, and test files alone are both a working runner and `unknown`
+    - [x] TASK-399 Lint check 10 reports "every spec file is well formed" when its own awk pipeline fails
+    - [x] TASK-391 Three small defects: a section pointer in `domain`, check 10's line numbers after a fence, and the watcher's grep under pipefail
+    - [x] TASK-397 `/tasks move` puts a task under a story that waits, and the task does not inherit the wait
+  - STORY-030 Ambiguities a cold read found in text that predates 2026-11-15 — done (24/24 done)
+    - [x] TASK-392 `change-review` and `skill-authoring-rules` are stale: TASK-385 and TASK-384 changed their sources unrestamped
+    - [x] TASK-393 `specs` `regen`: thirteen places a cold reader had to guess or found two sentences disagreeing
+    - [x] TASK-394 `tasks` `close`: about two dozen places a cold reader had to guess or found two sentences disagreeing
+    - [x] TASK-395 `adopt-project`: places a cold reader had to guess or found two sentences disagreeing
+    - [x] TASK-396 `new-project` and `LAYER.md`: places a cold reader had to guess or found two sentences disagreeing
+    - [x] TASK-400 `tasks` `close`: six older points the second cold read found once TASK-394's were fixed
+    - [x] TASK-401 `tasks` `close`: eleven older points the third cold read found once TASK-400's were fixed
+    - [x] TASK-402 `specs` `regen`: seventeen older points the second and third cold reads found once TASK-393's were fixed
+    - [x] TASK-403 `specs` `regen`: eight older points the fourth and fifth cold reads found once TASK-402's were fixed
+    - [x] TASK-404 `specs` `regen`: seven older points the sixth cold read and TASK-403's review found once TASK-403's were fixed
+    - [x] TASK-405 `specs` `regen` puts unattended outcomes on "nobody to ask" but declares no flag saying nobody is there
+    - [x] TASK-406 `tasks` `close`: seven older points the fourth cold read found once TASK-401's restructure was in
+    - [x] TASK-407 `tasks` `close`: twelve older points the fifth cold read found once TASK-406's were fixed
+    - [x] TASK-408 `tasks` `close`: nine older points the sixth cold read found once TASK-407's were fixed
+    - [x] TASK-409 `tasks` `close`: seven older points the seventh cold read found once TASK-408's were fixed
+    - [x] TASK-410 `tasks` `close`: fourteen older points the eighth and ninth cold reads found once TASK-409's were fixed
+    - [x] TASK-411 `tasks` `close`: seven older points the tenth cold read found once TASK-410's were fixed
+    - [x] TASK-412 `tasks` `close`: eight older points the eleventh cold read found once TASK-411's were fixed
+    - [x] TASK-413 `tasks` `close`: the eight points two independent cold readers both raised
+    - [x] TASK-414 `specs` `regen`: three older points two independent cold readers both raised once TASK-404's were fixed
+    - [x] TASK-415 `specs` `init`: the adopt-hand-written-specs question has no wording and no answer-less path
+    - [x] TASK-416 `tasks` `init`: no argument says a question was asked and went unanswered, so a front door's unanswered mode or integration is asked again
+    - [x] TASK-417 `specs` `regen`: four older points two independent cold readers both raised once TASK-414's were fixed
+    - [x] TASK-398 `LAYER.md`'s "not a delegation" kinds miss rows that name a verb for an offer, and `adopt-project` calls the Owner column "the list"
 
 </details>
