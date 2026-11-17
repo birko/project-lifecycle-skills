@@ -160,4 +160,12 @@ no one approved: **blessing is a precondition of `verified`, not merely of writi
 ## Edge cases
 
 - **No obvious behavioral code** (docs-only, pure contracts/markers) — say so and write the map with `areas: []`, `coverage: not-applicable` and step 4's other two keys, with no blessing asked (§ *Blessing*); don't invent areas for a project with no observable behavior.
-- **Existing hand-written specs/docs** in `docs/specs/` — never overwrite; ask whether to adopt them as areas (add frontmatter + map entry) or leave them outside the map.
+- **Existing hand-written specs/docs** in `docs/specs/` — never overwrite them. Put this question, once, over all of them:
+
+  > **`docs/specs/` already holds `<N>` hand-written files: `<paths>`. Adopt each as a spec area (I add its frontmatter
+  > and a map entry, and regen then owns it), or leave it outside the map as you wrote it?**
+
+  **Adopt** → add the frontmatter and the map entry for that file; its content is untouched until a regen. **Leave** → the
+  file stays as it is and outside the map. **No answer, or nobody to ask:** leave every one outside the map, unchanged,
+  and report `hand-written, not adopted (unanswered): <paths>` — adopting hands a person's file to a generator, which
+  is a decision nobody made.

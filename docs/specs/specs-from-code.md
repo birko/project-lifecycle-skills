@@ -1,6 +1,6 @@
 ---
 area: specs-from-code
-generated-at: 1e1054530f12f135421c7572541bca9c55444bfa
+generated-at: e83bddc89511d396d0c63411ccb5df61ed207d89
 generated-on: 2026-11-15
 sources:
   - skills/specs/SKILL.md
@@ -138,7 +138,7 @@ The system SHALL treat dot-prefixed paths as ordinary scan members, skipping onl
 
 ### Requirement: Init discovers a capability map
 
-The system SHALL, on `init`, find the project root by the same walk the task tracker uses — the walk only, never its question or a write to the tracker's configuration, falling back to the current directory reported as inferred — read the project's agent guide and readme first and prefer their vocabulary, survey the source structure (fanning out one explorer per top-level source folder for a large codebase), and propose areas with source globs plus an `ignore` list of build output, tests, generated code and vendored dependencies.
+The system SHALL, on `init`, find the project root by the same walk the task tracker uses — the walk only, never its question or a write to the tracker's configuration, falling back to the current directory reported as inferred — read the project's agent guide and readme first and prefer their vocabulary, survey the source structure (fanning out one explorer per top-level source folder for a large codebase), and propose areas with source globs plus an `ignore` list of build output, tests, generated code and vendored dependencies. Hand-written files already in `docs/specs/` SHALL never be overwritten: one question asks whether to adopt each as an area, and with no answer every one stays outside the map, unchanged, and is reported.
 
 #### Scenario: Polyrepo meta-root
 
