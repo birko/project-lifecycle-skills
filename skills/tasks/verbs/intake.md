@@ -1,7 +1,7 @@
 # /tasks intake — file a review pass as tracked work
 
 A review pass produced findings. Turn them into a **drainable backlog**: one EPIC for the pass,
-STORYs by severity theme, one TASK per coherent fix group — each task self-contained and carrying the
+STORYs by subject theme, one TASK per coherent fix group — each task self-contained and carrying the
 finding ids it remediates.
 
 This is the review-side mirror of `/feature decompose`: that verb batches

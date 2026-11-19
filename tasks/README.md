@@ -2,7 +2,7 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-19 22:40. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-19 18:20. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
@@ -10,17 +10,17 @@ _Generated 2026-11-19 22:40. Run `/tasks triage` to refresh. **Do not hand-edit*
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 0                  | —                   |
 | todo         | —                  | —                  | 1                   |
-| in-progress  | 1                  | 1                  | 0                   |
+| in-progress  | 1                  | 1                  | 1                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 10                 | 29                 | 409                 |
+| done         | 10                 | 29                 | 410                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
 `todo` by priority: 1× P3.
 
 ## In progress now
 
-_None_
+- [TASK-432](_loose/TASK-432-rewrite-readme-current-behaviour.md) — Rewrite README.md so it describes the skills' current behaviour (P2, agent)
 
 ## Awaiting verification
 
@@ -28,7 +28,7 @@ _None_
 
 ## Tree
 
-- EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (52/60 tasks done)
+- EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (64/65 tasks done)
   - STORY-001 Bootstrap the universal layer on this repo — done (1/1 done)
     - [x] TASK-002 Scaffold the universal layer onto this repo
   - STORY-002 `adopt-project` — the brownfield front door — done (15/15 done)
@@ -99,14 +99,16 @@ _None_
     - [x] TASK-420 adopt-project's ancestor-repo question has no answer for a monorepo whose layer lives in a subfolder
     - [x] TASK-422 The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere"
     - [x] TASK-423 /tasks new has no way to file a defect that adopt-project's "fix it now" has already fixed
+    - [x] TASK-426 adopt-project's step 3b offers a new task, and a fix, for a defect the repo's tracker already holds
     - [x] TASK-427 On a pr-per-task repo with no upstream, a task filed and then picked in place never reaches the default branch until it merges
     - [x] TASK-428 `siblings.root` walks down: every git repo below the family root is a member, however deep
     - [x] TASK-429 `depends-on:` and `blocks:` accept another repo's task as `<repo>/TASK-NNN`, resolved read-only through the family root
-    - [x] TASK-430 `/adopt-project` asks once for the family root when the survey sees sibling git repos
     - [x] TASK-421 adopt-project's step 1 says "file them per step 3b" with no carve-out for a scoped run
     - [x] TASK-424 A tasks-skill parent check reports a polyrepo's cross-repo story references as missing
     - [x] TASK-425 /feature status reads an older idea.md whose prototype line is a list item as having no prototype
-    - [x] TASK-426 adopt-project's step 3b offers a new task, and a fix, for a defect the repo's tracker already holds
+    - [x] TASK-430 `/adopt-project` asks once for the family root when the survey sees sibling git repos
+  - (epic level) — 1/1 done
+    - [x] TASK-431 *Next up* hides a task whose `depends-on:` is unmet, local or cross-repo, as it hides blocked and taken ones
 
 ## Loose tasks
 
@@ -119,17 +121,17 @@ _None_
 - [x] TASK-034 `tasks/README.md` holds narrative its own template cannot regenerate (P2, agent)
 - ~~TASK-121 `/tasks pick` should offer to run the task in a subagent, and say when that is the wrong choice~~ (P2, agent)
 - [x] TASK-418 `feature` skill prose: a broken sentence, a bold label, a second task collection — and a spec's misplaced scenario (P2, agent)
+- [ ] TASK-432 Rewrite README.md so it describes the skills' current behaviour (P2, agent) ← in-progress
+- [x] TASK-433 `/tasks intake` opens by saying STORYs are grouped by severity theme, while its own ladder groups by subject (P2, agent)
 - [x] TASK-191 Re-measure the § Comments table for the two lint scripts TASK-190 changed (P3, unassigned)
 - [x] TASK-261 Run the deletion test on the three `help` verb files, and keep or fold each one (P3, agent)
 - [x] TASK-359 Regenerate the `test-authoring` spec, two commits behind its sources (P3, agent)
 - [x] TASK-372 Respec four spec areas whose sources changed without a respec (P3, agent)
-- [ ] TASK-374 Retire FEATURE-003's state-model playground once TASK-124's test no longer needs it (P3, human)
+- [ ] TASK-374 Retire FEATURE-003's state-model playground once TASK-124's test no longer needs it (P3, human) ⏳ waits on TASK-124
 
 <details>
 <summary>Completed (10 epics)</summary>
 
-  - (epic level) — 1/1 done
-    - [x] TASK-431 *Next up* hides a task whose `depends-on:` is unmet, local or cross-repo, as it hides blocked and taken ones
 - EPIC-002 Close-gate findings on the skill set — done (121/121 tasks done)
   - STORY-010 `verify-conventions` — what the lint skips and what it fails to say — done (2/2 done)
     - [x] TASK-013 verify-conventions must say which sections it read — the output format has no slot for it
