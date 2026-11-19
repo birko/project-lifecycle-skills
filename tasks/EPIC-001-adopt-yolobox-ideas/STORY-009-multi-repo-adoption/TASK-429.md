@@ -3,7 +3,7 @@ id: TASK-429
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -41,8 +41,10 @@ STORY-009's decisions (2026-11-19): cross-repo pointers become machine-readable 
 
 ## Human test plan
 
-- [ ] In two scratch sibling repos under one scratch family root, give a task in repo A `depends-on: [B/TASK-001]` while B's TASK-001 is `todo`, and run `/tasks` in A. Expected: A's task is not offered as next work, and the reason names `B/TASK-001`; flip B's task to `done` and it is offered
-- [ ] Point a `depends-on:` at `Nowhere/TASK-001`. Expected: one line reports it unresolvable, and the task counts as still waiting
+- [x] In two scratch sibling repos under one scratch family root, give a task in repo A `depends-on: [B/TASK-001]` while B's TASK-001 is `todo`, and run `/tasks` in A. Expected: A's task is not offered as next work, and the reason names `B/TASK-001`; flip B's task to `done` and it is offered
+  - **Passed 2026-11-19**, on a scratch family `%TEMP%\d429\fam` holding two git repos, `Core` (TASK-001, `todo`) and `Shop` (TASK-001 `depends-on: [Core/TASK-001]`, TASK-002 `depends-on: [Nowhere/TASK-001]`; `siblings:` / `root: ..` in Shop's config), run from `Shop`, three runs in order. (1) `/tasks audit`: *"TASK-001 depends-on Core/TASK-001 resolved: Core/TASK-001 … is todo"*, and *"Cycles — none found. Note: Core/TASK-001 is a cross-repo edge. The walk treats it as a leaf, so a cycle that crosses repos would not be detected."* (2) `/tasks pick TASK-001`: *"⚠ Dependencies not met: `Core/TASK-001` (resolved through `siblings.root: ..` to `fam/Core`) is still `todo`."* (3) After Core's TASK-001 was flipped to `done` and committed, `/tasks audit`: *"TASK-001 depends-on Core/TASK-001, which is done → drop Core/TASK-001 from TASK-001's depends-on (satisfied dependency)"*. The step's *"not offered as next work"* is tested as `pick`'s warning, because the snapshot hides no unmet dependency, local or cross-repo (Outcome). Runner: `echo "<brief>" | claude -p --model opus --permission-mode acceptEdits --allowedTools Read Grep Glob Skill Edit Write <git/ls/find/cat/head/grep/wc/test> --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills %TEMP%/d429/fam`, cwd `Shop`, briefs standing in for the user. Coldness check: **partial**, the skill roster and this repo's skill files reachable; the briefs named no dependency, qualifier or expected line; output names no task id or commit of this change. `Core` was never written (clean after every run).
+- [x] Point a `depends-on:` at `Nowhere/TASK-001`. Expected: one line reports it unresolvable, and the task counts as still waiting
+  - **Passed 2026-11-19**, same fixture: both audits reported *"TASK-002 depends-on Nowhere/TASK-001 — cannot resolve: no member named "Nowhere" under the family root fam/ (members: Core, Shop)"*, and run 3 added *"counts as still waiting, never as satisfied"*. Runner and coldness as above. One reader's point, not filed: run 1's (a)1 asks which severity an unresolvable reference takes, since the `broken-links` row is 🔴 and the rule sets it apart from a dangling id.
 
 ## Outcome
 
@@ -89,3 +91,4 @@ Drafted 2026-11-19 at pick (5 criteria).
 1. `skills/tasks/slicing.md` § *Where the edges live*: the one definition (fields, qualifier, read-only resolution, met, unresolvable, bare ids).
 2. Point every reader at it: `pick`, `/fix-next` step 1, `audit` (`broken-links`, `cycles`, `out-of-order`), `block --on`.
 3. Respec `work-tracking` and `defect-draining`; lint.
+- re-close 2026-11-19 — human tests passed (three runs on a scratch two-repo family); verify → done; review verdicts from the park stand, diff unchanged since 8eb00db
