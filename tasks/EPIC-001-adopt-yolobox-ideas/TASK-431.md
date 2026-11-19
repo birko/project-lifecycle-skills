@@ -3,7 +3,7 @@ id: TASK-431
 parent: EPIC-001
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: verify
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P3
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -33,11 +33,11 @@ behaviour was described as *not offered as next work*, which is what this task m
 
 ## Acceptance criteria
 
-- [ ] `skills/tasks/SKILL.md` § *Collection pass*: `nextUpTasks[]` excludes a task whose `depends-on:` holds an id that is unmet, local or another repo's, an unresolvable one included, all read per `skills/tasks/slicing.md` § *Where the edges live*; the reason is stated inline
-- [ ] The excluded tasks stay visible: in the dashboard tree and in `pick`'s numbered list, marked as waiting with the ids they wait on, so hiding them from *Next up* never hides them altogether
-- [ ] The tie line rule (a task left out for being taken, blocked or awaiting verification is not counted in the cut) names a waiting task too
-- [ ] Siblings checked: `triage`'s dashboard, `pick`'s list, [[roadmap]]'s compact slice and `/fix-next` step 1 agree, and each is fixed or named as already consistent
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] `skills/tasks/SKILL.md` § *Collection pass*: `nextUpTasks[]` excludes a task whose `depends-on:` holds an id that is unmet, local or another repo's, an unresolvable one included, all read per `skills/tasks/slicing.md` § *Where the edges live*; the reason is stated inline
+- [x] The excluded tasks stay visible: in the dashboard tree and in `pick`'s numbered list, marked as waiting with the ids they wait on, so hiding them from *Next up* never hides them altogether
+- [x] The tie line rule (a task left out for being taken, blocked or awaiting verification is not counted in the cut) names a waiting task too
+- [x] Siblings checked: `triage`'s dashboard, `pick`'s list, [[roadmap]]'s compact slice and `/fix-next` step 1 agree, and each is fixed or named as already consistent
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
@@ -48,6 +48,34 @@ behaviour was described as *not offered as next work*, which is what this task m
 
 - [ ] In a scratch tree, give TASK-B `depends-on: [TASK-A]` with TASK-A `todo`, both P1, and run `/tasks`. Expected: *Next up* lists TASK-A and not TASK-B, and the tree still shows TASK-B marked as waiting on TASK-A; close TASK-A and TASK-B appears in *Next up*
 
+## Outcome
+
+**What changed.**
+- **`nextUpTasks[]`** (`skills/tasks/SKILL.md` § *Collection pass*) leaves out a **waiting** task. A task waits when its
+  `depends-on:` holds an unmet id: a local task or story that is neither `done` nor `cancelled`, or another repo's id that
+  is unmet or cannot be resolved, all read per `slicing.md` § *Where the edges live*. The reason is stated inline.
+- **The snapshot's heading** reads *blocked and waiting excluded*.
+- **The tie-line rule** counts a waiting task, like a taken or blocked one, as never in the ranking.
+- **A waiting task stays visible everywhere else (criterion 2):** `triage`'s tree and `pick`'s list mark it
+  `⏳ waits on <ids>`. `pick` keeps it on offer with its existing warning, so a person can still start it.
+
+**Siblings (criterion 4):**
+- `/fix-next` step 1 already excluded unmet `depends-on`, and the two views now agree.
+- [[roadmap]] has no *Next up* of its own; its compact slice is the snapshot's.
+- `block.md` and `close.md` describe blocked tasks leaving *Next up*, which still holds.
+
+**Step-6 split: 0/0.** Prose only; `skills-lint.sh` is a contract pin, not evidence. Proof: the `## Human test plan` runs.
+
+**Judgement call.** *A new marker, `⏳ waits on <ids>`, rather than reusing `⚠ blocked`.* A waiting task is not
+blocked (nobody held it, and it starts as soon as its dependency closes), and § *Lifecycle* keeps `blocked` for a
+person's hold.
+
+**Spec.** `work-tracking`: the snapshot requirement excludes waiting tasks and names the marker, with a scenario *A task
+waiting on an open dependency*.
+
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-431` — leave empty until then._
+Drafted 2026-11-19 at pick (5 criteria).
+1. `skills/tasks/SKILL.md`: `nextUpTasks[]` excludes waiting tasks; the snapshot heading; the tie-line rule.
+2. `triage.md` and `pick.md`: the `⏳ waits on <ids>` marker.
+3. Siblings: `/fix-next`, [[roadmap]], `block`, `close`. Respec `work-tracking`; lint.

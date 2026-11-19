@@ -14,7 +14,9 @@ Filter open tasks, present them, mark the chosen one in-progress, present its bo
      remedy: *"`--across` is read-only; run `/tasks --across` to see every project, then pick from inside
      the repo that owns the task."* Ids there are printed `<repo>/TASK-NNN`, so the owning repo is
      already named.
-   - `--status` — default `todo`. A **blocked** `todo` task is listed too, marked `⚠ blocked: <reason>`, so it
+   - `--status` — default `todo`. A **waiting** `todo` task (an unmet `depends-on:`, [SKILL.md](../SKILL.md) § *Collection
+     pass*, `nextUpTasks[]`) is listed, marked `⏳ waits on <ids>`: it is left out of *Next up*, so this list is where it
+     stays on offer. A **blocked** `todo` task is listed too, marked `⚠ blocked: <reason>`, so it
      is never forgotten (FEATURE-003 D6); an old-form `status: blocked` task is listed the same way, with
      `prior state unknown`. Either form is defined in [SKILL.md](../SKILL.md) § *Lifecycle*.
    - `--priority` — filter (default: all)

@@ -78,7 +78,7 @@ Compact terminal view — counts, what's active, what's next. Renders to stdout 
    In progress: <list or "(none)">          ← a blocked one carries "⚠ blocked: <reason>", a taken one "taken: <branch>"
    Awaiting verification: <list or "(none)">
 
-   Next up (top 3 in task order, blocked excluded):
+   Next up (top 3 in task order, blocked and waiting excluded):
      TASK-NNN  <title>  <priority>  <assignee>
      ...
      ordered by id where priority and created tie: <ids> (+<n> not shown) — nobody ranked them   ← only on a tie, § Collection pass
@@ -209,7 +209,14 @@ from every project at once to answer a question only occasionally asked.
    - `inProgressTasks[]` — TASKs with `status: in-progress`, **plus every taken task** (below), each taken one
      carrying the branch that took it, sorted in **task order** (below)
    - `inReviewTasks[]` — TASKs with `status: review` or `status: verify` (code done, awaiting sign-off). **In any workspace, also any task whose own branch copy reads `verify` or `review`** (`git show task/TASK-NNN:<task file>`, or `git show <remote>/task/TASK-NNN:<task file>` when the branch exists only on a remote, where there is no local ref to read). A close parked in a worktree writes `verify` on the task branch only, so the default branch's copy still reads `in-progress` (or `todo` with an upstream), and the debt would otherwise be invisible.
-   - `nextUpTasks[]` — TASKs with `status: todo` (NOT blocked by either form, NOT taken — below), sorted in **task order**
+   - `nextUpTasks[]` — TASKs with `status: todo` (NOT blocked by either form, NOT taken — below, NOT **waiting**), sorted in **task order**.
+     **Waiting** means its `depends-on:` holds an id that is unmet: a local task or story that is neither `done` nor
+     `cancelled`, or another repo's id that is unmet or cannot be resolved, all read per [slicing.md](slicing.md)
+     § *Where the edges live*. *Next up* answers *what can I start now*, and a waiting task cannot; ranking it there let it
+     take a slot from startable work, and the reader learned it was waiting only from `pick`'s warning. [[fix-next]]
+     already left such tasks out of its pool, so the two views disagreed (decided by the user 2026-11-19, TASK-431).
+     A waiting task stays visible everywhere else: the dashboard tree and `pick`'s list mark it `⏳ waits on <ids>`,
+     and `pick` still lets a person start it, with its warning.
    - **Task order: one total order, used by every list of tasks**, here and in any verb that lists tasks (`pick`
      points here). Three keys, in order:
 
@@ -229,7 +236,7 @@ from every project at once to answer a question only occasionally asked.
      `ordered by id where priority and created tie: TASK-012, TASK-013 (+2 not shown) — nobody ranked them`.
      List the tied tasks that are shown. Then count the tasks the cut left out that tie with a shown one: a
      hidden pair that ties only with each other changes nothing a reader sees. **The cut** is the view's own
-     length limit (the snapshot's top 3). A task the view leaves out for another reason (taken, blocked, awaiting
+     length limit (the snapshot's top 3). A task the view leaves out for another reason (taken, blocked, waiting, awaiting
      verification) was never in the ranking, so it is not counted. A list with no length limit counts nothing,
      and a list of one task has no tie to report. A list that is not read as a
      ranking (in progress, awaiting verification, the dashboard tree) uses the same order and prints no line.

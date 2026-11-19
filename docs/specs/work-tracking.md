@@ -1,6 +1,6 @@
 ---
 area: work-tracking
-generated-at: 81f7b388995c929bbf8c5705bff066c5e4b90d11
+generated-at: af055bfb231be9344003e4f131f2cec942dbad0d
 generated-on: 2026-11-19
 sources:
   - skills/tasks/SKILL.md
@@ -145,6 +145,12 @@ The system SHALL enumerate every epic, story and task file in one pass, read eac
 - **When** the priority breakdown is built
 - **Then** it shows three buckets ordered P1, P2, P3 and drops none
 
+#### Scenario: A task waiting on an open dependency
+
+- **Given** TASK-B with `depends-on: [TASK-A]`, TASK-A at `todo`, both P1
+- **When** the snapshot renders "Next up"
+- **Then** TASK-A is listed and TASK-B is not; the dashboard tree shows TASK-B marked `⏳ waits on TASK-A`; once TASK-A is `done`, TASK-B is listed
+
 #### Scenario: Next-up tasks that tie on every declared key
 
 - **Given** five `todo` tasks, all `P2` and all created on one date: `TASK-010`, `TASK-002`, `TASK-011`, `TASK-009`, `TASK-004`
@@ -181,7 +187,7 @@ The system SHALL treat a `todo` task as taken when a `task/TASK-NNN` branch exis
 
 ### Requirement: Status snapshot and help
 
-The system SHALL render, for a bare `/tasks`, a stdout-only snapshot with the mode in the header, epic, story and task counts by status (each noun singular for a count of one; every status row printed with its count, zero included, except `verify:`; no `cancelled` row; the `todo` breakdown naming only priorities that have a task, and absent when `todo` is 0), the in-progress list with blocked tasks marked by reason, an "Awaiting verification" list, the top three next-up tasks in the collection pass's task order excluding blocked ones, with its tie line when the id decided their order, and the features slice whose shape another skill owns. It SHALL omit the verify line and section when nothing awaits verification and the features block when no features folder exists. It SHALL NOT write the dashboard. The template's `←` notes SHALL NOT be printed, and the "Next up" heading SHALL be printed whole. `/tasks help` SHALL print the verb table and a one-line hint, with no file I/O.
+The system SHALL render, for a bare `/tasks`, a stdout-only snapshot with the mode in the header, epic, story and task counts by status (each noun singular for a count of one; every status row printed with its count, zero included, except `verify:`; no `cancelled` row; the `todo` breakdown naming only priorities that have a task, and absent when `todo` is 0), the in-progress list with blocked tasks marked by reason, an "Awaiting verification" list, the top three next-up tasks in the collection pass's task order excluding blocked ones and waiting ones (a `depends-on:` holding an unmet id, local or another repo's, or one that cannot be resolved), a waiting task staying visible in the dashboard tree and in `pick`'s list marked `⏳ waits on <ids>`, with its tie line when the id decided their order, and the features slice whose shape another skill owns. It SHALL omit the verify line and section when nothing awaits verification and the features block when no features folder exists. It SHALL NOT write the dashboard. The template's `←` notes SHALL NOT be printed, and the "Next up" heading SHALL be printed whole. `/tasks help` SHALL print the verb table and a one-line hint, with no file I/O.
 
 #### Scenario: Nothing awaiting verification
 

@@ -73,6 +73,8 @@ dashboard is regenerated on the default branch when `close` merges.
    - Task taken (its file reads `todo`, its branch exists) → `[ ] ... ← in-progress, taken: <branch>`
    - Task branch-only (no file on this branch, collected from its task branch, [SKILL.md](../SKILL.md) § *Collection pass*) → its branch copy's marker above, then `· on <branch> only`
    - Task status `verify` or `review` → `[ ] ... 🔍 verify` (code done, sign-off pending — verification debt)
+   - Task waiting (`todo`, with an unmet `depends-on:`, [SKILL.md](../SKILL.md) § *Collection pass*, `nextUpTasks[]`) →
+     `[ ] ... ⏳ waits on <ids>`, naming each unmet id as written (`TASK-019`, `Core/TASK-001`)
    - Task blocked by either form ([SKILL.md](../SKILL.md) § *Lifecycle*) → `[ ] ... ⚠ blocked: <reason>` after
      its own state's marker; an old-form `status: blocked` has no other state to show, so it renders
      `[ ] ... ⚠ blocked`
