@@ -3,7 +3,7 @@ id: TASK-425
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P3
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -52,7 +52,8 @@ instance written before a rule existed has to be read or brought up to date, not
 
 ## Human test plan
 
-- [ ] Run `/feature status FEATURE-003` read-only against a scratch copy of `C:\Source\Birko\Consumers\WorkoutTracker`. Expected: the rollup shows the prototype as built, and a feature whose section holds only the template hint still reads **Pending**
+- [x] Run `/feature status FEATURE-003` read-only against a scratch copy of `C:\Source\Birko\Consumers\WorkoutTracker`. Expected: the rollup shows the prototype as built, and a feature whose section holds only the template hint still reads **Pending**
+  - **Passed 2026-11-19:** in a scratch copy of WorkoutTracker (`docs/`, `tasks/`, `CLAUDE.md` copied to `%TEMP%\wt425\WorkoutTracker`, plus a staged `FEATURE-008-hint-only` whose `## Prototype` section is the template hint alone, its prototype file removed), `/feature status` linked FEATURE-003's prototype (`[html](FEATURE-003-composable-routines/prototype.html)`, rollup `[html](prototype.html)`; the runner noted the cell had read `pending` before), and FEATURE-008 read `pending` / *none yet*. Runner: `echo "<brief>" | claude -p --model opus --permission-mode acceptEdits --allowedTools Read Grep Glob Skill <read-only git/ls/find/cat/head/grep/wc> Edit Write --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, cwd the scratch copy; brief asked to run `/feature status` and quote each feature's index row and Prototype section, naming no expected state. Coldness check: **partial** — the brief withheld the expected outcome; the installed skill roster and this repo's skill files were reachable (`--add-dir`); its output names no task id or commit of this change.
 
 ## Outcome
 
@@ -111,3 +112,4 @@ older writer's line, and the hint cannot match it.
 - step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh; proof is the Human test plan run, not run
 - step 7 — respecced feature-lifecycle; requirements changed: the `/feature status` rollup requirement (older list-item line); scenario added: Older line written as a list item
 - step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log
+- re-close 2026-11-19 — human test passed (scratch WorkoutTracker run); verify → done; review verdicts from the park stand, diff unchanged since 89b8020

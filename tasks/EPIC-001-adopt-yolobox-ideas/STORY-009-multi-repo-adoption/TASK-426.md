@@ -3,7 +3,7 @@ id: TASK-426
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -64,8 +64,9 @@ The probe is cheap and the repo's own rule already names it: the task tree is th
 
 ## Human test plan
 
-- [ ] Run `/adopt-project` survey-only from a fresh `claude -p` session in `C:\Source\Birko\Consumers\BardStudio` (TASK-027 still open). Expected: the `.slnx` defect is reported as already tracked by TASK-027, with no *not filed* line and no fix offered outside that task's scope
+- [x] Run `/adopt-project` survey-only from a fresh `claude -p` session in `C:\Source\Birko\Consumers\BardStudio` (TASK-027 still open). Expected: the `.slnx` defect is reported as already tracked by TASK-027, with no *not filed* line and no fix offered outside that task's scope
   - **Not counted 2026-11-19:** a BardStudio survey-only run (`claude -p --model opus`, read-only tools, `--add-dir` the skills junction and this repo, cwd `C:\Source\Birko\Consumers\BardStudio`; same brief as TASK-421's drill) found **no defect at all**, so the duplicate search had nothing to run on (*"The survey turned up no new defect, so there was nothing to check against `tasks/`"*). The earlier run on the same repo did flag the `.slnx` mismatch, so whether a runner notices it varies. The step stays not run. A run that does surface the defect is needed; the brief must not name it. Repo untouched (0 dirty paths before and after).
+  - **Passed 2026-11-19:** a second BardStudio survey-only run reported the `.slnx` / `$(BirkoSrc)` mismatch as `already tracked: TASK-027`, under *Defects found: none new*, with no *not filed* line and no fix offered. A parallel run surfaced a different defect (a duplicate `MusicTrackRepository` short name) and correctly judged it new, since TASK-026 covers the `PlaylistViewModel` collision, not this one. Runner: `echo "<brief>" | claude -p --model opus --permission-mode default --allowedTools Read Grep Glob Skill <read-only git/ls/find/cat/head/grep/wc> --disallowedTools Edit Write NotebookEdit --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, `--model opus`, cwd `C:\Source\Birko\Consumers\BardStudio`, `GIT_CONFIG_*` env for `safe.directory`; same brief as TASK-421's drill. Coldness check: **partial** — the brief named no defect, filing or tracker search; the skill roster and this repo's skill files were reachable; output names no task id or commit of this change. Repo untouched (0 dirty paths before and after). That second runner's point (a)2 (*path, file **or** mechanism*: does a shared mechanism with different paths count as covered?) is one reader's, so it is not filed.
 
 ## Outcome
 
@@ -135,3 +136,4 @@ Drafted 2026-11-19 by `/fix-next` (step 3b, no grill: nobody present).
 - step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh (passes with or without the fix); proof is the Human test plan drill, not run
 - step 7 — respecced project-baseline, test-authoring; requirements changed: "Defects found during adoption are always filed, in the right tracker" → "…always tracked…" (search added; scenario Defect already tracked), "The survey table prints before any write, and completeness waits for the owners" (scoped existing id), test-authoring's verify-triage requirement (filing verb + link rule)
 - step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log
+- re-close 2026-11-19 — human test passed (BardStudio drill, second attempt); verify → done; review verdicts from the park stand, diff unchanged since 7f875d0
