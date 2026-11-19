@@ -1,0 +1,53 @@
+---
+id: TASK-431
+parent: EPIC-001
+feature: null
+# status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
+status: todo
+# blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
+priority: P3
+# assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
+assignee: agent
+created: 2026-11-19
+# depends-on: task or story ids this task waits for — see the tasks skill's slicing.md § Where the edges live
+depends-on: []
+blocks: []
+# findings: ids this task remediates — from a review/audit/harvest/drill pass, or from ordinary
+# field use with no pass behind it at all. Prefixes: see /tasks intake
+findings: []
+pr: null
+github-issue: null
+jira-key: null
+---
+
+# *Next up* hides a task whose `depends-on:` is unmet, local or cross-repo, as it hides blocked and taken ones
+
+## Context
+
+Decided by the user 2026-11-19, after TASK-429. The snapshot's *Next up* (the [[tasks]] collection pass's `nextUpTasks[]`)
+excludes blocked and taken tasks, but not a task whose `depends-on:` names something still open. So a waiting task can
+rank near the top and take a slot from one that can start now, and the reader learns it is waiting only when `pick`
+warns. `/fix-next` step 1 already excludes such tasks from its pool, so the two views disagree. TASK-429 made the same true
+for cross-repo waits (`<repo>/TASK-NNN`), on the rule *treat it exactly like a local one*. During STORY-009's grill the
+behaviour was described as *not offered as next work*, which is what this task makes true for both kinds.
+
+## Acceptance criteria
+
+- [ ] `skills/tasks/SKILL.md` § *Collection pass*: `nextUpTasks[]` excludes a task whose `depends-on:` holds an id that is unmet, local or another repo's, an unresolvable one included, all read per `skills/tasks/slicing.md` § *Where the edges live*; the reason is stated inline
+- [ ] The excluded tasks stay visible: in the dashboard tree and in `pick`'s numbered list, marked as waiting with the ids they wait on, so hiding them from *Next up* never hides them altogether
+- [ ] The tie line rule (a task left out for being taken, blocked or awaiting verification is not counted in the cut) names a waiting task too
+- [ ] Siblings checked: `triage`'s dashboard, `pick`'s list, [[roadmap]]'s compact slice and `/fix-next` step 1 agree, and each is fixed or named as already consistent
+- [ ] `bash .github/workflows/skills-lint.sh` passes
+
+## Out of scope
+
+- How a cross-repo id resolves (TASK-429).
+- `pick` refusing a waiting task: it keeps warning and lets the user start it anyway.
+
+## Human test plan
+
+- [ ] In a scratch tree, give TASK-B `depends-on: [TASK-A]` with TASK-A `todo`, both P1, and run `/tasks`. Expected: *Next up* lists TASK-A and not TASK-B, and the tree still shows TASK-B marked as waiting on TASK-A; close TASK-A and TASK-B appears in *Next up*
+
+## Implementation plan
+
+_Populated by `/tasks plan TASK-431` — leave empty until then._

@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-19 21:20. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-19 21:40. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 0                  | —                   |
-| todo         | —                  | —                  | 1                   |
+| todo         | —                  | —                  | 2                   |
 | in-progress  | 1                  | 1                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
 | done         | 10                 | 29                 | 408                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 1× P3.
+`todo` by priority: 2× P3.
 
 ## In progress now
 
@@ -28,7 +28,9 @@ _None_
 
 ## Tree
 
-- EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (51/59 tasks done)
+- EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (51/60 tasks done)
+  - (epic level) — 0/1 done
+    - [ ] TASK-431 *Next up* hides a task whose `depends-on:` is unmet, local or cross-repo, as it hides blocked and taken ones
   - STORY-001 Bootstrap the universal layer on this repo — done (1/1 done)
     - [x] TASK-002 Scaffold the universal layer onto this repo
   - STORY-002 `adopt-project` — the brownfield front door — done (15/15 done)
