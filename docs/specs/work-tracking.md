@@ -1,6 +1,6 @@
 ---
 area: work-tracking
-generated-at: 5ae806fddcf63de4946d1e7677faf2a707551c02
+generated-at: 42e17ecfe15f55b0a4765c6612b34690b86c0c24
 generated-on: 2026-11-19
 sources:
   - skills/tasks/SKILL.md
@@ -381,7 +381,7 @@ The system SHALL draft a task's `## Implementation plan` by handing its title, C
 
 ### Requirement: Cutting work into slices
 
-The system SHALL cut work into vertical tasks that each pass three hard checks — Context stands alone, every criterion is verifiable inside the task beyond its `depends-on`, and the gate cannot go red after it lands — with a prefactor as its own task that `blocks` the change, a one-line reason in Context for any tripped size signal kept as one task, and the rule or check named for every rejected slice. A change whose readers span more owners than one slice may touch SHALL be sequenced expand → migrate (batches by fan-out) → contract, with ordering recorded as `blocks:`/`depends-on:` on both task files rather than by blocking. A task's `depends-on:` MAY name a story, which it then waits on until that story is done or cancelled; stories and epics SHALL carry no edge fields, so a story that waits records it on its tasks — one `Waits on` line in the story's body, which `new` copies onto every task created under it — never names an epic and never its own parent story, and nothing is written on the story waited on. When batches cannot stay green under `single-branch`, it SHALL collapse them into one task or widen the expand and report which in a fixed line, never changing `integration:` to fit.
+The system SHALL cut work into vertical tasks that each pass three hard checks — Context stands alone, every criterion is verifiable inside the task beyond its `depends-on`, and the gate cannot go red after it lands — with a prefactor as its own task that `blocks` the change, a one-line reason in Context for any tripped size signal kept as one task, and the rule or check named for every rejected slice. A change whose readers span more owners than one slice may touch SHALL be sequenced expand → migrate (batches by fan-out) → contract, with ordering recorded as `blocks:`/`depends-on:` on both task files rather than by blocking. A task's `depends-on:` MAY name a story, which it then waits on until that story is done or cancelled; `depends-on:` and `blocks:` MAY name another repo's task or story as `<repo>/TASK-NNN` or `<repo>/STORY-NNN`, `<repo>` being the qualifier `--across` prints, resolved read-only through the declared family root and never written across (so `blocks:` is one-sided between repos); such an edge SHALL count as met only when that item reads done or cancelled, and one that cannot be resolved SHALL count as still waiting and be reported by name, never as satisfied and never as an error, while a bare id SHALL always mean this repo's item; stories and epics SHALL carry no edge fields, so a story that waits records it on its tasks — one `Waits on` line in the story's body, which `new` copies onto every task created under it — never names an epic and never its own parent story, and nothing is written on the story waited on. When batches cannot stay green under `single-branch`, it SHALL collapse them into one task or widen the expand and report which in a fixed line, never changing `integration:` to fit.
 
 #### Scenario: Horizontal cut rejected
 
@@ -394,6 +394,18 @@ The system SHALL cut work into vertical tasks that each pass three hard checks �
 - **Given** `integration: single-branch` and migration batches that cannot coexist with the old form
 - **When** the sequence is planned
 - **Then** the report reads `integration fallback unavailable under single-branch — non-green batches collapsed into TASK-077` or names the alias that widened the expand
+
+#### Scenario: A task waits on another repo's task
+
+- **Given** a family root declared as `siblings.root`, repo `Shop` holding `TASK-020` with `depends-on: [Core/TASK-001]`, and repo `Core`'s `TASK-001` at `todo`
+- **When** `/tasks pick TASK-020` runs in `Shop`
+- **Then** it warns that `Core/TASK-001` is unmet; once `Core`'s file reads `done`, no warning is given, and `Core`'s files are never written
+
+#### Scenario: Another repo's id that cannot be resolved
+
+- **Given** a task with `depends-on: [Nowhere/TASK-001]` and no member named `Nowhere` under the family root
+- **When** `/tasks audit` runs
+- **Then** it reports `Nowhere/TASK-001 — cannot resolve: no member named Nowhere`, not a dangling local id, and the task still counts as waiting
 
 ### Requirement: Picking a task
 

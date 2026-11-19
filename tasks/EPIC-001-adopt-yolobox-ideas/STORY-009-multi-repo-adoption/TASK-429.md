@@ -3,7 +3,7 @@ id: TASK-429
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: verify
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -28,11 +28,11 @@ STORY-009's decisions (2026-11-19): cross-repo pointers become machine-readable 
 
 ## Acceptance criteria
 
-- [ ] [[tasks]] `slicing.md` § *Where the edges live* states the qualified form, which fields take it, and that it is resolved read-only through the declared family root (TASK-428), never written across
-- [ ] Every reader of `depends-on:` (the collection pass's next-up exclusion, `pick`'s unmet-dependency check, `/fix-next` step 1's pool exclusion, `audit`'s `broken-links`, `cycles` and `out-of-order`) treats a qualified id as unmet until that task reads `done` or `cancelled`, and reports an unresolvable one by name
-- [ ] A repo with no declared family root reports a qualified id as unresolvable rather than guessing where its siblings live
-- [ ] `audit`'s `broken-links` does not flag a qualified id as a dangling local id
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] [[tasks]] `slicing.md` § *Where the edges live* states the qualified form, which fields take it, and that it is resolved read-only through the declared family root (TASK-428), never written across
+- [x] Every reader of `depends-on:` (the collection pass's next-up exclusion, `pick`'s unmet-dependency check, `/fix-next` step 1's pool exclusion, `audit`'s `broken-links`, `cycles` and `out-of-order`) treats a qualified id as unmet until that task reads `done` or `cancelled`, and reports an unresolvable one by name
+- [x] A repo with no declared family root reports a qualified id as unresolvable rather than guessing where its siblings live
+- [x] `audit`'s `broken-links` does not flag a qualified id as a dangling local id
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
@@ -44,6 +44,48 @@ STORY-009's decisions (2026-11-19): cross-repo pointers become machine-readable 
 - [ ] In two scratch sibling repos under one scratch family root, give a task in repo A `depends-on: [B/TASK-001]` while B's TASK-001 is `todo`, and run `/tasks` in A. Expected: A's task is not offered as next work, and the reason names `B/TASK-001`; flip B's task to `done` and it is offered
 - [ ] Point a `depends-on:` at `Nowhere/TASK-001`. Expected: one line reports it unresolvable, and the task counts as still waiting
 
+## Outcome
+
+**What changed.** `depends-on:` and `blocks:` may name another repo's task or story as `<repo>/TASK-NNN` or
+`<repo>/STORY-NNN`. The rules live once, in `skills/tasks/slicing.md` § *Where the edges live*, and every reader points
+there:
+- **Resolution:** read-only, through the declared family root. Step 1b's walk finds the member by its `--across`
+  qualifier, then the `^id:` pattern finds the item. Nothing is written into the other repo, so `blocks:` is one-sided
+  across repos.
+- **Met:** when the item reads `done` or `cancelled`, exactly as a local id.
+- **Unresolvable** (no root, no member, no such id): it counts as still waiting and is reported
+  `<id> — cannot resolve: <why>`, never as an error and never as satisfied.
+- **A bare id always means this repo's item.**
+- **Unchanged:** prose `blocked:` reasons stay prose, and existing prose references are not swept.
+
+**Readers updated (criterion 2):**
+- `pick`'s *Dependencies not met* warning.
+- `/fix-next` step 1's pool exclusion.
+- `audit`'s `broken-links`: resolved in its own repo, unresolvable reported as `cannot resolve`, never as dangling.
+- `audit`'s `cycles`: a qualified id is a leaf, and the report says once that a cycle crossing repos is not detected.
+- `audit`'s `out-of-order`.
+- `block --on`: validated in its own repo, with a warning when it cannot be resolved.
+
+`cancel`'s dependents warning, `move` and `new` copy ids without resolving them, so they are unaffected.
+
+**The collection pass has no next-up exclusion for `depends-on:`, local or cross-repo.** Criterion 2 listed one, and the
+grill's question 8 described one (*"not offered as next work"*), but none exists: the snapshot's *Next up* never hid a
+task with an unmet local dependency. `pick` warns, and `/fix-next` excludes. The controlling decision was *"treat it
+exactly like a local one"*, so the cross-repo edge does exactly what the local one does, and the Human test plan's
+*"not offered as next work"* is tested as `pick`'s warning instead. Hiding unmet dependencies from *Next up* would
+change local behaviour too, so it is left to the user and not built here.
+
+**Criterion 3** (no family root → reported as unresolvable) is the *cannot resolve* rule's first cause. **Criterion 4**
+is `broken-links`.
+
+**Step-6 split: 0/0.** Prose only; `skills-lint.sh` is a contract pin, not evidence. Proof: the `## Human test plan` runs.
+
+**Spec.** `work-tracking`: the slicing requirement gains the qualified-edge clause and two scenarios. `defect-draining`:
+the pool exclusion names another repo's id and the unresolvable case.
+
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-429` — leave empty until then._
+Drafted 2026-11-19 at pick (5 criteria).
+1. `skills/tasks/slicing.md` § *Where the edges live*: the one definition (fields, qualifier, read-only resolution, met, unresolvable, bare ids).
+2. Point every reader at it: `pick`, `/fix-next` step 1, `audit` (`broken-links`, `cycles`, `out-of-order`), `block --on`.
+3. Respec `work-tracking` and `defect-draining`; lint.

@@ -59,7 +59,7 @@ blocks itself (its § *A run that ends without a fix*). Report the files left un
      after the `status:` line **and every indented `#` line continuing its comment** — never between them, which
      splits one comment in two. Then **leave `status:` as it is**, so the task keeps
      the state its work is in — blocked is a flag beside the state, never a state of its own.
-   - If `--on` given, merge the IDs into `depends-on: [...]` (validate each exists; warn on a missing target). A `cancelled` target puts Edge cases' question first, before
+   - If `--on` given, merge the IDs into `depends-on: [...]` (validate each exists; warn on a missing target). A `<repo>/` id is validated in its own repo, read-only, per [slicing.md](../slicing.md) § *Where the edges live*, and one that cannot be resolved is written with the same warning. A `cancelled` target puts Edge cases' question first, before
      anything is written, and writes the dependency only on its *anyway* answer.
 5. **Record the reason** — write a body note: `> Blocked {{today}} — <reason>` (runtime date, and step 3b's fallback
    note in its place when 3b fell back), the reason step 3b settled, never in its YAML quotes — quoting belongs to the frontmatter value alone. **Where:** directly under the

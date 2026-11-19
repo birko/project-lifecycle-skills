@@ -113,6 +113,24 @@ created under that story. Three limits travel with it:
 - **Never the task's own parent story.** It cannot finish before the task does, so the edge is a cycle, and
   `audit` reports it as one.
 
+**An edge may name another repo's task or story, as `<repo>/TASK-NNN` or `<repo>/STORY-NNN`.** In a family of
+repos, work lives in the repo whose code changes and the others wait on it (decided by the user 2026-11-19,
+STORY-009). Before this, such a wait could only be written in prose, so no verb could see it. The rules, which
+every reader of `depends-on:` and `blocks:` takes from here:
+- **Which fields.** `depends-on:` and `blocks:` only. A `blocked:` reason stays prose, because it is written for a
+  person, and prose references already written are never rewritten (only writers switch to the new form).
+- **What `<repo>` names.** The qualifier `--across` prints: the folder that holds that repo's `tasks/`, or its path
+  from the family root when two members share the name ([SKILL.md](SKILL.md) § *Collection pass* step 1b).
+- **How it resolves: read-only, through the declared family root.** Find the member by that qualifier with step 1b's
+  walk from `siblings.root`, then the id in its `tasks/` with § *ID generation*'s `^id:` pattern, read from the files
+  on disk. Nothing is ever written into the other repo, so `blocks:` is one-sided across repos: the other repo's
+  file does not gain the reverse edge, as a story gains none today.
+- **When it is met.** Exactly as a local id: when the item it names reads `done` or `cancelled`.
+- **When it cannot be resolved** (no `siblings.root` declared, no member by that name, or no such id in it), it
+  **counts as still waiting** and is reported by name: `<id> — cannot resolve: <why>`. It is never an error, and never
+  satisfied. Treating it as met would offer work that may really be blocked; a person fixes or removes the reference.
+- **Bare ids stay local.** `TASK-004` always means this repo's TASK-004; another repo's TASK-004 never satisfies it.
+
 - Create each task with `/tasks new task --no-plan` (add `--from-feature FEATURE-NNN` from `decompose`), then write the edges in the same change.
 - **Do not use `/tasks block --on`** to record order: it also marks blocked (the `blocked:` field) a task that is
   merely waiting its turn.
