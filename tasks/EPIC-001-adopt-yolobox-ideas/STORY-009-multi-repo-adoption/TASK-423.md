@@ -61,9 +61,24 @@ already-fixed defect; the decision removes the need for one.
 - The hand-written TASK-082 in Presenter and TASK-192/193 in WorkoutTracker — those repos' own trackers.
 - `/tasks close`'s handling of a fix that lived on the default branch rather than a task branch, unless the chosen path needs it; if it does, that is its own task.
 
+- A task filed and then picked in place on a pr-per-task repo with no upstream exists only on its task branch until it merges, so no dashboard counts it: spawned as TASK-427 (found by this task's drill).
 ## Human test plan
 
 - [ ] In a scratch copy of a consumer repo with a known small defect, run `/adopt-project` and answer *fix it now*. Expected: the task is created through `/tasks new` by the documented path (no hand-written file), records what was wrong, what changed and how it was verified, and the dashboard counts it
+  - **Failed 2026-11-19:** findings → TASK-427. On a scratch clone of Presenter (pr-per-task, in place, remote removed),
+    with a planted defect (`scripts/dev.sh` runs `src/Presenter.Server/…`, a project that does not exist), a full
+    `/adopt-project` run whose runner answered *fix it now* produced the **file-first** half as expected. TASK-116 was
+    created through `/tasks new`, then picked; its log shows the regression test red 2/2 before the fix, then the fix, then
+    `close --unattended` parking at `verify`. One commit (`2751640`) holds the task file, the fix and the test, and there
+    is no hand-written file. **The other half failed:** no dashboard counts TASK-116. The task file rode uncommitted
+    onto `task/TASK-116` (an in-place pick with no upstream commits nothing) and exists only there, and the runner
+    hand-reverted the line `/tasks new` had written on `main`. That is `/tasks` behaviour on such a repo, not this
+    task's rule, so it is filed as TASK-427. Runner: `echo "<brief>" | claude -p --model opus --permission-mode
+    acceptEdits --allowedTools Read Grep Glob Skill Edit Write <git/ls/find/cat/head/grep/wc/test/dotnet/mkdir>
+    --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, cwd `%TEMP%\d423\Presenter`, brief
+    standing in for the user (*take the recommended or first option; answer 'fix it now' if asked whether to fix a
+    defect; accept a commit offer*), naming no ordering. Coldness check: **partial**, the skill roster and this repo's
+    skill files reachable; output names no task id or commit of this change.
 
 ## Outcome
 
