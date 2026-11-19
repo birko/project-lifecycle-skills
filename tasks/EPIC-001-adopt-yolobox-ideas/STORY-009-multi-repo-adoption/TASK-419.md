@@ -3,7 +3,7 @@ id: TASK-419
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -58,10 +58,10 @@ longer be the question — or may now have a different answer, since "the root b
 
 ## Acceptance criteria
 
-- [ ] The Framework root's current shape is measured from disk and recorded here: whether the root is a repo (`git rev-parse --show-toplevel`), how many nested `.git` folders sit under it, and where the lifecycle layer lives
-- [ ] STORY-009's `## Behaviour` premise is rewritten to match that measurement, with the date measured
-- [ ] Each of STORY-009's model options (Aggregate, Per-member, Hybrid) is re-read against the new premise, and the story says whether the model question still stands as written, changed, or is settled
-- [ ] Any `[[link]]` or claim elsewhere in `skills/` that repeats the "untracked root" premise is found by grep and either corrected or named here as still accurate
+- [x] The Framework root's current shape is measured from disk and recorded here: whether the root is a repo (`git rev-parse --show-toplevel`), how many nested `.git` folders sit under it, and where the lifecycle layer lives
+- [x] STORY-009's `## Behaviour` premise is rewritten to match that measurement, with the date measured
+- [x] Each of STORY-009's model options (Aggregate, Per-member, Hybrid) is re-read against the new premise, and the story says whether the model question still stands as written, changed, or is settled
+- [x] Any `[[link]]` or claim elsewhere in `skills/` that repeats the "untracked root" premise is found by grep and either corrected or named here as still accurate
 
 ## Out of scope
 
@@ -73,6 +73,40 @@ longer be the question — or may now have a different answer, since "the root b
 
 N/A — the change is a measured correction to a story's prose; the measurement commands are recorded on the task and re-runnable, and there is no behaviour for a person to exercise.
 
+## Outcome
+
+**Re-measured 2026-11-19, read-only** (Git Bash, `GIT_CONFIG_*` env for `safe.directory=*`; nothing in `C:\Source\Birko` was written):
+
+| Fact | Command → result |
+|---|---|
+| Framework root is one repo | `git -C C:/Source/Birko/Framework rev-parse --show-toplevel` → `C:/Source/Birko/Framework`; origin `Birko-Framework/Birko.Framework`; `rev-list --count HEAD` → 4944; `status --porcelain \| wc -l` → 0 |
+| No nested repos | `find . -mindepth 2 -name .git -not -path '*/node_modules/*' \| wc -l` → 0; no `.gitmodules`; `ls-files --stage \| grep -c ^160000` → 0 |
+| Members are plain folders | 199 top-level folders (excluding `.git`) |
+| Layer location | root: no `tasks/.config.yml`, `CLAUDE.md` or `docs/`; `Birko.Framework/`: `tasks/.config.yml`, `CLAUDE.md`, `docs/BRIEF.md`, `docs/features/`, `docs/specs/`, `docs/adr/` (no `docs/glossary.md`, lazy) |
+| The family above it | `C:\Source\Birko` is not a repo (`rev-parse` fails). `Framework` and `Web` are repos; `Consumers` (17), `Org` (2), `Games`, `Symbio.Clients`, `Symbio.Consumers` (1 each) are plain folders holding repos: 24 repos in all (`find . -mindepth 2 -maxdepth 4 -name .git`) |
+
+The 2026-11-17 measurement (4939 commits, 198 folders) is confirmed. The differences are ordinary growth.
+
+**What changed.** STORY-009's `## Behaviour` premise is rewritten with this measurement and its date, and its user
+story no longer cites 177 repos. Each model option is re-read against the new premise (criterion 3):
+- **Aggregate** is what Framework already is (one repo, one layer), now supported by TASK-420's option (d). For the
+  `C:\Source\Birko` family root it keeps its original cost (untracked, so unversioned).
+- **Per-member** is how the family is set up today. Its *no whole picture* cost is partly answered by `--across`.
+- **Hybrid** is close to what `--across` computes.
+
+The story now says the model question is **changed, not settled**: answered for Framework, and narrowed for the family
+to *does cross-repo work need a tracked home beyond `--across`'s read-only view, and where?* Deciding it stays out
+of scope, as this task's Out of scope says.
+
+**Grep (criterion 4).** No file in `skills/` repeats the *untracked root* or *177 nested repos* premise. The hits for
+`not git-tracked` (`review-comments`, `roll-changelog`, `verify-conventions`, `verify-intent`) are about a folder with no
+git at all when taking a diff, a different subject, and still accurate. The `polyrepo` mentions (`roadmap --across`,
+`specs` init and regen, `tasks` collection pass) describe the sibling-family shape, which still exists, so they are
+accurate too.
+
+**Human test plan:** N/A, as the task states (a measured correction to prose, with the commands recorded above).
+
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-419` — leave empty until then._
+Not planned separately: one measurement and one prose rewrite, with the steps fixed by the criteria themselves
+(measure, rewrite the premise, re-read the three options, grep).
