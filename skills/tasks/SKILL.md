@@ -174,7 +174,11 @@ from every project at once to answer a question only occasionally asked.
      the switch unusable.
    - Run steps 2-6 **per participating repo**, then merge, tagging every record with its owning repo.
    - **Qualify every id on output: `<repo>/TASK-NNN`**, where `<repo>` is the name of the folder that holds that
-     member's `tasks/` (`Birko.Framework/TASK-672` for a monorepo whose layer sits in `Birko.Framework/`). Sibling repos have no shared counter, so bare ids
+     member's `tasks/` (`Birko.Framework/TASK-672` for a monorepo whose layer sits in `Birko.Framework/`). **When two
+     members' folders share a name**, which a walk at several depths can meet and a one-level probe never could, both
+     are qualified by their path from the root instead (`Consumers/Shop/TASK-012`, `Archive/Shop/TASK-012`), and every
+     other member keeps its bare name; a member outside the root (the invoking repo, added explicitly) is then named by
+     its absolute path. A qualifier is only useful if it names one tree. Sibling repos have no shared counter, so bare ids
      genuinely collide — measured on a real family, **343 ids are minted in more than one tree and five
      exist in all seven**. That volume is why the alternative (detect and report collisions) was rejected:
      343 findings a run is a muted check. **Qualification is display-only — never renumber a task in a
