@@ -3,7 +3,7 @@ id: TASK-428
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -41,7 +41,9 @@ STORY-009's decisions (2026-11-19): family membership is one declared root, with
 
 ## Human test plan
 
-- [ ] In a scratch copy of one family repo with `siblings:` / `root:` set to the family root (relative to its root), run `/tasks --across` from a fresh session. Expected: the members found include repos at both depths (`Framework`'s `Birko.Framework` tree and `Consumers/Symbio`), ids print as `<repo>/TASK-NNN`, and nothing is written outside the scratch copy
+- [x] In a scratch copy of one family repo with `siblings:` / `root:` set to the family root (relative to its root), run `/tasks --across` from a fresh session. Expected: the members found include repos at both depths (`Framework`'s `Birko.Framework` tree and `Consumers/Symbio`), ids print as `<repo>/TASK-NNN`, and nothing is written outside the scratch copy
+  - **Not counted 2026-11-19 (run 1):** a scratch clone of BardStudio (`%TEMP%\d428\BardStudio`, remote removed) with `siblings:` / `root: C:/Source/Birko` added ran `/tasks --across` read-only. The walk found 23 members plus the invoking repo (24 projects, 13 with task trees), at both depths, including `Framework`'s task tree one level inside that repo. But the runner could not render the snapshot: collecting about 4,000 task files needed a script, and Python was not allowed. That is a limit of the test harness, so the step is not counted. Its point (a)1 was a defect this change introduced: two members can share a folder name once the walk reaches several depths (here the scratch `BardStudio` and `Consumers/BardStudio`). It was fixed before run 2 (`0dc6f2d`): such members are qualified by their path from the root.
+  - **Passed 2026-11-19 (run 2):** same clone, the runner allowed to write and run a collector under `%TEMP%\d428`. Header: `tasks/  (local; 5 of 13 differ: 4 hybrid, 1 with no .config.yml) · root C:/Source/Birko → C:\Source\Birko\ · 24 projects, 13 with task trees`. Ids print qualified: `Symbio/TASK-777`, `Birko.Framework/TASK-130` (the monorepo's subfolder task tree), and the two colliding copies as `Consumers/BardStudio/TASK-029` and the scratch copy's absolute path. Nothing was written outside the scratch folder: every repo under `C:\Source\Birko` was clean after the run except `Games/Birko.Games`'s `docs/BRIEF.md`, an uncommitted change last modified 2026-10-21, a month before the run. Runner: `echo "<brief>" | claude -p --model opus --permission-mode acceptEdits --allowedTools Read Grep Glob Skill Write <python/git/ls/find/cat/head/grep/wc/test> --disallowedTools Edit NotebookEdit --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills C:/Source/Birko %TEMP%/d428`, cwd the clone, `GIT_CONFIG_*` env for `safe.directory`; the brief asked for the full snapshot, naming no member, depth or qualifier. Coldness check: **partial**, the skill roster and this repo's skill files reachable; output names no task id or commit of this change. One-reader points not filed: the header's *"of N"* in the mode slot is undefined; an invoking repo outside the root fits no header example; how the `features/` slice merges under `--across`.
 
 ## Outcome
 
@@ -73,6 +75,9 @@ holds `tasks/.config.yml`. `<repo>` in `<repo>/TASK-NNN` is now defined: the nam
 
 **Step-6 split: 0/0.** Prose only; `skills-lint.sh` is a contract pin, not evidence. Proof: the `## Human test plan` run.
 
+**Found by the drill and fixed before closing:** two members sharing a folder name are qualified by their path from the
+root (a walk at several depths can meet duplicates; a one-level probe never could).
+
 **Spec.** `work-tracking`: the `--across` requirement describes the walk, the member rule and the qualifier, with a
 scenario *Family at two depths*.
 
@@ -83,3 +88,4 @@ Drafted 2026-11-19 at pick (5 criteria).
 2. `skills/tasks/templates/config.yml`: the `siblings` comment.
 3. Readers: `roadmap`, `audit`, the snapshot header, the `pick`/`triage` refusals, `specs init`.
 4. Respec `work-tracking`; lint.
+- re-close 2026-11-19 — human test passed on run 2 (run 1 not counted: harness lacked python); the drill's name-collision finding fixed before the close (0dc6f2d), re-linted; verify → done
