@@ -29,8 +29,6 @@ _None_
 ## Tree
 
 - EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (51/60 tasks done)
-  - (epic level) — 0/1 done
-    - [ ] TASK-431 *Next up* hides a task whose `depends-on:` is unmet, local or cross-repo, as it hides blocked and taken ones
   - STORY-001 Bootstrap the universal layer on this repo — done (1/1 done)
     - [x] TASK-002 Scaffold the universal layer onto this repo
   - STORY-002 `adopt-project` — the brownfield front door — done (15/15 done)
@@ -130,6 +128,8 @@ _None_
 <details>
 <summary>Completed (10 epics)</summary>
 
+  - (epic level) — 0/1 done
+    - [ ] TASK-431 *Next up* hides a task whose `depends-on:` is unmet, local or cross-repo, as it hides blocked and taken ones
 - EPIC-002 Close-gate findings on the skill set — done (121/121 tasks done)
   - STORY-010 `verify-conventions` — what the lint skips and what it fails to say — done (2/2 done)
     - [x] TASK-013 verify-conventions must say which sections it read — the output format has no slot for it
