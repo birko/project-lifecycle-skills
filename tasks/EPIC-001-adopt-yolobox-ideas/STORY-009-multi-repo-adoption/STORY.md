@@ -2,7 +2,7 @@
 id: STORY-009
 parent: EPIC-001
 # status — one of: planned, in-progress, done, cancelled
-status: in-progress
+status: done
 created: 2026-08-18
 ---
 
@@ -68,7 +68,7 @@ id in any frontmatter field; repos sitting one or two levels below the family ro
 - **An unmet cross-repo `depends-on:`** → treated like a local one; an unresolvable reference counts as still waiting and is reported.
 - **How this is built** → the three tasks below; the story closes when they ship. No FEATURE: the affected users are the people building it.
 
-Tasks: TASK-428 (the walk-down), TASK-429 (qualified ids in `depends-on:` / `blocks:`), TASK-430 (`/adopt-project` asks for the family root).
+Tasks: TASK-428 (the walk-down), TASK-429 (qualified ids in `depends-on:` / `blocks:`), TASK-430 (`/adopt-project` asks for the family root). All three shipped 2026-11-19, each with its drill passed, and the story closed with them.
 
 **Why this is a story and not a bug:** it is a missing capability, and it needs a decision about
 where work is tracked in a polyrepo before any code changes. That decision belongs to a grill, not
