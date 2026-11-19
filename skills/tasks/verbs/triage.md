@@ -98,6 +98,13 @@ dashboard is regenerated on the default branch when `close` merges.
    Write them as one callout directly under `## Tree`, above the tree, ordered by id:
    `> Parents out of step (<n>): <line> → <fix>; <line> → <fix>.` Omit it, and its blank line, when there are none.
    A container with no children is not a case, and child counts leave cancelled tasks out, as step 4's do.
+   **The last row reads only ids this tree could hold.** Skip a `STORY-NNN` the body attributes to another tree, by
+   one of two marks, both checkable: it is qualified with another repo (`<repo>/STORY-NNN`, the form `--across`
+   prints), or it sits in the same paragraph, list item or table row as a path or link into a `tasks/` tree that does
+   not resolve inside this repo. Story ids collide across sibling repos (§ *Collection pass* in [SKILL.md](../SKILL.md)),
+   so another tree's `STORY-037` says nothing about this one, and reporting it as missing sends the reader to "fix" a
+   correct reference. Measured: a consumer epic noting where its migrated stories now live, in the framework repo's
+   tree, was reported as naming two missing stories (TASK-424). An unmarked id that has no file here is still reported.
 
 5. **Build the Loose section** if `_loose/` has any tasks. It lists **every** loose task, closed ones included, in
    [SKILL.md](../SKILL.md) § *Collection pass*'s task order, with step 4's markers and `(priority, assignee)`. A loose
