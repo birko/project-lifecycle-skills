@@ -1,7 +1,7 @@
 ---
 area: project-baseline
-generated-at: 2b42fb2deca87c3d460ae7cb2b9340d9148f5097
-generated-on: 2026-11-17
+generated-at: 89ac3053095eef7267ba0ca7981266a6cef52b2e
+generated-on: 2026-11-19
 sources:
   - skills/adopt-project/INFER.md
   - skills/adopt-project/SKILL.md
@@ -517,7 +517,7 @@ The system SHALL check that a present `.gitignore` covers `.env`, `.env.*` and a
 
 ### Requirement: The survey table prints before any write, and completeness waits for the owners
 
-The system SHALL resolve stack, component behaviour, declared kind, licensing posture, test runner, git remote, ancestor capture, uncommitted layer files and declaration probes before printing, SHALL print the survey as a table before anything is written — a present row whose verb answers its version reading `present — <verb> answers in step 3`, and a missing row whose verb creates it, wholly or in part (a scaffolding delegation included), reading `missing — <verb> creates it in step 3`, naming the part a verb writes when it writes only part — headed by a line saying whether the run is a re-run of a dated adoption (read from the brief's `## Origin` stamp, which also words each `missing` row, `missing, not offered` included with its reason after, as gained or removed since then) or cannot tell, never assuming a first adoption, print the detected facts that are no row (stack, components and run modes, kind, remote, ancestor, uncommitted state) as one `Detected:` block beneath it, list defects beneath that rather than as rows, and treat the table as a barrier on writes rather than the end of the run; a "complete" table SHALL end the run only when no row names a verb to delegate to or every such verb has answered, and no defect is outstanding. A scoped run (survey only, writing nothing) SHALL be supported: it runs the survey and the report, reports `nothing missing` rather than `complete` while any row is `present, owner not asked`, and prints `step <n> not run — scoped run` for each of steps 2, 3, 3b and 3c in place of that step's output, and still reports every question a full run would have put, the fill item included, marked as not asked.
+The system SHALL resolve stack, component behaviour, declared kind, licensing posture, test runner, git remote, ancestor capture, uncommitted layer files and declaration probes before printing, SHALL print the survey as a table before anything is written — a present row whose verb answers its version reading `present — <verb> answers in step 3`, and a missing row whose verb creates it, wholly or in part (a scaffolding delegation included), reading `missing — <verb> creates it in step 3`, naming the part a verb writes when it writes only part — headed by a line saying whether the run is a re-run of a dated adoption (read from the brief's `## Origin` stamp, which also words each `missing` row, `missing, not offered` included with its reason after, as gained or removed since then) or cannot tell, never assuming a first adoption, print the detected facts that are no row (stack, components and run modes, kind, remote, ancestor, uncommitted state) as one `Detected:` block beneath it, list defects beneath that rather than as rows, and treat the table as a barrier on writes rather than the end of the run; a "complete" table SHALL end the run only when no row names a verb to delegate to or every such verb has answered, and no defect is outstanding. A scoped run (survey only, writing nothing) SHALL be supported: it runs the survey and the report, reports `nothing missing` rather than `complete` while any row is `present, owner not asked`, and prints `step <n> not run — scoped run` for each of steps 2, 3, 3b and 3c in place of that step's output, and still reports every question a full run would have put, the fill item included, marked as not asked; it SHALL still report every defect a full run would file, each marked `not filed — step 3b not run (scoped run)` in place of a task id, and SHALL NOT say anywhere that a defect was filed.
 
 #### Scenario: All rows present on an adopted repo
 
@@ -530,6 +530,12 @@ The system SHALL resolve stack, component behaviour, declared kind, licensing po
 - **Given** every row is current but the survey found a script pointing at a moved directory
 - **When** the table prints
 - **Then** the defect is listed beneath it and the run continues to file it
+
+#### Scenario: Scoped run finds a defect
+
+- **Given** a survey-only run that finds a script pointing at a moved directory
+- **When** the report prints
+- **Then** the defect is listed with `not filed — step 3b not run (scoped run)` in place of a task id, and no heading or line says it was filed
 
 ### Requirement: Conventions are inferred from the code, proposed with evidence, and only where uncovered
 
@@ -713,7 +719,7 @@ The system SHALL derive, from what this run touched — created, landed or amend
 
 ### Requirement: The adoption report states outcomes, per-state reasons and defects separately
 
-The system SHALL open with the survey's run line and report outcomes under created, amended (with what changed inside), left alone (with why) and regenerated (naming file and verb, including declined or blocked ones); SHALL give each surveyed state not absorbed by those buckets its own bucket, owing today: where for `present, elsewhere`, the owner's delta and whether it was reconciled for `present, outdated`, the owner that would have answered for `present, owner not asked`, each path and whether its offer was taken for `present, uncommitted`, which of `unknown`/`missing` and why (and which kind of unknown), the re-derived reason for `missing, not offered`, what carried a derived No for `not applicable` (silent for a stated or declared No), and that absence is correct for `not applicable yet`; SHALL list defects in their own section with task ids; SHALL treat content staleness as an aside; and SHALL end with `/feature new` and `/tasks new` as next steps (plus `/specs regen --all` when it wrote a spec map), or, when the run ends with no `tasks/`, with `/adopt-project` to fill the layer. Every run SHALL end with one verdict line — `complete`, `nothing missing` on a scoped run, or `not complete:` with only the non-zero counts of missing, unknown, outdated, undeclared, uncommitted and owner-not-asked rows — counted over the states the run leaves, after its fills, never the survey's.
+The system SHALL open with the survey's run line and report outcomes under created, amended (with what changed inside), left alone (with why) and regenerated (naming file and verb, including declined or blocked ones); SHALL give each surveyed state not absorbed by those buckets its own bucket, owing today: where for `present, elsewhere`, the owner's delta and whether it was reconciled for `present, outdated`, the owner that would have answered for `present, owner not asked`, each path and whether its offer was taken for `present, uncommitted`, which of `unknown`/`missing` and why (and which kind of unknown), the re-derived reason for `missing, not offered`, what carried a derived No for `not applicable` (silent for a stated or declared No), and that absence is correct for `not applicable yet`; SHALL list defects in their own section with task ids, or on a scoped run with `not filed — step 3b not run (scoped run)` in their place; SHALL treat content staleness as an aside; and SHALL end with `/feature new` and `/tasks new` as next steps (plus `/specs regen --all` when it wrote a spec map), or, when the run ends with no `tasks/`, with `/adopt-project` to fill the layer. Every run SHALL end with one verdict line — `complete`, `nothing missing` on a scoped run, or `not complete:` with only the non-zero counts of missing, unknown, outdated, undeclared, uncommitted and owner-not-asked rows — counted over the states the run leaves, after its fills, never the survey's.
 
 #### Scenario: Upgrade run
 

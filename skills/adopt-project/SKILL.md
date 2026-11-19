@@ -50,7 +50,12 @@ step 4, writes nothing, and owes four things a full run does not:
   `step <n> not run — scoped run` for each of steps 3, 3b and 3c. That line is the step's
   output. Where this page says a step's result must also appear in step 4 (step 2's stated skip of the inference
   round, the glossary candidates the `not applicable yet` bucket mentions), the line is what appears, so a scoped
-  report is not defective by this page's own rules.
+  report is not defective by this page's own rules. **Step 3b's line covers the defects a full run would file,
+  and they are still reported**: each keeps its line in step 4's *Defects found*, with `not filed — step 3b not run (scoped
+  run)` where the task id would go, and no heading or line over them says *filed*. Step 1's instruction to file
+  per step 3b is a full run's. Measured on TASK-421: two runners copied it into a heading (*"filed under step
+  3b"*), then said *no task id* further down, so a reader who stopped at the heading took an untracked defect
+  for a tracked one.
 - **Every question step 2 would have put is still reported, marked unasked**: an `unknown` row's question, an
   outstanding declaration's question, any inference proposal step 2 would make, and step 2's fill item with its
   lettered changes (the `.gitignore` lines among them), under `asked by a full run, not this one:`, each in the words step 2 would use.
@@ -155,7 +160,7 @@ re-running the probes.
 
 **A defect the survey turns up does not belong in that table.** It is not a layer row, and the user
 needs to see it before deciding anything about the fill. List defects beneath the `Detected:` block and file them
-per step 3b — **including when the table comes back complete**, which does not end the run if a defect
+per step 3b, or on a scoped run as § *Scoped runs* says — **including when the table comes back complete**, which does not end the run if a defect
 is outstanding.
 
 **A repo can only be called complete once the owners have spoken.** Finishing at the survey is right
@@ -616,7 +621,7 @@ page does not need editing:
 the **layer**; a defect is the repo's own code, so `created` and `amended` would each state something
 false about it. One line per defect: what was wrong, whether it was fixed and verified or left as
 found, its task id, and — if it jumped the fill queue — why. A defect listed here with no task id
-means step 3b was skipped.
+means step 3b was skipped. On a scoped run that is by design, and the line says so in § *Scoped runs*' words.
 
 **Content** staleness inside a present artifact — prose that no longer describes the repo — is an
 **aside**, never a bucket. A stale *shape* is the opposite: it gets its bucket, because an owner

@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-17 18:19. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-19 10:05. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 0                  | —                   |
-| todo         | —                  | —                  | 8                   |
+| todo         | —                  | —                  | 7                   |
 | in-progress  | 1                  | 2                  | 0                   |
-| verify       | —                  | —                  | 1                   |
+| verify       | —                  | —                  | 2                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
 | done         | 10                 | 28                 | 396                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 4× P2 · 4× P3.
+`todo` by priority: 4× P2 · 3× P3.
 
 ## In progress now
 
@@ -25,6 +25,7 @@ _None_
 ## Awaiting verification
 
 - [TASK-124](EPIC-001-adopt-yolobox-ideas/STORY-006-slicing-doctrine/TASK-124.md) — `/feature prototype` gains a fourth form — "does this state model feel right?" (P2, agent) ⚠ blocked: deferred by the owner — waiting for a tester who does not know this codebase
+- [TASK-421](EPIC-001-adopt-yolobox-ideas/STORY-009-multi-repo-adoption/TASK-421.md) — adopt-project's step 1 says "file them per step 3b" with no carve-out for a scoped run (P3, agent)
 
 ## Tree
 
@@ -99,7 +100,7 @@ _None_
     - [ ] TASK-420 adopt-project's ancestor-repo question has no answer for a monorepo whose layer lives in a subfolder
     - [ ] TASK-422 The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere"
     - [ ] TASK-423 /tasks new has no way to file a defect that adopt-project's "fix it now" has already fixed
-    - [ ] TASK-421 adopt-project's step 1 says "file them per step 3b" with no carve-out for a scoped run
+    - [ ] TASK-421 adopt-project's step 1 says "file them per step 3b" with no carve-out for a scoped run 🔍 verify
     - [ ] TASK-424 A tasks-skill parent check reports a polyrepo's cross-repo story references as missing
     - [ ] TASK-425 /feature status reads an older idea.md whose prototype line is a list item as having no prototype
 
