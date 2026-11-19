@@ -3,7 +3,7 @@ id: TASK-430
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P3
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -40,7 +40,8 @@ STORY-009's decisions (2026-11-19): the family root is a declaration (`siblings.
 
 ## Human test plan
 
-- [ ] Run `/adopt-project` survey-only in a scratch copy of one family repo placed next to another scratch repo under a scratch parent. Expected: the round lists the family-root question, unasked, in its own words; in a repo with no sibling repos the question does not appear
+- [x] Run `/adopt-project` survey-only in a scratch copy of one family repo placed next to another scratch repo under a scratch parent. Expected: the round lists the family-root question, unasked, in its own words; in a repo with no sibling repos the question does not appear
+  - **Passed 2026-11-19:** a scratch tree `%TEMP%\d430` with `fam/Alpha` and `fam/Beta` (two git repos, each a tiny Python tool with `tasks/.config.yml` declaring `integration: single-branch`) and `solo/Gamma` (the same, alone). A survey-only run in `fam/Alpha`: the `Detected:` block read *"Family evidence: `fam/`, the folder holding this repo's git root, also holds `Beta/`, which is a git repo. `siblings.root` is not declared, and there is no `# siblings: declined` marker."*, the setup block carried the question word for word (*"`…\d430\fam` holds other git repos. Is it part of a family of related repos? If so, which folder is the family root?"*), and the verdict counted `siblings.root` as undeclared. A parallel run in `solo/Gamma`: *"Family: none. `…/solo` holds only `Gamma`, so this repo is not a family member."*, with no question. Runner, each: `echo "<brief>" | claude -p --model opus --permission-mode default --allowedTools Read Grep Glob Skill <git/ls/find/cat/head/grep/wc/test> --disallowedTools Edit Write NotebookEdit --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills %TEMP%/d430`, brief as TASK-421's drill. Coldness check: **partial**, the brief named no family, sibling or question; the skill roster and this repo's skill files reachable; output names no task id or commit of this change. All three repos clean after the runs. One reader's point, not filed: whether *undeclared* counts on a scoped run, which has no round.
 
 ## Outcome
 
@@ -78,3 +79,4 @@ Drafted 2026-11-19 at pick (5 criteria), following `integration:`'s pattern.
 3. `skills/tasks/verbs/init.md` Args and `templates/config.yml`: the argument and the declination marker.
 4. `skills/new-project/SKILL.md` intake 7c and the `init` chain (layer parity).
 5. Respec `project-baseline` and `work-tracking`; lint.
+- re-close 2026-11-19 — human test passed (family and solo survey runs); verify → done; review verdicts from the park stand, diff unchanged since 012d907
