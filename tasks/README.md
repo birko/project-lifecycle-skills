@@ -2,7 +2,7 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-19 22:10. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-19 22:40. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
@@ -11,9 +11,9 @@ _Generated 2026-11-19 22:10. Run `/tasks triage` to refresh. **Do not hand-edit*
 | planned      | 0                  | 0                  | —                   |
 | todo         | —                  | —                  | 1                   |
 | in-progress  | 1                  | 1                  | 0                   |
-| verify       | —                  | —                  | 2                   |
+| verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 10                 | 29                 | 408                 |
+| done         | 10                 | 29                 | 409                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
 `todo` by priority: 1× P3.
@@ -25,11 +25,10 @@ _None_
 ## Awaiting verification
 
 - [TASK-124](EPIC-001-adopt-yolobox-ideas/STORY-006-slicing-doctrine/TASK-124.md) — `/feature prototype` gains a fourth form — "does this state model feel right?" (P2, agent) ⚠ blocked: deferred by the owner — waiting for a tester who does not know this codebase
-- [TASK-431](EPIC-001-adopt-yolobox-ideas/TASK-431.md) — *Next up* hides a task whose `depends-on:` is unmet, local or cross-repo, as it hides blocked and taken ones (P3, agent)
 
 ## Tree
 
-- EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (51/60 tasks done)
+- EPIC-001 Adopt the yolobox skill ideas into the lifecycle set — in-progress (52/60 tasks done)
   - STORY-001 Bootstrap the universal layer on this repo — done (1/1 done)
     - [x] TASK-002 Scaffold the universal layer onto this repo
   - STORY-002 `adopt-project` — the brownfield front door — done (15/15 done)
@@ -129,8 +128,8 @@ _None_
 <details>
 <summary>Completed (10 epics)</summary>
 
-  - (epic level) — 0/1 done
-    - [ ] TASK-431 *Next up* hides a task whose `depends-on:` is unmet, local or cross-repo, as it hides blocked and taken ones 🔍 verify
+  - (epic level) — 1/1 done
+    - [x] TASK-431 *Next up* hides a task whose `depends-on:` is unmet, local or cross-repo, as it hides blocked and taken ones
 - EPIC-002 Close-gate findings on the skill set — done (121/121 tasks done)
   - STORY-010 `verify-conventions` — what the lint skips and what it fails to say — done (2/2 done)
     - [x] TASK-013 verify-conventions must say which sections it read — the output format has no slot for it

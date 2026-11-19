@@ -3,7 +3,7 @@ id: TASK-431
 parent: EPIC-001
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P3
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -46,7 +46,8 @@ behaviour was described as *not offered as next work*, which is what this task m
 
 ## Human test plan
 
-- [ ] In a scratch tree, give TASK-B `depends-on: [TASK-A]` with TASK-A `todo`, both P1, and run `/tasks`. Expected: *Next up* lists TASK-A and not TASK-B, and the tree still shows TASK-B marked as waiting on TASK-A; close TASK-A and TASK-B appears in *Next up*
+- [x] In a scratch tree, give TASK-B `depends-on: [TASK-A]` with TASK-A `todo`, both P1, and run `/tasks`. Expected: *Next up* lists TASK-A and not TASK-B, and the tree still shows TASK-B marked as waiting on TASK-A; close TASK-A and TASK-B appears in *Next up*
+  - **Passed 2026-11-19:** a scratch git tree `%TEMP%\d431\Proj` with three loose tasks: TASK-001 (P1), TASK-002 (P1, `depends-on: [TASK-001]`) and TASK-003 (P2). Run 1, `/tasks` then `/tasks triage`: *Next up* listed `TASK-001` and `TASK-003` under the heading *"blocked and waiting excluded"*, without TASK-002 (*"missing from Next up because it is waiting on TASK-001, which is still `todo`"*), and the tree read `- [ ] TASK-002 … (P1, agent) ⏳ waits on TASK-001`. Then TASK-001 was flipped to `done` in the file. Run 2, `/tasks`: *Next up* listed `TASK-002` and `TASK-003`. Runner, each: `echo "<brief>" | claude -p --model opus --permission-mode acceptEdits --allowedTools Read Grep Glob Skill Edit Write <git/ls/find/cat/head/grep/wc/test/date> --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, cwd the scratch tree; the briefs asked for the snapshot and the tree, naming no dependency, marker or expected line. Coldness check: **partial**, the skill roster and this repo's skill files reachable; output names no task id or commit of this change. One-reader points, not filed: the marker's order against `(priority, assignee)` in a tree row, and that the waiting rule sends a reader to `slicing.md` even for a local id.
 
 ## Outcome
 
@@ -79,3 +80,7 @@ Drafted 2026-11-19 at pick (5 criteria).
 1. `skills/tasks/SKILL.md`: `nextUpTasks[]` excludes waiting tasks; the snapshot heading; the tie-line rule.
 2. `triage.md` and `pick.md`: the `⏳ waits on <ids>` marker.
 3. Siblings: `/fix-next`, [[roadmap]], `block`, `close`. Respec `work-tracking`; lint.
+
+## Progress log
+
+- 2026-11-19 — picked; planned at pick; built and parked at `verify` (76ef383); human test passed on a scratch tree; verify → done
