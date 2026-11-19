@@ -1,6 +1,6 @@
 ---
 area: project-baseline
-generated-at: 5abde5668525b5990cd92550ceda1afecfbc1369
+generated-at: 7f875d0b059c0270c51078fa9d8b3a601c0aa732
 generated-on: 2026-11-19
 sources:
   - skills/adopt-project/INFER.md
@@ -341,9 +341,15 @@ The system SHALL survey every inventory row before writing anything, classify ea
 
 #### Scenario: No architecture document
 
-- **Given** an existing repo with no `docs/architecture.md`
+- **Given** an existing repo with no `docs/architecture.md` and no architecture account in its agent guide or README
 - **When** it is adopted
 - **Then** the row is `missing`, and the file is neither created nor offered, because its content is the project's own account of its structure
+
+#### Scenario: Architecture account in the agent guide
+
+- **Given** no `docs/architecture.md`, and the agent guide carries a § Architecture describing the project's structure
+- **When** it is surveyed
+- **Then** the row is `present, elsewhere`, naming that section, and nothing is created or offered
 
 ### Requirement: Uncommitted layer artifacts are detected by the porcelain rule
 
@@ -403,7 +409,7 @@ The system SHALL report an artifact found at another path, under another name, o
 
 ### Requirement: Lazy rows are never created and report `not applicable yet`
 
-The system SHALL create nothing the inventory marks `(lazy)` — today `docs/glossary.md` and `docs/adr/`, owned by `/domain` — at scaffold or adoption, naming `/domain` in the scaffolder's next-step checklist; the adopter SHALL report an absent lazy artifact as `not applicable yet`, never count it as missing, never fill it and never offer to; a present glossary SHALL be left and treated as current, and a present `docs/adr/` SHALL be left with no shape sweep.
+The system SHALL create nothing the inventory marks `(lazy)` — today `docs/glossary.md` and `docs/adr/`, owned by `/domain` — at scaffold or adoption, naming `/domain` in the scaffolder's next-step checklist; the adopter SHALL report an absent lazy artifact as `not applicable yet`, never count it as missing, never fill it and never offer to; a present glossary SHALL be left and treated as current, and a present `docs/adr/` SHALL be left with no shape sweep. A vocabulary or decisions section inside another file (the agent guide, a README) SHALL NOT count as the lazy artifact `present, elsewhere`: the row stays `not applicable yet` and the report names where that content lives, while a standalone instance at another path or name is `present, elsewhere`.
 
 #### Scenario: New project finishes
 
@@ -416,6 +422,12 @@ The system SHALL create nothing the inventory marks `(lazy)` — today `docs/glo
 - **Given** no `docs/glossary.md` and the inference pass found `Tenant`/`Organization` as suspected synonyms
 - **When** the report is written
 - **Then** the glossary row reads `not applicable yet`, not under a gap heading, and the candidates are handed to `/domain` as a finding
+
+#### Scenario: Vocabulary lives in the agent guide
+
+- **Given** no `docs/glossary.md`, and the agent guide carries a `## Domain vocabulary` section defining the project's terms
+- **When** the survey classifies the glossary row
+- **Then** it reads `not applicable yet` on every run, and the report says the vocabulary currently lives in that guide section
 
 ### Requirement: Conditional rows turn on each row's own question, classified per component
 

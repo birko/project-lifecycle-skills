@@ -86,7 +86,9 @@ The layer now carries the glossary as a **lazy** row — see
 
 - **Present** → append confirmed terms through [[domain]] rather than to the guide, and retire the
   guide-side copy per the paragraph above.
-- **Absent** → the candidates are a finding for [[domain]], and the row itself is `not applicable yet`.
+- **Absent** → the candidates are a finding for [[domain]], and the row itself is `not applicable yet`, also when the
+  guide already carries a vocabulary list, whoever wrote it: that list is a stand-in, not the glossary `present, elsewhere`
+  ([LAYER.md](../new-project/LAYER.md)'s glossary row), so the report names where it lives.
   Never report the pair as a gap: a candidate list is evidence about the code, not a missing artifact.
 
 ## Asking

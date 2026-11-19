@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-19 11:05. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-19 11:40. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 0                  | —                   |
-| todo         | —                  | —                  | 7                   |
+| todo         | —                  | —                  | 6                   |
 | in-progress  | 1                  | 2                  | 0                   |
-| verify       | —                  | —                  | 2                   |
+| verify       | —                  | —                  | 3                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
 | done         | 10                 | 28                 | 397                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 4× P2 · 3× P3.
+`todo` by priority: 3× P2 · 3× P3.
 
 ## In progress now
 
@@ -26,6 +26,7 @@ _None_
 
 - [TASK-124](EPIC-001-adopt-yolobox-ideas/STORY-006-slicing-doctrine/TASK-124.md) — `/feature prototype` gains a fourth form — "does this state model feel right?" (P2, agent) ⚠ blocked: deferred by the owner — waiting for a tester who does not know this codebase
 - [TASK-426](EPIC-001-adopt-yolobox-ideas/STORY-009-multi-repo-adoption/TASK-426.md) — adopt-project's step 3b offers a new task, and a fix, for a defect the repo's tracker already holds (P2, agent)
+- [TASK-422](EPIC-001-adopt-yolobox-ideas/STORY-009-multi-repo-adoption/TASK-422.md) — The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere" (P2, agent)
 
 ## Tree
 
@@ -98,7 +99,7 @@ _None_
     - [x] TASK-059 Reconcile the already-adopted repos against the grown layer
     - [ ] TASK-419 Re-check STORY-009's premise — the Framework root is git-tracked now
     - [ ] TASK-420 adopt-project's ancestor-repo question has no answer for a monorepo whose layer lives in a subfolder
-    - [ ] TASK-422 The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere"
+    - [ ] TASK-422 The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere" 🔍 verify
     - [ ] TASK-423 /tasks new has no way to file a defect that adopt-project's "fix it now" has already fixed
     - [x] TASK-421 adopt-project's step 1 says "file them per step 3b" with no carve-out for a scoped run
     - [ ] TASK-424 A tasks-skill parent check reports a polyrepo's cross-repo story references as missing

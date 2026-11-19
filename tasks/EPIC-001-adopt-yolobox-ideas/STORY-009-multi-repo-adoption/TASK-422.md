@@ -3,11 +3,12 @@ id: TASK-422
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: verify
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
 assignee: agent
+picked-by: fix-next
 created: 2026-11-17
 # depends-on: task or story ids this task waits for — see the tasks skill's slicing.md § Where the edges live
 depends-on: []
@@ -51,10 +52,10 @@ file still to come.
 
 ## Acceptance criteria
 
-- [ ] `skills/new-project/LAYER.md`'s `docs/glossary.md` row states whether a vocabulary section inside the agent guide (or another file) counts as the glossary `present, elsewhere`, and gives the rule's reason inline
-- [ ] `skills/adopt-project/INFER.md` § *Glossary candidates* agrees with that row: the guide copy of unresolved candidates is either a glossary `present, elsewhere` or explicitly not one, in the same words
-- [ ] Siblings searched (AGENTS.md § Working rules): any other row whose content may live inside the guide is checked for the same ambiguity, and fixed or named here as already settled (`docs/architecture.md` inside the guide is already a recorded `present, elsewhere` case in `LAYER.md`, so it is the expected settled example)
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] `skills/new-project/LAYER.md`'s `docs/glossary.md` row states whether a vocabulary section inside the agent guide (or another file) counts as the glossary `present, elsewhere`, and gives the rule's reason inline
+- [x] `skills/adopt-project/INFER.md` § *Glossary candidates* agrees with that row: the guide copy of unresolved candidates is either a glossary `present, elsewhere` or explicitly not one, in the same words
+- [x] Siblings searched (AGENTS.md § Working rules): any other row whose content may live inside the guide is checked for the same ambiguity, and fixed or named here as already settled (`docs/architecture.md` inside the guide is already a recorded `present, elsewhere` case in `LAYER.md`, so it is the expected settled example)
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
@@ -66,6 +67,71 @@ file still to come.
 - [ ] Run `/adopt-project` survey-only twice in `C:\Source\Birko\Consumers\Presenter` from two fresh `claude -p` sessions. Expected: both give the glossary row the same state, and it is the one the amended row prescribes
 - [ ] Run it survey-only in `C:\Source\Birko\Consumers\WorkoutTracker` (has a real `docs/glossary.md`). Expected: `present`, unchanged by this task
 
+## Outcome
+
+**What was fixed.** Two `/adopt-project` runs on one unchanged repo gave the glossary row different states, because
+`LAYER.md`'s general rule (*an artifact inside another file is `present, elsewhere` when its purpose is served there*)
+read one way and `INFER.md` (*retire the guide's candidate list once `docs/glossary.md` exists*) read the other. The
+glossary row now settles it: a vocabulary section inside another file is a **stand-in, not the glossary
+`present, elsewhere`**. The row stays `not applicable yet` and the report names where the vocabulary lives. A standalone
+glossary at another path or name is still `present, elsewhere`. `INFER.md`'s **Absent** bullet says the same in the same
+words, and § *Location is orthogonal too* names lazy rows as the exception to *purpose is served there*. `docs/adr/` takes
+the same rule.
+
+**Sibling fixed: `docs/architecture.md`.** I first marked it *already settled* (the plan's item 5). Two independent
+cold readers then contradicted that: TASK-421's Symbio.Affiliate run (its point (a)1) and TASK-426's BardStudio run (its
+point (a)2) both quoted the row's *"Absent is `missing` … never created and never offered"* against § *Location is orthogonal
+too*'s measured case (*architecture notes in the guide → `present, elsewhere`*), and resolved it by following the section.
+The row now says so itself: an account inside another file is `present, elsewhere` because the row is not lazy, and
+*absent* means no account anywhere.
+
+**Step-6 split: 0/0.** Prose only. `skills-lint.sh` is a **contract pin, not evidence**. The proof is the two-run drill in
+`## Human test plan`, not run, so this parks at `verify`.
+
+**Judgement calls.**
+- *`not applicable yet`, not `present, elsewhere`.* Rejected: making the guide section the glossary. Its owner [[domain]]
+  reads only `docs/glossary.md` and offers to start one when it is absent, so the other reading would silence that
+  hand-off. It would also contradict `INFER.md`'s retirement rule, which treats the guide copy as temporary. Two of three
+  texts already said this, so the fix narrows the third rather than inventing a policy.
+- *The exception is scoped to lazy rows*, not to every row. `docs/architecture.md` keeps *purpose is served there*,
+  because its row has no owner verb that reads one canonical file, and two readers resolve it that way unprompted.
+- *TASK-426's drill ran during this task's edits*, so it does not count as evidence for this task, and none is claimed.
+
+**Spec.** `project-baseline`: the lazy-row requirement now covers a stand-in section, with a scenario *Vocabulary lives in
+the agent guide*. *No architecture document* now reads *no account anywhere*, and a scenario *Architecture account in
+the agent guide* is added.
+
+**Flagged, not fixed.** TASK-426's drill found no defect in BardStudio, so it tested nothing and is recorded *not counted*
+on that task. The same run's other (a) points come from one reader each, so none is filed (two-reader rule).
+
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-422` — leave empty until then._
+Drafted 2026-11-19 by `/fix-next` (step 3b, no grill: nobody present).
+
+**The reading chosen, and why it is derived rather than new:** a vocabulary section inside another file is **not** the
+glossary `present, elsewhere`; the row stays `not applicable yet` and the report says where the vocabulary lives. Two of
+the three texts already say so: `INFER.md` calls a guide list a copy to *retire* once `docs/glossary.md` exists, and
+[[domain]] reads only `docs/glossary.md` (no file → it offers to start one). Only `LAYER.md`'s general *purpose is served*
+rule reads the other way, so the fix narrows that rule for lazy rows. A standalone glossary at another path or name
+(`docs/terms.md`) is still `present, elsewhere`.
+
+1. `skills/new-project/LAYER.md` glossary row: state the rule and its reason.
+2. `skills/new-project/LAYER.md` § *Location is orthogonal too*, the *inside another file* paragraph: one line saying a
+   lazy row is the exception, pointing at the glossary row.
+3. `skills/new-project/LAYER.md` `docs/adr/` row: the same rule (a decisions section in the guide is not the ADR folder),
+   one sentence pointing at the glossary row.
+4. `skills/adopt-project/INFER.md` § *Glossary candidates*, **Absent** bullet: the same words, *a stand-in, not the glossary*.
+5. Siblings: `docs/architecture.md` is the settled `present, elsewhere` example and stays (superseded: see Outcome, it was fixed); `docs/BRIEF.md` is settled by
+   *never reconstruct*. Record both as already settled.
+6. Respec `project-baseline`; run the lint.
+
+## Progress log
+
+- step 2 — picked; ranked above TASK-425 because key 1: two runs on one unchanged repo disagree on a state, which the survey promises cannot happen, where TASK-425 misreads one older file's line; key 4 is weaker here (a reading had to be chosen) but the texts already settle it two to one; key 6 inert, every candidate is under STORY-009, which declares no theme
+- step 3 — verified: held. `skills/new-project/LAYER.md` § *Location is orthogonal too* (*"purpose is served there"*) admits `present, elsewhere` for a guide vocabulary section; `skills/adopt-project/INFER.md` § *Glossary candidates* (*"retire that copy"*) and `skills/domain/SKILL.md` (reads only `docs/glossary.md`; none → offers to start one) treat it as not the glossary
+- step 3b — planned: drafted in place, no grill (triggers: 4 criteria, more than one file)
+- step 4 — layer: local (the defect is this repo's skill prose)
+- step 5 — fix in skills/new-project/LAYER.md (glossary row, adr row, § Location is orthogonal too, architecture row as sibling) and skills/adopt-project/INFER.md (§ Glossary candidates, Absent); no test file: prose; lint green
+- step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh; proof is the Human test plan drill, not run
+- step 7 — respecced project-baseline; requirements changed: the lazy-row requirement (stand-in section clause; scenario Vocabulary lives in the agent guide); architecture scenario reworded and one added
+- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log
