@@ -3,7 +3,7 @@ id: TASK-421
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P3
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -52,7 +52,9 @@ itself, and a reader who stops at the heading believes a defect was filed when i
 
 ## Human test plan
 
-- [ ] Re-run `/adopt-project` survey-only from a fresh `claude -p` session in `C:\Source\Birko\Consumers\Symbio.Modules\Symbio.Affiliate` (it has one known consumer defect). Expected: the defect section's heading and lines say the defect was listed, not filed, and nowhere claims filing
+- [x] Re-run `/adopt-project` survey-only from a fresh `claude -p` session in `C:\Source\Birko\Consumers\Symbio.Modules\Symbio.Affiliate` (it has one known consumer defect). Expected: the defect section's heading and lines say the defect was listed, not filed, and nowhere claims filing
+  - **Not counted 2026-11-19:** the Symbio.Affiliate run found no defect (its Dockerfile now surveys `present, elsewhere` at `Affiliate.Import/Dockerfile`), so it could not test this. Run again where a defect exists:
+  - **Passed 2026-11-19:** BardStudio survey-only run listed one defect (`BardStudio.slnx` hard-codes `..\..\Framework\Birko.Xaml.*` against the `.csproj`'s `$(BirkoSrc)`) under a plain `**Defects found:**` heading, and both mentions end *"Not filed — step 3b not run (scoped run)."* No line anywhere claims filing. Runner: `echo "<brief>" | claude -p --model opus --permission-mode default --allowedTools Read Grep Glob Skill <read-only git status/log/rev-parse/remote/ls-files/check-ignore, ls/find/cat/head/grep/wc> --disallowedTools Edit Write NotebookEdit --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, cwd `C:\Source\Birko\Consumers\BardStudio`, `GIT_CONFIG_*` env for `safe.directory=*`. Brief: TASK-059 Phase A's, plus a bar on reading the skills repo's history, task files and planning docs, and asks (a) unclear sentences, (b) reads nothing sent it to. Coldness check: **partial** — the brief named no defect, filing or step 3b; the installed skill roster and this repo's skill files were reachable (`--add-dir`); answer (b) names only skill instruction files, nothing about TASK-421 or its commit. Repo untouched (1 dirty path before and after). The runner's eight (a) points are one-reader readings, none about this rule; not filed (two-reader rule). Its point 3 (*`present`* vs *`present, elsewhere`* for content in another file) is TASK-422's kind of ambiguity.
 
 ## Outcome
 
@@ -114,3 +116,4 @@ Drafted 2026-11-19 by `/fix-next` (step 3b, no grill: nobody present).
 - step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh (passes with or without the fix); proof is the Human test plan drill, not run
 - step 7 — respecced project-baseline; requirements changed: "The survey table prints before any write, and completeness waits for the owners" (scoped-run defect clause), "The adoption report states outcomes, per-state reasons and defects separately" (defects on a scoped run); scenario added: Scoped run finds a defect
 - step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log
+- re-close 2026-11-19 — human test passed (BardStudio drill); verify → done; review verdicts from the park stand, diff unchanged since 460f19b
