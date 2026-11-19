@@ -26,6 +26,12 @@ current template first (step 3), because a file that merely exists cannot be rep
   declination marker already in the file wins: it is the declaration, so it stays and is reported as it reads. [[adopt-project]] asks it inside its single frontier round and passes the
   answer here; **never re-ask what the caller resolved**. `declined` is an argument value, never a field
   value: it writes the **declination marker** (step 3) and no live key.
+- `siblings-root=<path|declined|unanswered>` — the answer to [[adopt-project]]'s **family root** question, which it
+  puts only on evidence of a family. A path writes a live `siblings:` block with `root: <path>` (relative to the
+  repo root), in the Absent and the Present branch alike, keeping the template's comment block above it. `declined`
+  writes no live block and adds `# siblings: declined YYYY-MM-DD — standalone` (today's date) below the comment block,
+  which only that question reads, to stop re-asking. `unanswered` writes nothing and reports it undeclared. A live
+  block already in the file wins and is reported as it reads. Init never asks this itself.
 - `workspace=<in-place|worktree>` and `worktree-root=<path>` — the answers to the **workspace question**
   below, which the front doors ([[new-project]] at intake, [[adopt-project]] in its frontier round) put
   and pass here. Each writes a live key, in the Absent and the Present branch alike, exactly as

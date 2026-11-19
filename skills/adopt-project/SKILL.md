@@ -156,7 +156,8 @@ have ended this run at the table … which is the exact untracked outcome § 3b 
 and 3 follow; when the run may genuinely finish is settled below and at step 3b, not here.
 
 **Facts step 1 detected that are no row go in one `Detected:` block directly beneath the table**: the stack,
-each component and its run mode, the declared kind, the licensing posture, the git remote, an ancestor repo, and whether anything the
+each component and its run mode, the declared kind, the licensing posture, the git remote, an ancestor repo, a family's
+evidence (the other git repos beside this one, or none), and whether anything the
 layer owns is uncommitted. One line each, so a reader can check the evidence a row's state rests on without
 re-running the probes.
 
@@ -242,8 +243,8 @@ never an outstanding one),
 whether the canonical guide is `CLAUDE.md` or `AGENTS.md` + bridge,
 and the license posture. Which of them are outstanding is **step 1's answer, not a fresh judgement
 here**: for a choice about an artifact the survey found missing, the missing row is the whole trigger;
-for one that lives *inside* a present artifact — today `integration:` and `workspace:`, and their row
-in [LAYER.md](../new-project/LAYER.md) is what names them — the declaration probe is.
+for one that lives *inside* a present artifact — today `integration:`, `workspace:` and, on evidence of a family,
+`siblings.root`, and their row in [LAYER.md](../new-project/LAYER.md) is what names them — the declaration probe is.
 
 Ask the choice an artifact the survey found **missing** needs (which guide file), never
 whether to create it, or about **a declaration step 1 reported
@@ -252,7 +253,7 @@ outstanding** — a repo that already has a guide is not asked which guide it wa
 answers and the alternative is guessing from `git log`. **Step 1 is what establishes which of the two
 that repo is**, so this step never asks blindly and never re-asks a declaration the file already
 carries or records as declined ([LAYER.md](../new-project/LAYER.md) § *A named declaration is not a version*). An answer of "no opinion" passes `integration=declined`; an integration question put and left unanswered passes
-`integration=unanswered`, so `init` reports it unresolved without asking. Pass the answers to the owning verb (`/tasks init` takes `mode=`, `integration=`, `workspace=`, `worktree-root=`, `repo=` and `project=`) so
+`integration=unanswered`, so `init` reports it unresolved without asking. Pass the answers to the owning verb (`/tasks init` takes `mode=`, `integration=`, `workspace=`, `worktree-root=`, `siblings-root=`, `repo=` and `project=`) so
 nobody is asked twice — and pass them **from here**, so the question stays in this round instead of
 surfacing inside step 3's delegation, which is the one-round rule below breaking by another route.
 
@@ -306,6 +307,16 @@ Their words, so no run composes its own:
 
   No answer: `mode=local`, no `project=`, and the key reported unresolved. Pass the answer as `project=`.
 - **Integration and workspace:** [[tasks]] `init`'s questions, verbatim, with workspace conditional (below).
+- **Family root**, only when step 1 found a family's evidence and no declaration or declination (the `tasks/` row in
+  [LAYER.md](../new-project/LAYER.md)), where `<parent>` is the folder holding this repo's git root:
+
+  > **`<parent>` holds other git repos. Is it part of a family of related repos? If so, which folder is the family root?**
+  > · **yes, `<parent>`** · **yes, another folder:** a path · **no — this repo stands alone**
+
+  **yes** → pass `siblings-root=<the folder, relative to this repo's root>`; **no** → `siblings-root=declined`, which
+  writes the dated declination marker so the question is not put again; **no answer, or nobody to ask** →
+  `siblings-root=unanswered`: nothing is written, and the row reports `siblings.root undeclared`. A family root is
+  never guessed from the folder layout, and an unasked repo stays standalone, which is a defined state (STORY-009).
 - **Guide file**, only when the guide is missing:
 
   > **Which file should hold this repo's agent guide?** · **CLAUDE.md** — read by Claude Code. · **AGENTS.md**, with

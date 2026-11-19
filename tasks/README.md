@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-19 20:20. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-19 20:50. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 0                  | —                   |
-| todo         | —                  | —                  | 2                   |
+| todo         | —                  | —                  | 1                   |
 | in-progress  | 1                  | 2                  | 0                   |
-| verify       | —                  | —                  | 1                   |
+| verify       | —                  | —                  | 2                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
 | done         | 10                 | 28                 | 407                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 2× P3.
+`todo` by priority: 1× P3.
 
 ## In progress now
 
@@ -25,6 +25,7 @@ _None_
 ## Awaiting verification
 
 - [TASK-124](EPIC-001-adopt-yolobox-ideas/STORY-006-slicing-doctrine/TASK-124.md) — `/feature prototype` gains a fourth form — "does this state model feel right?" (P2, agent) ⚠ blocked: deferred by the owner — waiting for a tester who does not know this codebase
+- [TASK-430](EPIC-001-adopt-yolobox-ideas/STORY-009-multi-repo-adoption/TASK-430.md) — `/adopt-project` asks once for the family root when the survey sees sibling git repos (P3, agent)
 
 ## Tree
 
@@ -102,7 +103,7 @@ _None_
     - [x] TASK-427 On a pr-per-task repo with no upstream, a task filed and then picked in place never reaches the default branch until it merges
     - [x] TASK-428 `siblings.root` walks down: every git repo below the family root is a member, however deep
     - [x] TASK-429 `depends-on:` and `blocks:` accept another repo's task as `<repo>/TASK-NNN`, resolved read-only through the family root
-    - [ ] TASK-430 `/adopt-project` asks once for the family root when the survey sees sibling git repos
+    - [ ] TASK-430 `/adopt-project` asks once for the family root when the survey sees sibling git repos 🔍 verify
     - [x] TASK-421 adopt-project's step 1 says "file them per step 3b" with no carve-out for a scoped run
     - [x] TASK-424 A tasks-skill parent check reports a polyrepo's cross-repo story references as missing
     - [x] TASK-425 /feature status reads an older idea.md whose prototype line is a list item as having no prototype

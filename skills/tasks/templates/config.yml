@@ -50,5 +50,7 @@ mode: local                    # local | hybrid
 # up, two, or the drive root. Which siblings actually HAVE a tasks/ tree is probed fresh on every run and
 # is deliberately not recorded here: a project that starts tracking tasks tomorrow must appear
 # without anyone editing this file.
+# A deliberate "no" (this repo stands alone) is recorded as `# siblings: declined YYYY-MM-DD — standalone` below this
+# block; it is read only to stop /adopt-project asking again.
 # siblings:
 #   root: <relative path to the family's top folder, e.g. .. or ../..>
