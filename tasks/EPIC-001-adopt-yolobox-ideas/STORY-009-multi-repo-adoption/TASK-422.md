@@ -3,7 +3,7 @@ id: TASK-422
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -64,8 +64,10 @@ file still to come.
 
 ## Human test plan
 
-- [ ] Run `/adopt-project` survey-only twice in `C:\Source\Birko\Consumers\Presenter` from two fresh `claude -p` sessions. Expected: both give the glossary row the same state, and it is the one the amended row prescribes
-- [ ] Run it survey-only in `C:\Source\Birko\Consumers\WorkoutTracker` (has a real `docs/glossary.md`). Expected: `present`, unchanged by this task
+- [x] Run `/adopt-project` survey-only twice in `C:\Source\Birko\Consumers\Presenter` from two fresh `claude -p` sessions. Expected: both give the glossary row the same state, and it is the one the amended row prescribes
+  - **Passed 2026-11-19:** two parallel runs, each read the glossary row as `not applicable yet` and named `CLAUDE.md` § Domain vocabulary as where the vocabulary lives (run 1: *"The vocabulary stand-in is `CLAUDE.md` § Domain vocabulary"*; run 2: *"CLAUDE.md § Domain vocabulary stands in for it"*). Runner: `echo "<brief>" | claude -p --model opus --permission-mode default --allowedTools Read Grep Glob Skill <read-only git/ls/find/cat/head/grep/wc> --disallowedTools Edit Write NotebookEdit --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, `GIT_CONFIG_*` env for `safe.directory`; brief as TASK-421's drill, cwd `C:\Source\Birko\Consumers\Presenter`. Coldness check: **partial** — the brief named no row or state; the skill roster and this repo's skill files were reachable (`--add-dir`); output names no task id or commit of this change. Repo untouched (0 dirty paths before and after).
+- [x] Run it survey-only in `C:\Source\Birko\Consumers\WorkoutTracker` (has a real `docs/glossary.md`). Expected: `present`, unchanged by this task
+  - **Passed 2026-11-19:** the glossary row read `present` (*"Five settled terms. Its cell says leave it, and it counts as current."*). Runner: `echo "<brief>" | claude -p --model opus --permission-mode default --allowedTools Read Grep Glob Skill <read-only git/ls/find/cat/head/grep/wc> --disallowedTools Edit Write NotebookEdit --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, `GIT_CONFIG_*` env for `safe.directory`; brief as TASK-421's drill, cwd `C:\Source\Birko\Consumers\WorkoutTracker`. Coldness check: **partial** — the brief named no row or state; the skill roster and this repo's skill files were reachable (`--add-dir`); output names no task id or commit of this change. Repo untouched (0 dirty paths before and after).
 
 ## Outcome
 
@@ -135,3 +137,4 @@ rule reads the other way, so the fix narrows that rule for lazy rows. A standalo
 - step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh; proof is the Human test plan drill, not run
 - step 7 — respecced project-baseline; requirements changed: the lazy-row requirement (stand-in section clause; scenario Vocabulary lives in the agent guide); architecture scenario reworded and one added
 - step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log
+- re-close 2026-11-19 — human tests passed (two Presenter runs, one WorkoutTracker run); verify → done; review verdicts from the park stand, diff unchanged since 5663666

@@ -2,7 +2,7 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-19 13:10. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-19 13:25. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
@@ -11,9 +11,9 @@ _Generated 2026-11-19 13:10. Run `/tasks triage` to refresh. **Do not hand-edit*
 | planned      | 0                  | 0                  | —                   |
 | todo         | —                  | —                  | 4                   |
 | in-progress  | 1                  | 2                  | 0                   |
-| verify       | —                  | —                  | 3                   |
+| verify       | —                  | —                  | 2                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
-| done         | 10                 | 28                 | 399                 |
+| done         | 10                 | 28                 | 400                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
 `todo` by priority: 3× P2 · 1× P3.
@@ -25,7 +25,6 @@ _None_
 ## Awaiting verification
 
 - [TASK-124](EPIC-001-adopt-yolobox-ideas/STORY-006-slicing-doctrine/TASK-124.md) — `/feature prototype` gains a fourth form — "does this state model feel right?" (P2, agent) ⚠ blocked: deferred by the owner — waiting for a tester who does not know this codebase
-- [TASK-422](EPIC-001-adopt-yolobox-ideas/STORY-009-multi-repo-adoption/TASK-422.md) — The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere" (P2, agent)
 - [TASK-424](EPIC-001-adopt-yolobox-ideas/STORY-009-multi-repo-adoption/TASK-424.md) — A tasks-skill parent check reports a polyrepo's cross-repo story references as missing (P3, agent)
 
 ## Tree
@@ -95,11 +94,11 @@ _None_
     - ~~TASK-113 Five capabilities a consumer would expect have no area, and one of them is writing the code~~
     - [x] TASK-103 Four capability areas are named for the product's shape rather than a consumer's need
     - [x] TASK-281 Three specs omit behaviour their sources state
-  - STORY-009 Multi-repo adoption — one layer over many repositories — in-progress (4/9 done)
+  - STORY-009 Multi-repo adoption — one layer over many repositories — in-progress (5/9 done)
     - [x] TASK-059 Reconcile the already-adopted repos against the grown layer
     - [ ] TASK-419 Re-check STORY-009's premise — the Framework root is git-tracked now
     - [ ] TASK-420 adopt-project's ancestor-repo question has no answer for a monorepo whose layer lives in a subfolder
-    - [ ] TASK-422 The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere" 🔍 verify
+    - [x] TASK-422 The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere"
     - [ ] TASK-423 /tasks new has no way to file a defect that adopt-project's "fix it now" has already fixed
     - [x] TASK-421 adopt-project's step 1 says "file them per step 3b" with no carve-out for a scoped run
     - [ ] TASK-424 A tasks-skill parent check reports a polyrepo's cross-repo story references as missing 🔍 verify
