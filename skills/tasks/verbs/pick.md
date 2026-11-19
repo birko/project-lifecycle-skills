@@ -413,6 +413,14 @@ Filter open tasks, present them, mark the chosen one in-progress, present its bo
      no base to branch from or diff against. Offer to make the initial commit first
      (`chore: initial scaffold`, staging the current tree), then cut the task branch. Don't start
      work on an unborn branch — `close`'s diff/merge gate would have nothing to compare.
+   - **Before an in-place cut, restore an uncommitted dashboard.** When `tasks/README.md` has uncommitted changes (the
+     line `/tasks new` writes, or any regeneration not yet committed), run `git restore --staged --worktree --
+     tasks/README.md` first, and report `dashboard edit not carried onto task/TASK-NNN — the next /tasks triage on
+     <default> regenerates it`. `git switch -c` carries every uncommitted change, so the edit would otherwise land in the
+     task-branch checkout, where no commit may stage it (step 8's table, [close.md](close.md) step 10) and where an
+     unattended `close` refuses a dirty path it cannot attribute. Restoring loses nothing: the file is generated, and
+     triage on the default branch rebuilds it, counting a task that so far exists only on its branch ([SKILL.md](../SKILL.md)
+     § *Collection pass*, *Branch-only*). Measured, TASK-427: a runner met the carried line and reverted it by hand.
    - **Then flip the status.** Use Edit to change `status: todo` (or whatever current) → `status: in-progress`,
      in whatever checkout the cut left. Cut first so the flip is made where it stays: on the task branch,
      uncommitted, until `close` commits it with the work. An edit made on the default branch and carried by

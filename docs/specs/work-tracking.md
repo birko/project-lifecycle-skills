@@ -1,6 +1,6 @@
 ---
 area: work-tracking
-generated-at: 89b8020e854de57385c22c04245a3ff78f702baa
+generated-at: bddeea03e745a6375595ccf15dca0f408d2b2796
 generated-on: 2026-11-19
 sources:
   - skills/tasks/SKILL.md
@@ -159,7 +159,7 @@ The system SHALL enumerate every epic, story and task file in one pass, read eac
 
 ### Requirement: Taken tasks derived from branches
 
-The system SHALL treat a `todo` task as taken when a `task/TASK-NNN` branch exists locally or on a remote, count it in the in-progress bucket rather than `todo` (and so outside the `todo` priority breakdown), list it among the in-progress tasks once, marked `taken: <branch>` with the branch as found, render it the same way in the snapshot and the dashboard, and never offer it as next work. This SHALL be recomputed from the branches on every run and never written into the task file, and skipped where there is no git.
+The system SHALL treat a `todo` task as taken when a `task/TASK-NNN` branch exists locally or on a remote, count it in the in-progress bucket rather than `todo` (and so outside the `todo` priority breakdown), list it among the in-progress tasks once, marked `taken: <branch>` with the branch as found, render it the same way in the snapshot and the dashboard, and never offer it as next work. This SHALL be recomputed from the branches on every run and never written into the task file, and skipped where there is no git. A task whose `task/TASK-NNN` branch exists while the collected tree holds no file for it SHALL be collected from that branch's copy (its status, parent and title), counted in that copy's status bucket, listed where that status lists it, including awaiting verification in any workspace, never offered as next work, and marked `on <branch> only`; and `pick` SHALL restore an uncommitted `tasks/README.md` before cutting a task branch in place, reporting that the next triage on the default branch regenerates it.
 
 #### Scenario: Another clone picked the task
 
@@ -172,6 +172,12 @@ The system SHALL treat a `todo` task as taken when a `task/TASK-NNN` branch exis
 - **Given** `TASK-002` reads `todo` in its file and `origin/task/TASK-002` exists, beside one task whose file reads `in-progress`
 - **When** the snapshot or the dashboard is rendered
 - **Then** the in-progress count is 2 and the `todo` count leaves `TASK-002` out, and `TASK-002` is listed under in progress once, marked `taken: origin/task/TASK-002`
+
+#### Scenario: A task that exists only on its branch
+
+- **Given** a pr-per-task repo with no upstream, where `TASK-116` was filed with `/tasks new`, picked in place and parked at `verify`, so its file is committed only on `task/TASK-116`
+- **When** `/tasks triage` runs on the default branch
+- **Then** `TASK-116` is listed under awaiting verification and in the tree under its parent, marked `on task/TASK-116 only`, and counted in the verify bucket
 
 ### Requirement: Status snapshot and help
 

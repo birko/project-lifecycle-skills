@@ -189,7 +189,7 @@ from every project at once to answer a question only occasionally asked.
 5. **Build indexes** other steps need:
    - `inProgressTasks[]` — TASKs with `status: in-progress`, **plus every taken task** (below), each taken one
      carrying the branch that took it, sorted in **task order** (below)
-   - `inReviewTasks[]` — TASKs with `status: review` or `status: verify` (code done, awaiting sign-off). **Under `workspace: worktree`, also any task whose own branch copy reads `verify` or `review`** (`git show task/TASK-NNN:<task file>`, or `git show <remote>/task/TASK-NNN:<task file>` when the branch exists only on a remote, where there is no local ref to read). A close parked in a worktree writes `verify` on the task branch only, so the default branch's copy still reads `in-progress` (or `todo` with an upstream), and the debt would otherwise be invisible.
+   - `inReviewTasks[]` — TASKs with `status: review` or `status: verify` (code done, awaiting sign-off). **In any workspace, also any task whose own branch copy reads `verify` or `review`** (`git show task/TASK-NNN:<task file>`, or `git show <remote>/task/TASK-NNN:<task file>` when the branch exists only on a remote, where there is no local ref to read). A close parked in a worktree writes `verify` on the task branch only, so the default branch's copy still reads `in-progress` (or `todo` with an upstream), and the debt would otherwise be invisible.
    - `nextUpTasks[]` — TASKs with `status: todo` (NOT blocked by either form, NOT taken — below), sorted in **task order**
    - **Task order: one total order, used by every list of tasks**, here and in any verb that lists tasks (`pick`
      points here). Three keys, in order:
@@ -223,6 +223,17 @@ from every project at once to answer a question only occasionally asked.
      one), so a reader can tell it from a task whose own file reads `in-progress`. This is
      derived from branches the repo holds, so it is recomputed every run, never written into the file.
      Without git there is nothing to derive, and the step is skipped.
+   - **Branch-only** — a task whose `task/TASK-NNN` branch exists (locally, or on a remote as above) while the tree
+     being collected holds **no file for it**. It happens whenever a task is filed with `/tasks new` and picked in place
+     before anything committed its file on the default branch: the file rides onto the branch and is committed only
+     there, so until the merge the default branch has no record of it (measured, TASK-427: a defect filed and fixed by an
+     adoption, parked at `verify`, and on no dashboard). Collect it from the branch: find its file with
+     `git ls-tree -r --name-only <branch> -- tasks/`, matching the id in the file name and then `^id: TASK-NNN[[:space:]]*$`
+     in `git show <branch>:<path>`, and read its status, parent and title from that copy. It counts in its branch copy's
+     status bucket, is listed where that status lists it (`inProgressTasks[]`, `inReviewTasks[]`, the tree under its
+     parent), is never offered as next work, and every view marks it `on <branch> only`, so a reader can tell it from a
+     task the default branch holds. Like *taken*, this is derived from branches the repo holds, so it is recomputed every
+     run and never written into a file. Without git the step is skipped.
    - `byParent` map — for building tree views
 6. **Read `.config.yml`** if present, expose `mode` + provider details so the snapshot header can render `(local)` / `(hybrid: github owner/name)` / `(hybrid: jira PROJ)`.
 
