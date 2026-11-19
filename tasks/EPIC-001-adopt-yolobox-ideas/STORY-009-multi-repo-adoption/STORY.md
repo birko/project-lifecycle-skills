@@ -51,6 +51,25 @@ lies about which repo it describes.
 - Whatever the model, an untracked family root (`C:\Source\Birko` today) must never be silently `git init`-ed. That is an
   outward-facing act on a tree holding 24 repos.
 
+## Decisions (grilled 2026-11-19, with the user)
+
+Every line below was agreed by the user in the grill; none is a recommendation nobody answered. Evidence looked up
+first: 12 task trees in the `C:\Source\Birko` family, none declaring `siblings.root`; about 420 task files in 9 repos
+citing another repo's ids in prose (*"Symbio TASK-602"*); 17 `blocked:` reasons naming another repo's task; no cross-repo
+id in any frontmatter field; repos sitting one or two levels below the family root.
+
+- **A home for cross-repo work** → none added. Work lives in the repo whose code changes; other repos point at it. The family already works this way, and a central tree would duplicate the per-repo layers.
+- **Family membership** → one declared family root; members are the git repos found below it, stopping at each `.git`, recomputed every run. The root cannot be derived; membership can.
+- **Machine-readable pointers** → `depends-on:` and `blocks:` accept `<repo>/TASK-NNN`, resolved read-only through the family root; an unfound repo is reported, never an error. Prose `blocked:` reasons stay prose.
+- **`siblings.root`** → redefined to walk down: every git repo below the folder is a member, however deep. One-level families read the same, no repo uses the field yet, and a second field would be two declarations of one fact.
+- **Who writes the root** → `/adopt-project` asks once when its survey sees sibling git repos under a common parent; with no answer it writes nothing.
+- **The qualifier** → the name of the folder that holds that repo's `tasks/` (`Birko.Framework/TASK-672`), what `--across` already prints.
+- **Existing prose references** → left alone, no sweep; new field entries use the qualified form (only writers switch).
+- **An unmet cross-repo `depends-on:`** → treated like a local one; an unresolvable reference counts as still waiting and is reported.
+- **How this is built** → the three tasks below; the story closes when they ship. No FEATURE: the affected users are the people building it.
+
+Tasks: TASK-428 (the walk-down), TASK-429 (qualified ids in `depends-on:` / `blocks:`), TASK-430 (`/adopt-project` asks for the family root).
+
 **Why this is a story and not a bug:** it is a missing capability, and it needs a decision about
 where work is tracked in a polyrepo before any code changes. That decision belongs to a grill, not
 to a task's implementation plan.

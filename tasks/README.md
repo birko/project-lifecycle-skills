@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-19 17:10. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-19 17:40. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 0                  | —                   |
-| todo         | —                  | —                  | 1                   |
+| todo         | —                  | —                  | 4                   |
 | in-progress  | 1                  | 2                  | 0                   |
 | verify       | —                  | —                  | 1                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
 | done         | 10                 | 28                 | 405                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 1× P3.
+`todo` by priority: 2× P2 · 2× P3.
 
 ## In progress now
 
@@ -93,13 +93,16 @@ _None_
     - ~~TASK-113 Five capabilities a consumer would expect have no area, and one of them is writing the code~~
     - [x] TASK-103 Four capability areas are named for the product's shape rather than a consumer's need
     - [x] TASK-281 Three specs omit behaviour their sources state
-  - STORY-009 Multi-repo adoption — one layer over many repositories — in-progress (10/10 done)
+  - STORY-009 Multi-repo adoption — one layer over many repositories — in-progress (10/13 done)
     - [x] TASK-059 Reconcile the already-adopted repos against the grown layer
     - [x] TASK-419 Re-check STORY-009's premise — the Framework root is git-tracked now
     - [x] TASK-420 adopt-project's ancestor-repo question has no answer for a monorepo whose layer lives in a subfolder
     - [x] TASK-422 The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere"
     - [x] TASK-423 /tasks new has no way to file a defect that adopt-project's "fix it now" has already fixed
     - [x] TASK-427 On a pr-per-task repo with no upstream, a task filed and then picked in place never reaches the default branch until it merges
+    - [ ] TASK-428 `siblings.root` walks down: every git repo below the family root is a member, however deep
+    - [ ] TASK-429 `depends-on:` and `blocks:` accept another repo's task as `<repo>/TASK-NNN`, resolved read-only through the family root
+    - [ ] TASK-430 `/adopt-project` asks once for the family root when the survey sees sibling git repos
     - [x] TASK-421 adopt-project's step 1 says "file them per step 3b" with no carve-out for a scoped run
     - [x] TASK-424 A tasks-skill parent check reports a polyrepo's cross-repo story references as missing
     - [x] TASK-425 /feature status reads an older idea.md whose prototype line is a list item as having no prototype
