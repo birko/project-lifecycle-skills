@@ -116,7 +116,8 @@ is deployed, requires an environment variable to run, or ships as a package, whi
 licensing posture** (a README licence line, a manifest `license:` field, an SPDX header) — a different
 question from the kind, and the one the `LICENSE` row turns on; whether a
 test runner already works, whether a git remote exists, whether the repo is captured by an
-ancestor git repo, and whether anything the layer owns is on disk but **not yet in history** — the
+ancestor git repo (and, if so, whether `docs/BRIEF.md` § Origin records that ancestor as the intended root: step 2's
+*Git root* item), and whether anything the layer owns is on disk but **not yet in history** — the
 signature of an earlier pass that wrote and never committed. *Untracked is only half of that*, and
 the staged half is the easier one to miss, so read the probe and its rule off
 [LAYER.md](../new-project/LAYER.md) § *Detect what the repo has* (the `present, uncommitted` state)
@@ -331,19 +332,33 @@ Their words, so no run composes its own:
   **A `missing` row asks nothing**: the survey found an open posture and no file, so it goes straight to the fill
   item's `LICENSE` letter. That letter supplies only the MIT and Apache-2.0 texts. Any other open licence gets the README line's
   letter only, where the README does not already state it, and the row stays `missing`, reported `LICENSE: <licence> — text not supplied by adoption; add it by hand`.
-- **Git root**, only when step 1 found the directory untracked or captured by an ancestor repo. Only the user knows
+- **Git root**, only when step 1 found the directory untracked, or captured by an ancestor repo that no current
+  `Git root:` line in `docs/BRIEF.md` § Origin records (below). Only the user knows
   whether an ancestor is intended, so surface the resolved root rather than assuming. Captured by an ancestor —
-  [[new-project]] step 6's question with its options (a) and (b); (c) is adoption's own option, replacing
-  new-project's *leave as-is*, because adoption cannot write into a repo whose root is somewhere else:
+  [[new-project]] step 6's question with its options (a) and (b). (c) and (d) are adoption's own, and split
+  new-project's *leave as-is* in two, because adoption has to know where its writes go: to the ancestor (c), or here,
+  inside the ancestor's repo (d). A monorepo whose layer lives in a subfolder is the (d) case, and before (d) existed
+  none of the options fitted it (TASK-420):
 
   > **git already tracks this via `<ancestor>` — is that the intended repo root?** · **(a)** give the project its own
   > repo (`git init <project-dir>` — becomes nested inside the ancestor) · **(b)** the ancestor is an accidental repo
   > over a folder of sibling checkouts → offer to verify it's empty (`rev-list --all --count` = 0, no `remote -v`, no
   > `ls-files`) and remove its stray `.git` so each project tracks itself · **(c)** stop here; run `/adopt-project`
-  > from `<ancestor>`
+  > from `<ancestor>` · **(d)** the ancestor is the intended root (a monorepo); adopt this folder inside it
 
   (a) is carried out before step 3; (b) too, but only after its own confirmation, as [[new-project]] words it.
   (c) → nothing is written, and the report prints the survey and `stopped — adopt from <ancestor>`.
+  (d) → step 3 writes the layer into this folder, and every commit this run makes (the landing, the adoption commit)
+  is made at the ancestor's toplevel, staging only paths under this folder (`git add -- <paths>`, then
+  `git commit --only -- <paths>`). Nothing outside the folder is touched. The porcelain probe then reads paths under
+  this folder at that toplevel, so `present, uncommitted` applies as usual ([LAYER.md](../new-project/LAYER.md)
+  § *Detect what the repo has* names the carve-out). The answer is **recorded**, because nothing in the repo determines
+  it: the same `.git` layout fits an accidental ancestor and a deliberate monorepo. Step 3 writes it into this folder's
+  `docs/BRIEF.md` § Origin as `Git root: <ancestor> — the intended monorepo root; this folder is adopted inside it
+  (answered <date>).` (the brief row in [LAYER.md](../new-project/LAYER.md) says where). **On a later run, step 1 reads
+  that line**: while `git rev-parse --show-toplevel` still resolves to the recorded ancestor, the question is not put
+  and the `Detected:` block reads `git root: <ancestor> — recorded in docs/BRIEF.md § Origin`. A toplevel that no
+  longer matches the line makes the record stale, and the question is put again.
 
   Untracked, no ancestor:
 

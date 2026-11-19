@@ -3,11 +3,12 @@ id: TASK-420
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: verify
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
 assignee: agent
+picked-by: fix-next
 created: 2026-11-17
 # depends-on: task or story ids this task waits for — see the tasks skill's slicing.md § Where the edges live
 depends-on: []
@@ -53,14 +54,18 @@ next run no way to record that answer.
 `new-project`'s equivalent case (step 6 case 3) offers *leave as-is*; the adopter's divergence from it is the
 sentence quoted above, which this task should test rather than assume.
 
+**Decided 2026-11-19 by the user**, asked in plain terms: *add a fourth answer, "the parent repo is right, adopt this
+subfolder", and record it in the subfolder's `docs/BRIEF.md` § Origin* (chosen over asking every run, and over a line in
+`tasks/.config.yml`, which nothing else in `tasks/` would read).
+
 ## Acceptance criteria
 
-- [ ] `skills/adopt-project/SKILL.md`'s ancestor-repo question offers an answer for *the ancestor is the intended root; adopt this subdirectory in it*, and states what step 3 then does (writes land in the subdirectory; commits are made at the ancestor's toplevel)
-- [ ] The sentence *"adoption cannot write into a repo whose root is somewhere else"* is corrected or removed, with the reason stated inline
-- [ ] The question's answer-less path still ends in a reported unresolved state (`step 3 not run — …`), per `AGENTS.md` § Output / prose rules
-- [ ] Whether the answer is remembered between runs is decided and stated: a declaration read next run (where it lives), or re-asked each run — never inferred from `.git` layout
-- [ ] `new-project`'s ancestor case is searched for the same gap (AGENTS.md § Working rules, sibling search) and fixed or named here as different
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] `skills/adopt-project/SKILL.md`'s ancestor-repo question offers an answer for *the ancestor is the intended root; adopt this subdirectory in it*, and states what step 3 then does (writes land in the subdirectory; commits are made at the ancestor's toplevel)
+- [x] The sentence *"adoption cannot write into a repo whose root is somewhere else"* is corrected or removed, with the reason stated inline
+- [x] The question's answer-less path still ends in a reported unresolved state (`step 3 not run — …`), per `AGENTS.md` § Output / prose rules
+- [x] Whether the answer is remembered between runs is decided and stated: a declaration read next run (where it lives), or re-asked each run — never inferred from `.git` layout
+- [x] `new-project`'s ancestor case is searched for the same gap (AGENTS.md § Working rules, sibling search) and fixed or named here as different
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
@@ -72,6 +77,61 @@ sentence quoted above, which this task should test rather than assume.
 - [ ] Re-run `/adopt-project` (survey only) in `C:\Source\Birko\Framework\Birko.Framework` from a fresh `claude -p` session. Expected: the setup block offers the new answer, and the report says what a full run would do with it rather than `step 3 not run`
 - [ ] Re-run it in a repo whose git root is its own folder (`C:\Source\Birko\Consumers\Presenter`). Expected: no ancestor question at all, report otherwise unchanged
 
+## Outcome
+
+**What was fixed.** When the folder being adopted sits inside a bigger git repo, `/adopt-project` could only offer a
+nested repo, deleting the parent's `.git`, or adopting from the parent. None fits a monorepo whose layer lives in a
+subfolder (Birko.Framework). It now offers **(d) the ancestor is the intended root; adopt this folder inside it**:
+- step 3 writes the layer into the folder;
+- every commit is made at the ancestor's toplevel, staging only paths under the folder;
+- the porcelain probe reads those paths there, so `present, uncommitted` works as usual;
+- the answer is written as a `Git root:` line into the folder's `docs/BRIEF.md` § Origin.
+
+A later run reads that line in step 1 and skips the question while `--show-toplevel` still matches it. A changed
+toplevel makes the record stale, and the question returns.
+
+**The false sentence** (*"adoption cannot write into a repo whose root is somewhere else"*) is replaced: (c) and (d) split
+new-project's *leave as-is* in two because adoption must know where its writes go.
+
+**Unchanged:** the answer-less path (`step 3 not run — ancestor repo <ancestor> unconfirmed`).
+
+**Remembered how (criterion 4):** declared, in § Origin, by the user's choice. It is read, never inferred from the
+`.git` layout, which fits an accidental ancestor and a deliberate monorepo equally.
+
+**Sibling (criterion 5):** [[new-project]] step 6 case 3 already has this answer as *(c) leave as-is*, and a scaffold has no
+later run to remember it for, so it is named as different and unchanged. [LAYER.md](../../../../skills/new-project/LAYER.md)'s
+porcelain carve-out and its brief section are updated to match.
+
+**Step-6 split: 0/0.** Prose only. `skills-lint.sh` is a contract pin, not evidence. The proof is the `## Human test
+plan` (a survey-only run in Birko.Framework that offers (d)), not run yet, so this parks at `verify`.
+
+**Judgement calls.**
+- *Stage by path, not everything.* An ancestor repo is shared with other folders, so `git add -A` there would commit
+  other people's work. `--only -- <paths>` is the existing convention (`fix-next`'s no-fix commit).
+- *A stale record re-asks rather than following the new toplevel.* A moved `.git` is exactly the case where the old
+  answer may no longer hold.
+
+**Spec.** `project-baseline`: the porcelain requirement now covers the intended-monorepo carve-out and the (d) writes,
+commits and record, with a scenario *Monorepo root already recorded*.
+
+**Flagged, not fixed.** None.
+
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-420` — leave empty until then._
+Drafted 2026-11-19 by `/fix-next` after the user's decision; the design is the decision's, recorded above.
+1. `skills/adopt-project/SKILL.md` step 2 *Git root*: option (d), its writes, commits and record; replace the false sentence.
+2. Step 1: read the `Git root:` line; the *Git root* item fires only without a current record.
+3. `skills/new-project/LAYER.md`: the porcelain carve-out and the brief's `## Origin` bullet.
+4. Sibling: `new-project` step 6 case 3 (already has *leave as-is*).
+5. Respec `project-baseline`; lint.
+
+## Progress log
+
+- step 2 — picked after TASK-424 because it carried an open design question; the user answered it on 2026-11-19 (option (d), recorded in § Origin)
+- step 3 — verified: held. `skills/adopt-project/SKILL.md`'s git-root question offered (a), (b), (c) only, with the sentence *"adoption cannot write into a repo whose root is somewhere else"*; Birko.Framework's ancestor is one deliberate monorepo (TASK-419's table)
+- step 3b — planned: drafted in place after the decision (triggers: 6 criteria, more than one file)
+- step 4 — layer: local (the defect is this repo's skill prose)
+- step 5 — fix in skills/adopt-project/SKILL.md (step 1, step 2 Git root) and skills/new-project/LAYER.md (porcelain carve-out, brief Origin); no test file: prose; lint green
+- step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh; proof is the Human test plan run, not run
+- step 7 — respecced project-baseline; requirements changed: the porcelain requirement (monorepo carve-out, (d) writes, commits, record); scenario added: Monorepo root already recorded
+- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log

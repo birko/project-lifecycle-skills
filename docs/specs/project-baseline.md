@@ -1,6 +1,6 @@
 ---
 area: project-baseline
-generated-at: 7f875d0b059c0270c51078fa9d8b3a601c0aa732
+generated-at: 01ceb8b2668435fae216b289a2e7d5dd15e6a593
 generated-on: 2026-11-19
 sources:
   - skills/adopt-project/INFER.md
@@ -353,7 +353,7 @@ The system SHALL survey every inventory row before writing anything, classify ea
 
 ### Requirement: Uncommitted layer artifacts are detected by the porcelain rule
 
-The system SHALL report `present, uncommitted` when the artifact is on disk and `git status --porcelain --untracked-files=all -- <path>` prints anything, staged or unstaged, except deletions (`D ` / ` D`) and unmerged paths (any `U`, or `AA`); SHALL treat git-ignored paths as plain `present`; and SHALL not claim the state when `git rev-parse --show-toplevel` resolves to an ancestor rather than the adopted directory.
+The system SHALL report `present, uncommitted` when the artifact is on disk and `git status --porcelain --untracked-files=all -- <path>` prints anything, staged or unstaged, except deletions (`D ` / ` D`) and unmerged paths (any `U`, or `AA`); SHALL treat git-ignored paths as plain `present`; and SHALL not claim the state when `git rev-parse --show-toplevel` resolves to an ancestor rather than the adopted directory, unless that ancestor is the intended monorepo root, answered so this run or recorded by a current `Git root:` line in the folder's `docs/BRIEF.md` § Origin, when it reads only paths under the adopted directory. On that answer the adopter SHALL write the layer into the folder, commit at the ancestor's toplevel staging only paths under the folder, record the answer in § Origin, and on a later run skip the git-root question while the toplevel still matches the record.
 
 #### Scenario: Staged but never committed
 
@@ -372,6 +372,12 @@ The system SHALL report `present, uncommitted` when the artifact is on disk and 
 - **Given** the adopted directory is untracked inside an ancestor repo, so the probe prints `?? subproject/CLAUDE.md`
 - **When** the survey compares the toplevel with the adopted directory
 - **Then** the state is not claimed and the resolved ancestor is surfaced to the user instead
+
+#### Scenario: Monorepo root already recorded
+
+- **Given** a folder inside a monorepo whose `docs/BRIEF.md` § Origin reads `Git root: C:\Source\Mono — the intended monorepo root; this folder is adopted inside it`, and `--show-toplevel` still returns `C:\Source\Mono`
+- **When** the folder is surveyed again
+- **Then** the git-root question is not put, the `Detected:` block names the recorded root, and an untracked layer file under the folder is reported `present, uncommitted`
 
 ### Requirement: Location deviations compose with every row
 
