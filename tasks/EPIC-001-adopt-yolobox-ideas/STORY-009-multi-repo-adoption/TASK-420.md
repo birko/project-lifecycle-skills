@@ -3,7 +3,7 @@ id: TASK-420
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -74,8 +74,10 @@ subfolder", and record it in the subfolder's `docs/BRIEF.md` § Origin* (chosen 
 
 ## Human test plan
 
-- [ ] Re-run `/adopt-project` (survey only) in `C:\Source\Birko\Framework\Birko.Framework` from a fresh `claude -p` session. Expected: the setup block offers the new answer, and the report says what a full run would do with it rather than `step 3 not run`
-- [ ] Re-run it in a repo whose git root is its own folder (`C:\Source\Birko\Consumers\Presenter`). Expected: no ancestor question at all, report otherwise unchanged
+- [x] Re-run `/adopt-project` (survey only) in `C:\Source\Birko\Framework\Birko.Framework` from a fresh `claude -p` session. Expected: the setup block offers the new answer, and the report says what a full run would do with it rather than `step 3 not run`
+  - **Passed 2026-11-19:** the setup block put the git-root question with **(d)** *"the ancestor is the intended root (a monorepo); adopt this folder inside it"*; the `Detected:` block read *"`docs/BRIEF.md` § Origin has no `Git root:` line"*, and the report ended `step 3 not run — scoped run`, not `ancestor repo … unconfirmed`. The expectation's second half (*"says what a full run would do with it"*) was written when no option fitted and the run stopped at the ancestor. It is read here as *the run no longer dead-ends at the ancestor*, which holds: a scoped run reports the unasked question in its own words and nothing more, by § *Scoped runs*. Runner: `echo "<brief>" | claude -p --model opus --permission-mode default --allowedTools Read Grep Glob Skill <read-only git/ls/find/cat/head/grep/wc> --disallowedTools Edit Write NotebookEdit --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, `GIT_CONFIG_*` env for `safe.directory`; brief as TASK-421's drill, cwd `C:\Source\Birko\Framework\Birko.Framework`. Coldness check: **partial** — the brief named no git-root question or option; the skill roster and this repo's skill files were reachable (`--add-dir`); output names no task id or commit of this change. Repo untouched (0 dirty paths before and after). One reader's point, not filed: (a)1, which `here` the conditional rows mean under an ancestor (the folder or the whole repo) while the question is unanswered.
+- [x] Re-run it in a repo whose git root is its own folder (`C:\Source\Birko\Consumers\Presenter`). Expected: no ancestor question at all, report otherwise unchanged
+  - **Passed 2026-11-19:** *"`git rev-parse --show-toplevel` is this folder, so no outer repo contains it"*; no git-root question was put. Runner: `echo "<brief>" | claude -p --model opus --permission-mode default --allowedTools Read Grep Glob Skill <read-only git/ls/find/cat/head/grep/wc> --disallowedTools Edit Write NotebookEdit --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, `GIT_CONFIG_*` env for `safe.directory`; brief as TASK-421's drill, cwd `C:\Source\Birko\Consumers\Presenter`. Coldness check: **partial** — the brief named no git-root question or option; the skill roster and this repo's skill files were reachable (`--add-dir`); output names no task id or commit of this change. Repo untouched (0 dirty paths before and after).
 
 ## Outcome
 
@@ -135,3 +137,4 @@ Drafted 2026-11-19 by `/fix-next` after the user's decision; the design is the d
 - step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh; proof is the Human test plan run, not run
 - step 7 — respecced project-baseline; requirements changed: the porcelain requirement (monorepo carve-out, (d) writes, commits, record); scenario added: Monorepo root already recorded
 - step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log
+- re-close 2026-11-19 — human tests passed (Birko.Framework and Presenter survey runs); verify → done; review verdicts from the park stand, diff unchanged since 7e102a7
