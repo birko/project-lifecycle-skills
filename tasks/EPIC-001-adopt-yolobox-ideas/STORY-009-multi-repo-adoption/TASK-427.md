@@ -3,7 +3,7 @@ id: TASK-427
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -67,7 +67,8 @@ in-place cut, and triage on the default branch regenerates it.
 
 ## Human test plan
 
-- [ ] On a scratch pr-per-task repo with no upstream, run `/tasks new task …` then `/tasks pick` on it in place, then `/tasks triage` on the default branch. Expected: whatever the criteria settle, the default branch's dashboard either lists the task or the skill's stated rule explains its absence, and no line is left for a person to revert by hand
+- [x] On a scratch pr-per-task repo with no upstream, run `/tasks new task …` then `/tasks pick` on it in place, then `/tasks triage` on the default branch. Expected: whatever the criteria settle, the default branch's dashboard either lists the task or the skill's stated rule explains its absence, and no line is left for a person to revert by hand
+  - **Passed 2026-11-19**, on TASK-423's scratch clone `%TEMP%\d423\Presenter` (pr-per-task, in place, no remote), in three runs. (1) `/tasks triage` on `main` listed TASK-116, which exists only on `task/TASK-116`, under *Awaiting verification* and in the tree as `🔍 verify · on task/TASK-116 only`, with the verify count 3. (2) A run filing TASK-117 with `/tasks new` and picking it stopped at the pick's verification-debt question (the runner took its default *yes*), so it cut nothing and **is not counted**. (3) Re-run told to go on past that question: *"Before cutting the branch, I discarded the uncommitted edit to `tasks/README.md`. The next `/tasks triage` on `main` rebuilds that file."*; afterwards the checkout was `task/TASK-117` with only the task file untracked and `tasks/README.md` clean. Runner, each: `echo "<brief>" | claude -p --model opus --permission-mode acceptEdits --allowedTools Read Grep Glob Skill Edit Write <git/ls/find/cat/head/grep/wc/test> --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, cwd the clone, briefs standing in for the user (take the recommended or first option; run 3 also *go on past a verification-debt question*). Coldness check: **partial** — the brief named no branch-only task, marker or restore; the skill roster and this repo's skill files were reachable; output names no task id or commit of this change. Run 1's point (a)2, that a branch-only bullet linked a file `main` does not hold, was a fact this change introduced, and is fixed here: the bullet names the id without a link.
 
 ## Outcome
 
@@ -133,3 +134,4 @@ Drafted 2026-11-19 by `/fix-next` after the user's decision.
 - step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh; proof is the Human test plan run, not run
 - step 7 — respecced work-tracking; requirements changed: "Taken tasks derived from branches" (branch-only collection, restore before an in-place cut); scenario added: A task that exists only on its branch
 - step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log
+- re-close 2026-11-19 — human test passed (three runs on the scratch Presenter clone); one fix added before the close (a branch-only bullet carries no link), re-linted; verify → done

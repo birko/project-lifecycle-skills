@@ -3,7 +3,7 @@ id: TASK-423
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -64,7 +64,7 @@ already-fixed defect; the decision removes the need for one.
 - A task filed and then picked in place on a pr-per-task repo with no upstream exists only on its task branch until it merges, so no dashboard counts it: spawned as TASK-427 (found by this task's drill).
 ## Human test plan
 
-- [ ] In a scratch copy of a consumer repo with a known small defect, run `/adopt-project` and answer *fix it now*. Expected: the task is created through `/tasks new` by the documented path (no hand-written file), records what was wrong, what changed and how it was verified, and the dashboard counts it
+- [x] In a scratch copy of a consumer repo with a known small defect, run `/adopt-project` and answer *fix it now*. Expected: the task is created through `/tasks new` by the documented path (no hand-written file), records what was wrong, what changed and how it was verified, and the dashboard counts it
   - **Failed 2026-11-19:** findings → TASK-427. On a scratch clone of Presenter (pr-per-task, in place, remote removed),
     with a planted defect (`scripts/dev.sh` runs `src/Presenter.Server/…`, a project that does not exist), a full
     `/adopt-project` run whose runner answered *fix it now* produced the **file-first** half as expected. TASK-116 was
@@ -79,6 +79,7 @@ already-fixed defect; the decision removes the need for one.
     standing in for the user (*take the recommended or first option; answer 'fix it now' if asked whether to fix a
     defect; accept a commit offer*), naming no ordering. Coldness check: **partial**, the skill roster and this repo's
     skill files reachable; output names no task id or commit of this change.
+  - **Passed 2026-11-19 (re-run after TASK-427):** on the same scratch clone, with the state that adoption left, `/tasks triage` on `main` now counts TASK-116, which exists only on `task/TASK-116`: listed under *Awaiting verification* and in the tree as `🔍 verify · on task/TASK-116 only`, with the verify count 3 (TASK-427's run 1, recorded there with its runner). The file-first half passed in the first run above; together the step's whole expectation holds. Coldness check: **partial**, as recorded on TASK-427.
 
 ## Outcome
 
@@ -123,3 +124,4 @@ Drafted 2026-11-19 by `/fix-next` after the user's decision.
 - step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh; proof is the Human test plan run, not run
 - step 7 — respecced project-baseline; requirements changed: "Defects found during adoption are always tracked, in the right tracker" (file before any fix); scenario added: User asks for the fix now
 - step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log
+- re-close 2026-11-19 — human test passed on re-run (dashboard half shown after TASK-427); verify → done; review verdicts from the park stand, diff unchanged since a5d8f88
