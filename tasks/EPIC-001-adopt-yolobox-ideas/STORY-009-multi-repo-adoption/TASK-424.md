@@ -3,7 +3,7 @@ id: TASK-424
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: verify
+status: done
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P3
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
@@ -50,7 +50,8 @@ prose. So the first job is to reproduce it.
 
 ## Human test plan
 
-- [ ] Run the identified check in `C:\Source\Birko\Consumers\WorkoutTracker` from a fresh session. Expected: no `missing` line for STORY-037/038, and a deliberately broken local `parent:` in a scratch copy is still reported
+- [x] Run the identified check in `C:\Source\Birko\Consumers\WorkoutTracker` from a fresh session. Expected: no `missing` line for STORY-037/038, and a deliberately broken local `parent:` in a scratch copy is still reported
+  - **Passed 2026-11-19:** in a scratch copy of WorkoutTracker (`docs/`, `tasks/`, `CLAUDE.md` copied to `%TEMP%\wt424\WorkoutTracker`, with one line added to EPIC-001's body: *"The offline sync follow-up is tracked as STORY-099."*, a story with no file), `/tasks triage` wrote `> Parents out of step (1): EPIC-001 names STORY-099, which does not exist → edit the epic body.` and nothing for EPIC-002's STORY-037/038. Runner: `echo "<brief>" | claude -p --model opus --permission-mode acceptEdits --allowedTools Read Grep Glob Skill Edit Write <ls/find/cat/head/grep/wc/test/git> --add-dir C:/Users/FinStat/.claude/skills C:/Source/project-lifecycle-skills`, cwd the scratch copy; brief asked to run `/tasks triage` and print the dashboard, naming no story or check. Coldness check: **partial** — the brief withheld the expected lines; the skill roster and this repo's skill files were reachable; output names no task id or commit of this change. The runner's point (a)5 (it took `Framework/Birko.Framework/tasks/…` as not resolving without testing for the path) is one reader's, so it is not filed.
 
 ## Outcome
 
@@ -109,3 +110,4 @@ Drafted 2026-11-19 by `/fix-next` (step 3b, no grill: nobody present), after ste
 - step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh; proof is the Human test plan run, not run
 - step 7 — respecced work-tracking; requirements changed: the dashboard requirement's parent-check clause; scenario added: Epic body notes stories that live in another repo
 - step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log
+- re-close 2026-11-19 — human test passed (scratch WorkoutTracker triage run); verify → done; review verdicts from the park stand, diff unchanged since f25beea
