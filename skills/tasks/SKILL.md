@@ -127,16 +127,28 @@ from every project at once to answer a question only occasionally asked.
      never infer it* in a seeded project's guide). Sibling folders visibly sitting next to this one are
      **not** evidence of the root — that is the inference this rule exists to forbid.
    - **The invoking repo always participates, and is added explicitly rather than assumed to fall out of
-     the probe.** It is an immediate child of the root only when the root is *above* it (`root: ..`); an
+     the probe.** The walk finds it only when the root is *above* it (`root: ..`, `../..`); an
      **aggregator** declaring `root: .` is the *parent* of the probed children and is never returned by
      the probe at all — which would silently drop exactly the cross-cutting epics § *Shape detection*
      sends `--across` here to surface. So: probe the children, then **union the invoking repo in**, and
      de-duplicate. The header counts **projects, not "siblings"** — a repo is not its own sibling, and
      counting it as one made the number read as a contradiction.
-   - **Probe each *immediate* child of that root for a `tasks/` directory** — and **recompute this every
-     run**. Do not cache which projects participate, and do not let `.config.yml` list them: a project
-     that starts tracking tasks tomorrow has to appear without anyone editing a file, and a remembered
-     list goes wrong precisely when it changes.
+   - **Walk down from the root to find the members, and recompute this every run.** A **member** is a folder below
+     the root that is a git repository (it holds `.git`) or, short of that, holds a `tasks/` directory (a subproject
+     inside a repo, which the earlier one-level probe always counted). The walk **stops at each member and never enters
+     it**, so a repo's own subfolders are never members, however deep it sits. A folder that is neither is walked into.
+     The root itself is where the walk starts, never a member, even when it is a repo (an aggregator declaring
+     `root: .`). Do not enter folders whose name starts with `.`, or `node_modules`. Do not cache which projects
+     participate, and do not let `.config.yml` list them: a project that starts tracking tasks tomorrow has to appear
+     without anyone editing a file, and a remembered list goes wrong precisely when it changes.
+     **Why it walks down rather than reading one level** (decided by the user 2026-11-19, STORY-009): a real family
+     puts its repos at different depths, one level down for some (`Framework/`) and two for others
+     (`Consumers/Symbio/`), so no single folder's immediate children are the whole family. A one-level family reads
+     exactly as before, because each child is a member and stops the walk at once.
+   - **A member's task tree** is the `tasks/` directory at the member's top. A repo whose top holds none may keep its
+     layer in a subfolder (a monorepo adopted that way, [[adopt-project]]'s git-root option (d)): then its task tree
+     is the `tasks/` of an **immediate** subfolder that holds `tasks/.config.yml`, the marker § *Shape detection*
+     reads first. Look one level into the repo and no further; a repo with neither participates with no task tree.
    - **Probe for `tasks/`, never for `tasks/.config.yml`.** § *Shape detection* steps 2-3 resolve a task
      root from `*.sln`/`.git` for a tree that has **no** config — a pre-skill or older-version tree, which
      `init`'s own edge cases call out as common. Gating on the config file would exclude a real, populated
@@ -144,9 +156,11 @@ from every project at once to answer a question only occasionally asked.
      it loudly. It would also contradict the next bullet, which states the rule in terms of `tasks/`.
      A participating project with no `.config.yml` simply has no declared `mode`; say so rather than
      assuming one.
-   - **One level, never recursive.** The bound is for predictability, not speed: measured over a real
-     365-repo family the probe is ~200 ms, while an unbounded walk from a mistyped root is a disk crawl
-     with no obvious cause.
+   - **The walk is bounded by its members, not by a depth.** It stops at every repo it meets, so a family root costs
+     one pass over its non-repo folders. The hazard the earlier one-level rule was named for, a mistyped root that
+     turns into a disk crawl, is now handled by the next bullet for a root that does not resolve, and by the header,
+     which names the resolved root and the member count, so a root that resolves somewhere unintended is visible on
+     the first run rather than absorbed.
    - **A declared root that does not resolve is reported, never worked around.** Missing, not a directory,
      or resolving outside the filesystem root: print
      `siblings.root '<value>' does not resolve to a directory — continuing single-repo.`
@@ -159,7 +173,8 @@ from every project at once to answer a question only occasionally asked.
      7 do. Treating that as a finding produces a report which is 98% noise; treating it as a crash makes
      the switch unusable.
    - Run steps 2-6 **per participating repo**, then merge, tagging every record with its owning repo.
-   - **Qualify every id on output: `<repo>/TASK-NNN`.** Sibling repos have no shared counter, so bare ids
+   - **Qualify every id on output: `<repo>/TASK-NNN`**, where `<repo>` is the name of the folder that holds that
+     member's `tasks/` (`Birko.Framework/TASK-672` for a monorepo whose layer sits in `Birko.Framework/`). Sibling repos have no shared counter, so bare ids
      genuinely collide — measured on a real family, **343 ids are minted in more than one tree and five
      exist in all seven**. That volume is why the alternative (detect and report collisions) was rejected:
      343 findings a run is a muted check. **Qualification is display-only — never renumber a task in a

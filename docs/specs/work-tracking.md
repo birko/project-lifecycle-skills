@@ -1,6 +1,6 @@
 ---
 area: work-tracking
-generated-at: bddeea03e745a6375595ccf15dca0f408d2b2796
+generated-at: 5ae806fddcf63de4946d1e7677faf2a707551c02
 generated-on: 2026-11-19
 sources:
   - skills/tasks/SKILL.md
@@ -197,7 +197,7 @@ The system SHALL render, for a bare `/tasks`, a stdout-only snapshot with the mo
 
 ### Requirement: Widening reads across sibling projects
 
-The system SHALL accept `--across` only on the bare snapshot, `audit` and the roadmap view, and SHALL then read `siblings.root` from the configuration (relative to the repo root), probe each immediate child of that root for a task folder on every run, always include the invoking repo, run the collection per project, and print every id as `<repo>/TASK-NNN` without renumbering any file. An undeclared root or one that does not resolve SHALL be reported in a fixed line and the run continues single-repo; the root is never inferred from the directory layout. Without the switch the output SHALL be unchanged, with no hint about siblings. `pick` and `triage` SHALL refuse the switch with their own reason, and every other verb SHALL refuse it with a fixed line and do nothing.
+The system SHALL accept `--across` only on the bare snapshot, `audit` and the roadmap view, and SHALL then read `siblings.root` from the configuration (relative to the repo root), walk down from that root on every run to find its members (every git repository below it, and every plain folder holding its own task folder, the walk stopping at each member and never entering it, nor folders starting with `.` or `node_modules`), take each member's task folder from its top or, for a repo keeping its layer in a subfolder, from an immediate subfolder holding the task configuration, always include the invoking repo, run the collection per project, and print every id as `<repo>/TASK-NNN`, `<repo>` being the name of the folder holding that member's task folder, without renumbering any file. An undeclared root or one that does not resolve SHALL be reported in a fixed line and the run continues single-repo; the root is never inferred from the directory layout. Without the switch the output SHALL be unchanged, with no hint about siblings. `pick` and `triage` SHALL refuse the switch with their own reason, and every other verb SHALL refuse it with a fixed line and do nothing.
 
 #### Scenario: Root undeclared
 
@@ -210,6 +210,12 @@ The system SHALL accept `--across` only on the bare snapshot, `audit` and the ro
 - **Given** two sibling projects that both contain `TASK-012`
 - **When** the across snapshot renders
 - **Then** they appear as `alpha/TASK-012` and `beta/TASK-012`, and neither file is changed
+
+#### Scenario: Family at two depths
+
+- **Given** a family root holding `Core/` (a repo whose task tree is in `Core/Core.Main/tasks/`) and `Apps/Shop/` and `Apps/Blog/` (two repos with their own `tasks/`), with `Apps/` not a repo
+- **When** `/tasks --across` runs from `Apps/Shop` with `siblings.root: ../..`
+- **Then** all three are members, their ids print as `Core.Main/TASK-NNN`, `Shop/TASK-NNN` and `Blog/TASK-NNN`, and no folder inside `Core/` other than its task tree's holder is treated as a member
 
 #### Scenario: Write verb refuses
 
