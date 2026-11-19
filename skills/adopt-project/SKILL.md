@@ -502,9 +502,16 @@ theirs to decline. Put this question:
 
 | The user says | What the run produces |
 |---|---|
-| *fix it now* | the fix **and** the task — the task recording what was wrong, what changed, and how the fix was verified |
+| *fix it now* | the task **first**, then the fix as that task's work: file it through `/tasks new` at `todo`, `/tasks pick` it, make the fix, and `/tasks close` it, so its Outcome records what changed and how the fix was verified |
 | *not now* / *never* | the task, and that is the whole outcome; a defect nobody plans to fix still costs the next reader a rediscovery |
 | *no answer* / *nobody to ask* | the task only, reported `fix offered, unanswered` |
+
+**File before fixing, always.** The task-first rule ([[tasks]] § *Lifecycle*: never author a task after the code is done
+and drop it into `verify` with its boxes pre-ticked) binds adoption too. Fixing first left a fixed defect with no verb
+that could file it, since `/tasks new` writes only `todo`, so runs hand-wrote task files that skipped the id scan, the
+parent rollup and the dashboard (TASK-423). Filing first needs no new path: the fix runs through `pick` and `close` like
+any other task, under the integration model the round just settled. Its staging names the fix's own files, so the
+adoption's uncommitted fills stay out of it and land in the adoption commit.
 
 There is no third outcome. **"Fixed, mentioned in the report, untracked" is the failure this section
 exists to stop** — measured: an adoption run found two real defects in a consumer repo, fixed both,
@@ -517,10 +524,11 @@ so the next agent to read it will take anything untracked as something that was 
 1. **Fixing** — the layer fill is what adoption is *for*, so a found defect never displaces it:
    finish step 3, then deal with defects. **Unless the defect blocks the fill** — a repo whose build
    is broken cannot have [[populate-tests]] `adopt` wire a runner — in which case handle it at the
-   delegation it blocks, and say in the report why it jumped the queue.
+   delegation it blocks, and say in the report why it jumped the queue. It is still filed first: `/tasks init` runs
+   before every fill a defect can block ([LAYER.md](../new-project/LAYER.md) § *Ordering*), so the tree is there.
 2. **Filing** — a task needs a `tasks/` tree to land in, and `/tasks init` runs *inside* step 3 (see
-   [LAYER.md](../new-project/LAYER.md) § *Ordering*). So filing always follows that delegation,
-   whatever the fixing order did. A defect found while surveying a repo with no `tasks/` yet is
+   [LAYER.md](../new-project/LAYER.md) § *Ordering*). So filing always follows that delegation, and fixing
+   always follows filing. A defect found while surveying a repo with no `tasks/` yet is
    **reported at step 1 and filed later in the same run** — never dropped for want of somewhere to
    put it.
    - **A found defect suspends step 1's complete-table exit.** That exit assumes the only thing left

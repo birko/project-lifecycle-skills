@@ -3,11 +3,12 @@ id: TASK-423
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: verify
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
 assignee: agent
+picked-by: fix-next
 created: 2026-11-17
 # depends-on: task or story ids this task waits for — see the tasks skill's slicing.md § Where the edges live
 depends-on: []
@@ -42,12 +43,18 @@ used), or leave the defect untracked, which is the failure step 3b exists to sto
 boxes") is the tension any fix has to answer: step 3b's fix-then-file order is deliberate for adoption, so the
 answer is a recorded path for that one caller, not a general backfill licence.
 
+**Decided 2026-11-19 by the user**, asked in plain terms: *file first, then fix*. Step 3b files the task before any fix,
+and the fix runs as that task's work. This was chosen over a new `/tasks new --already-fixed` flag and over filing and
+closing at once. With it, the case this task was filed for (a defect whose fix already exists) no longer arises, so the
+criteria below are rewritten before the work, as `/fix-next` step 3 allows. The originals asked for a filing path for an
+already-fixed defect; the decision removes the need for one.
+
 ## Acceptance criteria
 
-- [ ] `skills/tasks/verbs/new.md` (or a verb it names) states how a caller files a defect whose fix already exists: the status it is written at, how its criteria and `## Human test plan` read, and where *what changed* and *how it was verified* go
-- [ ] The path names who may use it (`adopt-project` step 3b's *fix it now*) and why that is not the after-the-fact authoring `skills/tasks/SKILL.md` § *Lifecycle* forbids
-- [ ] `skills/adopt-project/SKILL.md` step 3b points at that path by name, and any flag it passes is one the receiving verb declares (lint check 4)
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] `skills/adopt-project/SKILL.md` step 3b files the task through `/tasks new` before any fix, and its *fix it now* row says the fix runs as that task (`pick`, the fix, `close`), with the Outcome recording what changed and how it was verified
+- [x] The rule states why filing first is required (the task-first rule in `skills/tasks/SKILL.md` § *Lifecycle*) and why no already-fixed filing path is added to `/tasks new`
+- [x] Both orderings in step 3b agree: a defect that blocks a fill is still filed first, because `/tasks init` runs before every fill it can block; and any flag step 3b passes is one the receiving verb declares (lint check 4)
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
@@ -58,6 +65,46 @@ answer is a recorded path for that one caller, not a general backfill licence.
 
 - [ ] In a scratch copy of a consumer repo with a known small defect, run `/adopt-project` and answer *fix it now*. Expected: the task is created through `/tasks new` by the documented path (no hand-written file), records what was wrong, what changed and how it was verified, and the dashboard counts it
 
+## Outcome
+
+**What was fixed.** When the user answered *fix it now*, `/adopt-project` step 3b fixed the defect first and filed the
+task afterwards. `/tasks new` writes only `todo` tasks, so there was no verb to file a defect whose fix already existed, and
+runs hand-wrote task files that skipped the id scan, the parent rollup and the dashboard (Presenter, WorkoutTracker).
+By the user's decision, step 3b now **files before fixing, always**. On *fix it now* the task is filed at `todo` through
+`/tasks new`, picked, fixed and closed, so its Outcome records what changed and how the fix was verified. A defect that
+blocks a fill is filed first too, because `/tasks init` runs before every fill a defect can block. No flag was added, so
+lint check 4 has nothing new to check.
+
+**Step-6 split: 0/0.** Prose only. `skills-lint.sh` is a contract pin, not evidence. The proof is the `## Human test
+plan` (a scratch adoption where the user answers *fix it now*), not run, so this parks at `verify`.
+
+**Judgement calls.**
+- *Pick and close run under the project's own integration model*, which step 2's round has just settled. Under
+  `pr-per-task` the fix gets its own branch and gate, like any task. The fix's staging names its own files, so the
+  adoption's uncommitted fills stay out of it and go into the adoption commit.
+- *Rejected: a flag that files a task already at `verify` or `done`.* It would be the one licensed exception to the
+  task-first rule. The rule's own text names exactly that move (*author a task after the code is done and drop it
+  into `verify`*) as the thing it forbids.
+
+**Spec.** `project-baseline`: the defect requirement states filing before any fix, with a scenario *User asks for the
+fix now*.
+
+**Flagged, not fixed.** None. The hand-written tasks in Presenter and WorkoutTracker are those repos' own (out of scope).
+
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-423` — leave empty until then._
+Drafted 2026-11-19 by `/fix-next` after the user's decision.
+1. `skills/adopt-project/SKILL.md` step 3b: the *fix it now* row files first; a *File before fixing, always* paragraph with the reason.
+2. The two orderings in 3b: fixing follows filing; a blocking defect is filed first too.
+3. Siblings: `/tasks new` and `skills/tasks/SKILL.md` need no change (no new path); respec `project-baseline`; lint.
+
+## Progress log
+
+- step 2 — picked after TASK-420 because it carried an open design question; the user answered it on 2026-11-19 (file first, then fix)
+- step 3 — verified: held, and rescoped by the decision: the criteria asked for a filing path for an already-fixed defect; the decision removes the case, so they were rewritten before the work (recorded above the criteria)
+- step 3b — planned: drafted in place after the decision (triggers: 4 criteria)
+- step 4 — layer: local (the defect is this repo's skill prose)
+- step 5 — fix in skills/adopt-project/SKILL.md (step 3b table, file-first paragraph, both orderings); no test file: prose; lint green
+- step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh; proof is the Human test plan run, not run
+- step 7 — respecced project-baseline; requirements changed: "Defects found during adoption are always tracked, in the right tracker" (file before any fix); scenario added: User asks for the fix now
+- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log

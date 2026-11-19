@@ -2,21 +2,21 @@
 
 > Feature drift: none open · 1 accepted (EPIC-001 DV5) — see `/roadmap --check`.
 
-_Generated 2026-11-19 14:20. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
+_Generated 2026-11-19 14:45. Run `/tasks triage` to refresh. **Do not hand-edit** — changes will be overwritten._
 
 ## Counts
 
 | Status       | Epics              | Stories            | Tasks               |
 |--------------|--------------------|--------------------|---------------------|
 | planned      | 0                  | 0                  | —                   |
-| todo         | —                  | —                  | 3                   |
+| todo         | —                  | —                  | 2                   |
 | in-progress  | 1                  | 2                  | 0                   |
-| verify       | —                  | —                  | 2                   |
+| verify       | —                  | —                  | 3                   |
 | blocked      | —                  | —                  | 1 (1 also counted in its own state) |
 | done         | 10                 | 28                 | 401                 |
 | cancelled    | 0                  | 0                  | 20                  |
 
-`todo` by priority: 2× P2 · 1× P3.
+`todo` by priority: 1× P2 · 1× P3.
 
 ## In progress now
 
@@ -26,6 +26,7 @@ _None_
 
 - [TASK-124](EPIC-001-adopt-yolobox-ideas/STORY-006-slicing-doctrine/TASK-124.md) — `/feature prototype` gains a fourth form — "does this state model feel right?" (P2, agent) ⚠ blocked: deferred by the owner — waiting for a tester who does not know this codebase
 - [TASK-420](EPIC-001-adopt-yolobox-ideas/STORY-009-multi-repo-adoption/TASK-420.md) — adopt-project's ancestor-repo question has no answer for a monorepo whose layer lives in a subfolder (P2, agent)
+- [TASK-423](EPIC-001-adopt-yolobox-ideas/STORY-009-multi-repo-adoption/TASK-423.md) — /tasks new has no way to file a defect that adopt-project's "fix it now" has already fixed (P2, agent)
 
 ## Tree
 
@@ -99,7 +100,7 @@ _None_
     - [ ] TASK-419 Re-check STORY-009's premise — the Framework root is git-tracked now
     - [ ] TASK-420 adopt-project's ancestor-repo question has no answer for a monorepo whose layer lives in a subfolder 🔍 verify
     - [x] TASK-422 The glossary row does not settle whether a vocabulary section in the agent guide is the glossary "present, elsewhere"
-    - [ ] TASK-423 /tasks new has no way to file a defect that adopt-project's "fix it now" has already fixed
+    - [ ] TASK-423 /tasks new has no way to file a defect that adopt-project's "fix it now" has already fixed 🔍 verify
     - [x] TASK-421 adopt-project's step 1 says "file them per step 3b" with no carve-out for a scoped run
     - [x] TASK-424 A tasks-skill parent check reports a polyrepo's cross-repo story references as missing
     - [x] TASK-425 /feature status reads an older idea.md whose prototype line is a list item as having no prototype

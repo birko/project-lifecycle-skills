@@ -1,6 +1,6 @@
 ---
 area: project-baseline
-generated-at: 01ceb8b2668435fae216b289a2e7d5dd15e6a593
+generated-at: 7e102a7781d461d0b3febb957fc6830f74a252ba
 generated-on: 2026-11-19
 sources:
   - skills/adopt-project/INFER.md
@@ -687,7 +687,13 @@ The system SHALL offer a minimal install → build → test workflow to a repo w
 
 ### Requirement: Defects found during adoption are always tracked, in the right tracker
 
-The system SHALL first search the adopted repo's `tasks/` for a task covering each defect it finds, judged by meaning (the path or mechanism the task names) and never by title alone, reporting an open match as `already tracked: TASK-NNN` and a cancelled one as `declined: TASK-NNN`, filing neither again and putting no fix question for either, and treating a `done` match as a regression filed fresh and marked `recurs after TASK-NNN`; SHALL file every other defect the adoption turns up as a task through `/tasks new` in the adopted repo's tracker whether or not the user chooses to fix it; SHALL finish the layer fill before fixing unless the defect blocks a delegation, in which case it is handled there with the reason reported; SHALL file only after `/tasks init` has run, reporting at step 1 and filing later when no `tasks/` exists yet; SHALL require a regression check on a fix or a recorded reason none is possible; SHALL need the user's go-ahead to repair a repo file; and SHALL NOT file into the adopted repo a `unknown` caused by the rule running out, reporting it instead as a finding against these instructions.
+The system SHALL first search the adopted repo's `tasks/` for a task covering each defect it finds, judged by meaning (the path or mechanism the task names) and never by title alone, reporting an open match as `already tracked: TASK-NNN` and a cancelled one as `declined: TASK-NNN`, filing neither again and putting no fix question for either, and treating a `done` match as a regression filed fresh and marked `recurs after TASK-NNN`; SHALL file every other defect the adoption turns up as a task through `/tasks new` in the adopted repo's tracker whether or not the user chooses to fix it, always before any fix, so a fix the user asks for runs as that task's work through `/tasks pick` and `/tasks close`; SHALL finish the layer fill before fixing unless the defect blocks a delegation, in which case it is handled there with the reason reported; SHALL file only after `/tasks init` has run, reporting at step 1 and filing later when no `tasks/` exists yet; SHALL require a regression check on a fix or a recorded reason none is possible; SHALL need the user's go-ahead to repair a repo file; and SHALL NOT file into the adopted repo a `unknown` caused by the rule running out, reporting it instead as a finding against these instructions.
+
+#### Scenario: User asks for the fix now
+
+- **Given** adoption finds a build script that references a deleted path
+- **When** the user answers "fix it now"
+- **Then** a `todo` task is filed through `/tasks new` before any file is changed, the fix is made after `/tasks pick` on it, and `/tasks close` records what changed and how it was verified
 
 #### Scenario: User declines the fix
 
