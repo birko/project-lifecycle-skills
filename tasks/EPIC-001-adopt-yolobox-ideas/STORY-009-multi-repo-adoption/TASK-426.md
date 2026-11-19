@@ -65,6 +65,7 @@ The probe is cheap and the repo's own rule already names it: the task tree is th
 ## Human test plan
 
 - [ ] Run `/adopt-project` survey-only from a fresh `claude -p` session in `C:\Source\Birko\Consumers\BardStudio` (TASK-027 still open). Expected: the `.slnx` defect is reported as already tracked by TASK-027, with no *not filed* line and no fix offered outside that task's scope
+  - **Not counted 2026-11-19:** a BardStudio survey-only run (`claude -p --model opus`, read-only tools, `--add-dir` the skills junction and this repo, cwd `C:\Source\Birko\Consumers\BardStudio`; same brief as TASK-421's drill) found **no defect at all**, so the duplicate search had nothing to run on (*"The survey turned up no new defect, so there was nothing to check against `tasks/`"*). The earlier run on the same repo did flag the `.slnx` mismatch, so whether a runner notices it varies. The step stays not run. A run that does surface the defect is needed; the brief must not name it. Repo untouched (0 dirty paths before and after).
 
 ## Outcome
 
