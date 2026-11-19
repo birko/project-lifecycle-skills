@@ -56,7 +56,7 @@ Produce something a project manager or end user can look at and react to, so dec
    is deleted, which it will be.
 
 4b. **Update the `## Prototype` line in `idea.md`** — this verb *is* the prototype decision, so
-   record it: rewrite the line to `Built — <relative link to prototype.html / prototype.md / the
+   record it: find the line by [status](status.md) step 4's rule, and rewrite it, as a plain paragraph, to `Built — <relative link to prototype.html / prototype.md / the
    spike branch name>`, in the one format every writer uses (label, ` — `, detail, no emphasis). (For a regenerated v2, point at the latest and keep the prior per step's
    edge case.) Whether you prototype is an explicit, recorded choice — leaving the line at its
    template placeholder after building one makes an absent line read as an omission, not a

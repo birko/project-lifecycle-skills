@@ -33,7 +33,7 @@ Walk the `proposed` decisions (and revisit older ones) and record the stakeholde
    - **Append a History log line** per change: `{{DATE}} — D3 proposed → removed (out of budget, per PM)`. Never overwrite history; append.
    - **A verdict that moves this feature's entire scope into another feature supersedes it**, at any phase, and this
      verb is the only one that does. Set `idea.md` `status: superseded`, add `superseded-by: FEATURE-NNN` below it,
-     rewrite the `## Prototype` line to `N/A — superseded by FEATURE-NNN`, and append a History line naming the
+     rewrite the `## Prototype` line (found by [status](status.md) step 4's rule) to `N/A — superseded by FEATURE-NNN`, and append a History line naming the
      target. Step 5's chain then writes the index row. The scope is re-homed, not dropped (SKILL.md § *Never silently
      displace planned scope*).
 

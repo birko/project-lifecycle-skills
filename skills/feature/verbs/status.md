@@ -64,10 +64,17 @@ Rebuild `status.md` for a feature (or all features) so a PM or other non-technic
    - **Which part of `idea.md`'s `## Prototype` section is "the line".** The section can hold several paragraphs: an
    italic placeholder hint, the state, and later notes. The state is the **first plain paragraph that opens with a
      state word**, bold or plain: `Built`, `Skipped`, `N/A`, `Pending`, or the deleted form (`Built — …` and `**Skipped**
-     (2026-09-24) — …` both open with one). **A list item is never the line, and neither is a paragraph wrapped in
-     `_…_` italics**: the template's hint is exactly those two shapes, an italic sentence and a list whose items open
+     (2026-09-24) — …` both open with one). **A list item is not the line, except in the older form below, and a paragraph wrapped in
+     `_…_` italics never is**: the template's hint is exactly those two shapes, an italic sentence and a list whose items open
      with **Built**, **Skipped** and **Pending/N/A**, and it sits above the real line, so a reader taking the first
      state word would render the hint. Every writer puts the line as a plain paragraph (`prototype` step 4b, `new`).
+     **One older form is read too: when the section holds no such paragraph, the first list item that opens with a state
+     word followed by ` — ` is the line**, written as a list item before writers settled on the paragraph. It is told
+     apart from the hint by that separator, never by judgement: ` — ` is the one every writer puts between label and
+     detail, while the hint's items put ` → ` after the state word or run straight into prose (`**Pending/N/A** for`).
+     Without it an older `idea.md` whose line reads `- **Built** — [prototype.html](…)` renders as *no prototype* for a
+     feature that built one (TASK-425). A writer that rewrites the line (`prototype` step 4b, `decide`'s supersede)
+     finds it by this rule, so it replaces such an item with the plain paragraph rather than adding a second line.
      Render that paragraph
      alone, its lines joined into one, and nothing else from the section: the hint and any later note are for the
      feature's authors, and the rollup is stakeholder-facing. No such paragraph → "none yet", as **Pending**.
