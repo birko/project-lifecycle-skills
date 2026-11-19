@@ -1,7 +1,7 @@
 ---
 area: test-authoring
-generated-at: db4237af8a1d4a6be9e2f55fe3b89cb0f30b8cc4
-generated-on: 2026-11-15
+generated-at: 5abde5668525b5990cd92550ceda1afecfbc1369
+generated-on: 2026-11-19
 sources:
   - skills/populate-tests/REFERENCE.md
   - skills/populate-tests/SKILL.md
@@ -268,7 +268,7 @@ The system SHALL un-skip a spec gated on missing data by seeding the prerequisit
 
 ### Requirement: Verify triages every result without faking green
 
-The system SHALL, in `verify`, run the suite serially or with low parallelism and put each result into one of three buckets. **Pass** is kept. **Skip** is for missing seed data, with an explicit reason, and never hangs or goes red. **Quarantine** is for a real app bug: the test is marked `test.fixme` or excluded with a `// BUG:` note, a task is filed, and the app is fixed if the fix is one line. The system SHALL never loosen or delete an assertion to hide a failure. A generated smoke that finds crashes SHALL quarantine the broken routes through a tracked exclude list, not a blanket disable.
+The system SHALL, in `verify`, run the suite serially or with low parallelism and put each result into one of three buckets. **Pass** is kept. **Skip** is for missing seed data, with an explicit reason, and never hangs or goes red. **Quarantine** is for a real app bug: the test is marked `test.fixme` or excluded with a `// BUG:` note, a task is filed through `/tasks new` (or, when an open task already covers the bug, that task is linked instead of a second being filed), and the app is fixed if the fix is one line. The system SHALL never loosen or delete an assertion to hide a failure. A generated smoke that finds crashes SHALL quarantine the broken routes through a tracked exclude list, not a blanket disable.
 
 #### Scenario: A real app bug
 

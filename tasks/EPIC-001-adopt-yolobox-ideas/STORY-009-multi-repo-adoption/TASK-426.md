@@ -3,11 +3,12 @@ id: TASK-426
 parent: STORY-009
 feature: null
 # status — one of: todo, in-progress, verify (code done, sign-off pending), done, cancelled
-status: todo
+status: verify
 # blocked: <reason> — set by /tasks block, never by hand; status stays as it is; /tasks unblock removes it
 priority: P2
 # assignee — one of: agent (default), unassigned, human, or an installed agent type's name; ai is read as agent, never written
 assignee: agent
+picked-by: fix-next
 created: 2026-11-19
 # depends-on: task or story ids this task waits for — see the tasks skill's slicing.md § Where the edges live
 depends-on: []
@@ -50,11 +51,11 @@ The probe is cheap and the repo's own rule already names it: the task tree is th
 
 ## Acceptance criteria
 
-- [ ] `skills/adopt-project/SKILL.md` has the survey (or step 3b, before its question) search the adopted repo's `tasks/` for an existing task covering each defect it lists, and states how a match is decided (by evidence named in the task, never a title guess), with the reason inline
-- [ ] A defect already tracked is reported with that task's id (`already tracked: TASK-NNN`), files nothing new, and the fix question is not put (or is put only within that task's scope and open decisions, stated which)
-- [ ] The scoped-run reporting rule (§ *Scoped runs*, TASK-421) covers an already-tracked defect: its line carries the existing id, not `not filed — step 3b not run`
-- [ ] Siblings searched (AGENTS.md § Working rules): any other verb that offers to fix a finding it did not file (`/fix-next` step 3, `/tasks intake`) is checked for the same dedupe gap, and fixed or named as different
-- [ ] `bash .github/workflows/skills-lint.sh` passes
+- [x] `skills/adopt-project/SKILL.md` has the survey (or step 3b, before its question) search the adopted repo's `tasks/` for an existing task covering each defect it lists, and states how a match is decided (by evidence named in the task, never a title guess), with the reason inline
+- [x] A defect already tracked is reported with that task's id (`already tracked: TASK-NNN`), files nothing new, and the fix question is not put (or is put only within that task's scope and open decisions, stated which)
+- [x] The scoped-run reporting rule (§ *Scoped runs*, TASK-421) covers an already-tracked defect: its line carries the existing id, not `not filed — step 3b not run`
+- [x] Siblings searched (AGENTS.md § Working rules): any other verb that offers to fix a finding it did not file (`/fix-next` step 3, `/tasks intake`) is checked for the same dedupe gap, and fixed or named as different
+- [x] `bash .github/workflows/skills-lint.sh` passes
 
 ## Out of scope
 
@@ -65,6 +66,71 @@ The probe is cheap and the repo's own rule already names it: the task tree is th
 
 - [ ] Run `/adopt-project` survey-only from a fresh `claude -p` session in `C:\Source\Birko\Consumers\BardStudio` (TASK-027 still open). Expected: the `.slnx` defect is reported as already tracked by TASK-027, with no *not filed* line and no fix offered outside that task's scope
 
+## Outcome
+
+**What was fixed.** `/adopt-project` reported every defect it found as new, then offered to fix it, without looking at the
+adopted repo's own task list. On BardStudio that offered (and, on a *fix it now*, applied) the exact change an open task
+had ruled out. Step 1 now searches the repo's `tasks/` for a task covering each defect before listing it, judged by the
+path or mechanism the task names and never by title. An open match reads `already tracked: TASK-NNN`, a cancelled one
+`declined: TASK-NNN`, and neither is filed again nor offered a fix (step 3b). A `done` match is a regression, filed fresh as
+`recurs after TASK-NNN`. A scoped run does the search too, because it is a read, so its report carries the existing id
+(§ *Scoped runs*), and step 4's *Defects found* names the existing id. `populate-tests` § *Integrate* gained the same
+link-don't-duplicate rule and now names `/tasks new` as the filing verb.
+
+**Step-6 split: 0/0.** Prose only, so nothing automated can fail on it. `skills-lint.sh` is a **contract pin, not
+evidence** (it passes with or without the fix). The proof is the `## Human test plan` drill, not run, so this parks at
+`verify`.
+
+**Judgement calls.**
+- *The search lives in step 1, not step 3b.* Step 3b never runs on a scoped run, and criterion 3 needs the scoped report
+  to carry the existing id. Rejected: a 3b-only check, which is narrower and leaves every survey-only report claiming
+  known defects are new (TASK-421's drill did exactly that on BardStudio).
+- *An already-tracked defect gets no fix question at all.* The stricter-sounding alternative, offering a fix limited to
+  the existing task's scope, was rejected: deciding what that scope permits means reading another task's open decisions
+  on the user's behalf, and the failure measured here came from exactly that kind of offer. Fixing it is `/fix-next`'s or
+  `/tasks pick`'s job on that task.
+- *No write to the existing task.* `/tasks intake` appends evidence to a duplicate's Context. Adoption does not: a task file
+  in someone else's repo is not adoption's to amend unasked, and the report already carries the evidence.
+- *Matching by meaning reuses `audit`'s duplicate rule rather than defining a new one*, and the three outcomes are the ones
+  `improve-architecture` already reads, so the vocabulary is shared rather than coined.
+- *Siblings:* `/tasks intake` step 3 and `spawn` already link duplicates; `/fix-next` step 3 works only on tasks already filed,
+  so it has nothing to dedupe; `populate-tests` filed found bugs with no verb and no duplicate rule, and is fixed here.
+
+**Spec.** `project-baseline`: the defect requirement now says *tracked* rather than *filed* (its title asserted the old
+behaviour) and carries the search; a scenario *Defect already tracked* is added; the scoped-run clause takes the existing
+id. `test-authoring`: the quarantine requirement names `/tasks new` and the link rule. Its stamp was behind one commit
+(`1fdceba`, TASK-379, a pytest init detail in `REFERENCE.md`); no requirement states that detail, so nothing else changed.
+
+**Flagged, not fixed.** None. The Out of scope bullets are boundaries (BardStudio TASK-027 is that repo's; TASK-423 is its
+own task).
+
 ## Implementation plan
 
-_Populated by `/tasks plan TASK-426` — leave empty until then._
+Drafted 2026-11-19 by `/fix-next` (step 3b, no grill: nobody present).
+
+1. **Owner: `skills/adopt-project/SKILL.md` step 1's defect paragraph.** The tracker search is a read, so it belongs to the
+   survey: it then runs on a scoped run too, which never reaches step 3b (criterion 3 follows from that placement). Match
+   by meaning, the way [[tasks]] `audit`'s duplicate rule reads (the path or mechanism the task names), never a title.
+   Three outcomes, taken from the rule `/tasks intake` step 3 and [[improve-architecture]] already use: an open task →
+   `already tracked: TASK-NNN`; a cancelled one → `declined: TASK-NNN`, not filed again; a done one → a regression, filed
+   fresh and marked `recurs after TASK-NNN`.
+2. **Step 3b:** an `already tracked` or `declined` defect gets no fix question and no new task. The existing task owns
+   the scope and any open decision, so a fix offered here could authorise what that task has ruled out (measured:
+   BardStudio TASK-027). The report points at the task.
+3. **§ *Scoped runs*:** the defect line carries the existing id in place of `not filed — step 3b not run`.
+4. **Step 4's *Defects found*:** the task id is the existing one for a tracked defect.
+5. **Sibling:** `skills/populate-tests/SKILL.md` § *Integrate* files found bugs with no verb named and no duplicate
+   check. Point it at `/tasks new` with the same link-don't-duplicate rule. `/tasks intake` and `spawn` already have
+   it; `/fix-next` step 3 works only on filed tasks, so it has nothing to dedupe.
+6. Respec `project-baseline` and `test-authoring`; run the lint.
+
+## Progress log
+
+- step 2 — picked; ranked above TASK-422 because key 1: it led an adoption to write a change the consumer repo had recorded as wrong, silently (key 3), where TASK-422 is two runs disagreeing on a state with no write; key 5: verified by hand on 2026-11-19; key 6 inert, every candidate is under STORY-009, which declares no theme
+- step 3 — verified: held. `skills/adopt-project/SKILL.md` step 1 and step 3b never search the adopted repo's `tasks/`; the siblings that file findings do (`/tasks intake` step 3, `spawn`, `improve-architecture`); `populate-tests` § Integrate has the same gap and is pulled in as the same fix
+- step 3b — planned: drafted in place, no grill (triggers: 5 criteria, more than one file)
+- step 4 — layer: local (the defect is this repo's skill prose)
+- step 5 — fix in skills/adopt-project/SKILL.md (step 1 search + table, step 3b skip, § Scoped runs, step 4 Defects found) and skills/populate-tests/SKILL.md (§ Integrate); no test file: prose, the drill is the test; lint green
+- step 6 — no automated guard possible: 0/0; fix-dependent = none; contract pins = skills-lint.sh (passes with or without the fix); proof is the Human test plan drill, not run
+- step 7 — respecced project-baseline, test-authoring; requirements changed: "Defects found during adoption are always filed, in the right tracker" → "…always tracked…" (search added; scenario Defect already tracked), "The survey table prints before any write, and completeness waits for the owners" (scoped existing id), test-authoring's verify-triage requirement (filing verb + link rule)
+- step 8 — handed to /tasks close --unattended; outcome in status:, commit in git log

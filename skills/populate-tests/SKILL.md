@@ -359,7 +359,9 @@ step that stays manual gets, never a reason to leave a mechanisable check unauto
 ## Integrate
 
 - Update each `docs/features/FEATURE-*/` acceptance section as coverage lands ([[feature]]).
-- File bugs found as `tasks/` items; satisfy the done-gate "tests green AND manual checks run" ([[tasks]]).
+- File bugs found as `tasks/` items through `/tasks new`, and first search `tasks/` for an open task that already
+  covers the bug: link to it rather than filing a second ([[tasks]] `spawn`'s duplicate rule). Satisfy the done-gate
+  "tests green AND manual checks run" ([[tasks]]).
 - **Close the loop on field-found bugs too.** A bug reported from production — not just one this
   suite surfaces — earns a regression spec here before its fix is `done`, so it can't recur. Same
   "quarantine becomes a permanent spec" rule, pointed at the field. This is the backflow that

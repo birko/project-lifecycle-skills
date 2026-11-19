@@ -1,6 +1,6 @@
 ---
 area: project-baseline
-generated-at: 89ac3053095eef7267ba0ca7981266a6cef52b2e
+generated-at: 5abde5668525b5990cd92550ceda1afecfbc1369
 generated-on: 2026-11-19
 sources:
   - skills/adopt-project/INFER.md
@@ -517,7 +517,7 @@ The system SHALL check that a present `.gitignore` covers `.env`, `.env.*` and a
 
 ### Requirement: The survey table prints before any write, and completeness waits for the owners
 
-The system SHALL resolve stack, component behaviour, declared kind, licensing posture, test runner, git remote, ancestor capture, uncommitted layer files and declaration probes before printing, SHALL print the survey as a table before anything is written — a present row whose verb answers its version reading `present — <verb> answers in step 3`, and a missing row whose verb creates it, wholly or in part (a scaffolding delegation included), reading `missing — <verb> creates it in step 3`, naming the part a verb writes when it writes only part — headed by a line saying whether the run is a re-run of a dated adoption (read from the brief's `## Origin` stamp, which also words each `missing` row, `missing, not offered` included with its reason after, as gained or removed since then) or cannot tell, never assuming a first adoption, print the detected facts that are no row (stack, components and run modes, kind, remote, ancestor, uncommitted state) as one `Detected:` block beneath it, list defects beneath that rather than as rows, and treat the table as a barrier on writes rather than the end of the run; a "complete" table SHALL end the run only when no row names a verb to delegate to or every such verb has answered, and no defect is outstanding. A scoped run (survey only, writing nothing) SHALL be supported: it runs the survey and the report, reports `nothing missing` rather than `complete` while any row is `present, owner not asked`, and prints `step <n> not run — scoped run` for each of steps 2, 3, 3b and 3c in place of that step's output, and still reports every question a full run would have put, the fill item included, marked as not asked; it SHALL still report every defect a full run would file, each marked `not filed — step 3b not run (scoped run)` in place of a task id, and SHALL NOT say anywhere that a defect was filed.
+The system SHALL resolve stack, component behaviour, declared kind, licensing posture, test runner, git remote, ancestor capture, uncommitted layer files and declaration probes before printing, SHALL print the survey as a table before anything is written — a present row whose verb answers its version reading `present — <verb> answers in step 3`, and a missing row whose verb creates it, wholly or in part (a scaffolding delegation included), reading `missing — <verb> creates it in step 3`, naming the part a verb writes when it writes only part — headed by a line saying whether the run is a re-run of a dated adoption (read from the brief's `## Origin` stamp, which also words each `missing` row, `missing, not offered` included with its reason after, as gained or removed since then) or cannot tell, never assuming a first adoption, print the detected facts that are no row (stack, components and run modes, kind, remote, ancestor, uncommitted state) as one `Detected:` block beneath it, list defects beneath that rather than as rows, and treat the table as a barrier on writes rather than the end of the run; a "complete" table SHALL end the run only when no row names a verb to delegate to or every such verb has answered, and no defect is outstanding. A scoped run (survey only, writing nothing) SHALL be supported: it runs the survey and the report, reports `nothing missing` rather than `complete` while any row is `present, owner not asked`, and prints `step <n> not run — scoped run` for each of steps 2, 3, 3b and 3c in place of that step's output, and still reports every question a full run would have put, the fill item included, marked as not asked; it SHALL still report every defect a full run would file, each marked `not filed — step 3b not run (scoped run)` in place of a task id (or, for one already tracked or declined, that task's id), and SHALL NOT say anywhere that a defect was filed.
 
 #### Scenario: All rows present on an adopted repo
 
@@ -667,9 +667,9 @@ The system SHALL offer a minimal install → build → test workflow to a repo w
 - **When** adoption is re-run
 - **Then** the paths resolve inside the root and the CI offer returns without anything having been recorded
 
-### Requirement: Defects found during adoption are always filed, in the right tracker
+### Requirement: Defects found during adoption are always tracked, in the right tracker
 
-The system SHALL file every defect the adoption turns up as a task through `/tasks new` in the adopted repo's tracker whether or not the user chooses to fix it; SHALL finish the layer fill before fixing unless the defect blocks a delegation, in which case it is handled there with the reason reported; SHALL file only after `/tasks init` has run, reporting at step 1 and filing later when no `tasks/` exists yet; SHALL require a regression check on a fix or a recorded reason none is possible; SHALL need the user's go-ahead to repair a repo file; and SHALL NOT file into the adopted repo a `unknown` caused by the rule running out, reporting it instead as a finding against these instructions.
+The system SHALL first search the adopted repo's `tasks/` for a task covering each defect it finds, judged by meaning (the path or mechanism the task names) and never by title alone, reporting an open match as `already tracked: TASK-NNN` and a cancelled one as `declined: TASK-NNN`, filing neither again and putting no fix question for either, and treating a `done` match as a regression filed fresh and marked `recurs after TASK-NNN`; SHALL file every other defect the adoption turns up as a task through `/tasks new` in the adopted repo's tracker whether or not the user chooses to fix it; SHALL finish the layer fill before fixing unless the defect blocks a delegation, in which case it is handled there with the reason reported; SHALL file only after `/tasks init` has run, reporting at step 1 and filing later when no `tasks/` exists yet; SHALL require a regression check on a fix or a recorded reason none is possible; SHALL need the user's go-ahead to repair a repo file; and SHALL NOT file into the adopted repo a `unknown` caused by the rule running out, reporting it instead as a finding against these instructions.
 
 #### Scenario: User declines the fix
 
@@ -688,6 +688,12 @@ The system SHALL file every defect the adoption turns up as a task through `/tas
 - **Given** a runner enumerated every config source and environment read and the `.env.example` row still cannot classify the evidence
 - **When** the report is written
 - **Then** the finding appears under Defects found against these instructions, naming the row and the evidence, and no task is filed in the adopted repo
+
+#### Scenario: Defect already tracked
+
+- **Given** adoption finds a solution file that bypasses the build's path property, and the repo's `tasks/` holds an open task naming that file and mechanism
+- **When** the defect is reported
+- **Then** its line reads `already tracked: TASK-NNN`, no new task is filed, and no fix is offered
 
 ### Requirement: Generated files invalidated by the adoption are regenerated by their owners
 

@@ -52,7 +52,8 @@ step 4, writes nothing, and owes four things a full run does not:
   round, the glossary candidates the `not applicable yet` bucket mentions), the line is what appears, so a scoped
   report is not defective by this page's own rules. **Step 3b's line covers the defects a full run would file,
   and they are still reported**: each keeps its line in step 4's *Defects found*, with `not filed — step 3b not run (scoped
-  run)` where the task id would go, and no heading or line over them says *filed*. Step 1's instruction to file
+  run)` where the task id would go, and no heading or line over them says *filed*. A defect step 1 found already
+  tracked or declined keeps the line step 1 gave it, with the existing id. Step 1's instruction to file
   per step 3b is a full run's. Measured on TASK-421: two runners copied it into a heading (*"filed under step
   3b"*), then said *no task id* further down, so a reader who stopped at the heading took an untracked defect
   for a tracked one.
@@ -162,6 +163,21 @@ re-running the probes.
 needs to see it before deciding anything about the fill. List defects beneath the `Detected:` block and file them
 per step 3b, or on a scoped run as § *Scoped runs* says — **including when the table comes back complete**, which does not end the run if a defect
 is outstanding.
+
+**Before listing a defect, search the repo's own `tasks/` for a task that already covers it.** Judge by meaning,
+the way [[tasks]] `audit`'s duplicate rule reads a pair: the path, file or mechanism the task names, never a title
+match alone. It is a read, so a scoped run does it too. Three outcomes, the ones [[improve-architecture]] reads a
+candidate against (`/tasks intake` step 3 has the open and done rows):
+
+| The covering task is | The defect's line reads | Filed by step 3b? |
+|---|---|---|
+| open (any status but `done` and `cancelled`) | `already tracked: TASK-NNN` | no |
+| `cancelled` | `declined: TASK-NNN`, with that task's reason | no |
+| `done` | `recurs after TASK-NNN`: the fix did not hold, so this is a regression | yes, as a new task |
+
+No covering task → the defect is new, and step 3b files it. Skipping the search reports a known defect as new,
+and step 3b then offers a fix nobody has checked against the existing task. Measured on BardStudio: the run offered,
+and was told to apply, the exact fix the open `TASK-027` had ruled out pending a decision (TASK-426).
 
 **A repo can only be called complete once the owners have spoken.** Finishing at the survey is right
 when nothing is left to ask — but *present* is not *current*, and for any row whose column names a
@@ -459,6 +475,11 @@ reference nothing declares, a script that cannot have run in months. [[tasks]] �
 tasks, or they evaporate* governs these, and it governs them **whatever the user decides about
 fixing**.
 
+**A defect step 1 read as `already tracked` or `declined` is not this step's.** File nothing and put no fix
+question: the existing task owns the defect's scope and any decision still open on it, so a fix offered here can
+authorise a change that task has ruled out. Report it under its id. Only a new defect, or one marked `recurs after`,
+goes on below.
+
 **Filing is not the same decision as fixing.** Offer the fix; the user decides that. The task is not
 theirs to decline. Put this question:
 
@@ -620,7 +641,8 @@ page does not need editing:
 **Defects found** get their own section, never a bucket. The buckets describe what this run did to
 the **layer**; a defect is the repo's own code, so `created` and `amended` would each state something
 false about it. One line per defect: what was wrong, whether it was fixed and verified or left as
-found, its task id, and — if it jumped the fill queue — why. A defect listed here with no task id
+found, its task id (the existing one for a defect step 1 found already tracked or declined), and — if it jumped
+the fill queue — why. A defect listed here with no task id
 means step 3b was skipped. On a scoped run that is by design, and the line says so in § *Scoped runs*' words.
 
 **Content** staleness inside a present artifact — prose that no longer describes the repo — is an
