@@ -120,8 +120,19 @@ source-commits:             # ONLY when sources glob outside this repo (polyrepo
 shaped-by: [FEATURE-012]    # append-only feature provenance, machine-written
 shaped-by-derived: true     # was the above computed, or never filled? (absent = never)
 shaped-by-unresolved: 0     # feature-linked tasks that left no evidence; derived≠complete
+harvest: partial            # ONLY on a spec not fully harvested since generated-at (see below)
 ---
 ```
+
+**`harvest: partial` keeps an incompletely re-read spec stale.** `generated-at` then names the last *full* harvest,
+and [verify](verbs/verify.md) anchors on it alone instead of on the spec's own last commit, so every source change the
+partial write did not read is still reported. Without the marker that commit becomes the anchor and the area reads
+fresh: measured on Birko.Framework (2026-12-23), a partial respec left `views-and-aggregation` reading fresh for five
+weeks while 94 commits touching 46 of its sources went unharvested, and kept requirements contradicted the code.
+Write it whenever a spec body is changed by anything short of a full harvest (a respec of named requirements, a
+re-read of part of an area) **and** sources changed since the anchor that the write did not read. Leave `generated-at`
+where it was. A respec of exactly the change just made, on an area that was fresh before it, reads everything that
+changed and needs no marker. Only a full [regen](verbs/regen.md) removes it.
 
 Body: `## Purpose` → `## Requirements` (`### Requirement:` blocks, each stated as
 "The system SHALL …", each with one or more `#### Scenario:` Given/When/Then blocks).

@@ -9,6 +9,7 @@ source-commits:   # omit entirely when every source is in-repo
 shaped-by: []
 shaped-by-derived: {{true|false}}
 shaped-by-unresolved: {{N}}   # omit entirely when shaped-by-derived is false
+# harvest: partial  — never written by a full regen; see SKILL.md § Spec format
 ---
 
 # {{Area Title}}

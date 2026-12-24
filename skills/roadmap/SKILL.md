@@ -85,7 +85,7 @@ epic (a back-up for the join when task back-links are missing).
 
 ### 2b. Collect specs (only if `docs/specs/.map.yml` exists with a non-empty `areas:` list)
 Read `.map.yml` (area list) and each `docs/specs/<area>.md` frontmatter: `area`,
-`generated-at`, `sources`, `source-commits` (absent ⇒ no external baselines), `shaped-by`, `shaped-by-derived` (absent ⇒ `false`), `shaped-by-unresolved` (absent ⇒ unknown). Compute staleness exactly as the [[specs]] skill's
+`generated-at`, `sources`, `source-commits` (absent ⇒ no external baselines), `harvest` (`partial` changes the anchor; absent ⇒ a full harvest), `shaped-by`, `shaped-by-derived` (absent ⇒ `false`), `shaped-by-unresolved` (absent ⇒ unknown). Compute staleness exactly as the [[specs]] skill's
 `verify` verb defines it (§ *Staleness definition (canonical)*), **including its in-repo anchor**, which is not
 `generated-at` alone: a spec committed after its stamp is measured from its own commit. Diffing from the stamp reports
 every spec respecced in the same commit as its sources as stale, and a drift note where most entries are false gets read

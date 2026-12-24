@@ -9,6 +9,11 @@ A spec is **stale** when its `sources` changed since it was generated:
 1. Parse the spec's frontmatter: `generated-at`, `sources`, and `source-commits` (optional — see *External sources* below).
 2. **Partition `sources`** into *in-repo* and *external* (a glob that escapes the project root via `../`, or an absolute path outside it). A spec with no external sources skips step 5 entirely.
 3. **Resolve the in-repo anchor** — *not* `generated-at` on its own; see *The stamp predates its own spec* below:
+   - **A spec carrying `harvest: partial` anchors on `generated-at` alone**, and skips the rest of this step. The key
+     says the spec was not fully re-read since that stamp, so its own later commits absorbed nothing beyond what they
+     re-read; letting one become the anchor is how a partial respec read fresh for five weeks ([SKILL.md](../SKILL.md)
+     § *Spec format*). Report the area with `(partial harvest)` after its count, stale or fresh, so the reader knows a
+     full regen is owed either way. `generated-at` unresolvable → **stale (unknown baseline)**, as below.
    - `SPEC_COMMIT` = `git log -1 --format=%H -- docs/specs/<area>.md` (empty when the spec is untracked).
    - Only consider `SPEC_COMMIT` if the stamp is actually behind it in this history: `git merge-base --is-ancestor <generated-at> <SPEC_COMMIT>`. If it is not an ancestor — rewritten history, a cherry-pick, a spec restored from elsewhere — the two shas describe different lines and comparing their dates would be meaningless, so keep `generated-at`.
    - Otherwise take whichever is **later by committer date** (`git log -1 --format=%ct <sha>`). **Equal dates take `SPEC_COMMIT`**: the ancestor test above has just shown it descends from the stamp, and committer dates have one-second resolution, so a scripted regen-and-commit ties routinely. Either being unresolvable just means the other wins.
